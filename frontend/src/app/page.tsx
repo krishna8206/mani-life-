@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { API_BASE_URL } from "@/lib/config";
-import { INTRO_STATE_EVENT, getIntroCompleted } from "@/lib/introState";
+import {
+  INTRO_STATE_EVENT,
+  getIntroCompleted,
+  setIntroCompleted,
+  shouldSkipVideoIntro,
+  subscribeSkipIntro,
+} from "@/lib/introState";
 import {
   Sparkles,
   ArrowRight,
@@ -32,6 +38,7 @@ import SpatialFormularyStageShowcase from "@/components/SpatialFormularyStageSho
 import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
 import GsapVideoStorytelling from "@/components/GsapVideoStorytelling";
+import { ScrollReveal, ScrollRevealStagger } from "@/components/ScrollReveal";
 
 function PumpBottleIcon({
   className = "w-5 h-5",
@@ -263,8 +270,14 @@ export default function HomePage() {
   const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(0);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quotePreselectedCategory, setQuotePreselectedCategory] = useState("Face Serums");
+  const skipVideoIntro = useSyncExternalStore(
+    subscribeSkipIntro,
+    shouldSkipVideoIntro,
+    () => false
+  );
 
   const heroVisualRef = useRef<HTMLDivElement>(null);
+  const heroLeftRef = useRef<HTMLDivElement>(null);
   const heroLineRef = useRef<HTMLSpanElement>(null);
   const heroKickerRef = useRef<HTMLSpanElement>(null);
   const heroHeadlineRef = useRef<HTMLHeadingElement>(null);
@@ -320,141 +333,145 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    const playHeroEntrance = () => {
-      if (heroPlayedRef.current) return;
-      heroPlayedRef.current = true;
+    let cleanupListeners: (() => void) | undefined;
 
-      const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+    const ctx = gsap.context(() => {
+      const playHeroEntrance = () => {
+        if (heroPlayedRef.current) return;
+        heroPlayedRef.current = true;
 
-      if (heroVisualRef.current) {
-        tl.fromTo(
-          heroVisualRef.current,
-          { opacity: 0, scale: 1.08, rotateY: -10 },
-          { opacity: 1, scale: 1, rotateY: 0, duration: 1.2, ease: "power3.out" },
-          0
-        );
+        const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+
+        // Right side glides in from the right in 3D perspective
+        if (heroVisualRef.current) {
+          tl.fromTo(
+            heroVisualRef.current,
+            { opacity: 0, x: 75, scale: 1.06, rotateY: -12 },
+            { opacity: 1, x: 0, scale: 1, rotateY: 0, duration: 1.25, ease: "power3.out" },
+            0
+          );
+        }
+
+        // Left column converges from the left simultaneously
+        if (heroLeftRef.current) {
+          tl.fromTo(
+            heroLeftRef.current,
+            { opacity: 0, x: -55 },
+            { opacity: 1, x: 0, duration: 1.05, ease: "power3.out" },
+            0.05
+          );
+        }
+
+        if (heroLineRef.current) {
+          tl.fromTo(
+            heroLineRef.current,
+            { scaleX: 0, transformOrigin: "left center" },
+            { scaleX: 1, duration: 0.7, ease: "power3.out" },
+            0.14
+          );
+        }
+
+        if (heroKickerRef.current) {
+          tl.fromTo(
+            heroKickerRef.current,
+            { opacity: 0, x: -16 },
+            { opacity: 1, x: 0, duration: 0.65, ease: "power2.out" },
+            0.2
+          );
+        }
+
+        if (heroHeadlineRef.current) {
+          tl.fromTo(
+            heroHeadlineRef.current,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+            0.24
+          );
+        }
+
+        if (heroSubRef.current) {
+          tl.fromTo(
+            heroSubRef.current,
+            { opacity: 0, y: 22 },
+            { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
+            0.34
+          );
+        }
+
+        if (heroCtasRef.current) {
+          tl.fromTo(
+            heroCtasRef.current,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
+            0.44
+          );
+        }
+
+        if (heroHighlightsRef.current) {
+          const items = heroHighlightsRef.current.children;
+          tl.fromTo(
+            items,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" },
+            0.52
+          );
+        }
+      };
+
+      if (skipVideoIntro || getIntroCompleted()) {
+        setIntroCompleted(true);
+        playHeroEntrance();
+        return;
       }
 
-      if (heroLineRef.current) {
-        tl.fromTo(
-          heroLineRef.current,
-          { scaleX: 0, transformOrigin: "left center" },
-          { scaleX: 1, duration: 0.7, ease: "power3.out" },
-          0.1
-        );
-      }
-
-      if (heroKickerRef.current) {
-        tl.fromTo(
-          heroKickerRef.current,
-          { opacity: 0, x: -12 },
-          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" },
-          0.18
-        );
-      }
-
-      if (heroHeadlineRef.current) {
-        tl.fromTo(
-          heroHeadlineRef.current,
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: 0.95, ease: "power3.out" },
-          0.22
-        );
-      }
-
-      if (heroSubRef.current) {
-        tl.fromTo(
-          heroSubRef.current,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
-          0.34
-        );
-      }
-
-      if (heroCtasRef.current) {
-        tl.fromTo(
-          heroCtasRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-          0.44
-        );
-      }
-
-      if (heroHighlightsRef.current) {
-        const items = heroHighlightsRef.current.children;
-        tl.fromTo(
-          items,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" },
-          0.52
-        );
-      }
-    };
-
-    const resetHeroEntrance = () => {
-      if (!heroPlayedRef.current) return;
-      heroPlayedRef.current = false;
-      const targets = [
+      // First visit: start hidden until scroll-video reaches completion
+      const initTargets = [
         heroVisualRef.current,
+        heroLeftRef.current,
         heroKickerRef.current,
         heroHeadlineRef.current,
         heroSubRef.current,
         heroCtasRef.current,
       ].filter(Boolean);
-      gsap.set(targets, { opacity: 0 });
+      gsap.set(initTargets, { opacity: 0 });
       if (heroLineRef.current) gsap.set(heroLineRef.current, { scaleX: 0 });
       if (heroHighlightsRef.current) {
         gsap.set(heroHighlightsRef.current.children, { opacity: 0 });
       }
-    };
 
-    // Start hidden until scroll-video finishes
-    const initTargets = [
-      heroVisualRef.current,
-      heroKickerRef.current,
-      heroHeadlineRef.current,
-      heroSubRef.current,
-      heroCtasRef.current,
-    ].filter(Boolean);
-    gsap.set(initTargets, { opacity: 0 });
-    if (heroLineRef.current) gsap.set(heroLineRef.current, { scaleX: 0 });
-    if (heroHighlightsRef.current) {
-      gsap.set(heroHighlightsRef.current.children, { opacity: 0 });
-    }
+      const onIntroState = (e: Event) => {
+        const completed = Boolean((e as CustomEvent<{ completed: boolean }>).detail?.completed);
+        if (completed) {
+          playHeroEntrance();
+        }
+      };
+      window.addEventListener(INTRO_STATE_EVENT, onIntroState);
 
-    if (getIntroCompleted()) {
-      playHeroEntrance();
-    }
+      const heroEl = document.getElementById("home-hero");
+      const observer = heroEl
+        ? new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
+                playHeroEntrance();
+              }
+            },
+            { threshold: [0.35] }
+          )
+        : null;
+      if (heroEl && observer) observer.observe(heroEl);
 
-    const onIntroState = (e: Event) => {
-      const completed = Boolean((e as CustomEvent<{ completed: boolean }>).detail?.completed);
-      if (completed) {
-        playHeroEntrance();
-      } else {
-        resetHeroEntrance();
-      }
-    };
-    window.addEventListener(INTRO_STATE_EVENT, onIntroState);
-
-    // Fallback if user lands directly on #home-hero or lower sections via anchor
-    const heroEl = document.getElementById("home-hero");
-    const observer = heroEl
-      ? new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
-              playHeroEntrance();
-            }
-          },
-          { threshold: [0.35] }
-        )
-      : null;
-    if (heroEl && observer) observer.observe(heroEl);
+      cleanupListeners = () => {
+        window.removeEventListener(INTRO_STATE_EVENT, onIntroState);
+        observer?.disconnect();
+      };
+    });
 
     return () => {
-      window.removeEventListener(INTRO_STATE_EVENT, onIntroState);
-      observer?.disconnect();
+      cleanupListeners?.();
+      heroPlayedRef.current = false;
+      ctx.revert();
     };
-  }, []);
+  }, [skipVideoIntro]);
 
   useEffect(() => {
     const el = servicesSectionRef.current;
@@ -561,12 +578,17 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white">
-      {/* 0. GSAP 280-FRAME VIDEO STORYTELLING INTRO (After Preloader, Before Hero) */}
-      <GsapVideoStorytelling />
+      {/* 0. GSAP 280-FRAME VIDEO STORYTELLING INTRO (First Visit Only) */}
+      {!skipVideoIntro && <GsapVideoStorytelling />}
 
-      {/* 1. HERO SECTION (Pinned directly behind final video veil for zero-gap reveal) */}
-      <div className="relative h-[200dvh] -mt-[200dvh] z-20">
-        <section id="home-hero" className="sticky top-0 w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center bg-[#f0f7fb] border-b border-slate-200 overflow-hidden">
+      {/* 1. HERO SECTION (Overlapped behind video on first visit; direct flow on return) */}
+      <div className={skipVideoIntro ? "relative z-20" : "relative h-[200dvh] -mt-[200dvh] z-20"}>
+        <section
+          id="home-hero"
+          className={`${
+            skipVideoIntro ? "relative" : "sticky top-0"
+          } w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center bg-[#f0f7fb] border-b border-slate-200 overflow-hidden`}
+        >
         <div
           ref={heroVisualRef}
           className="absolute right-0 top-0 bottom-0 w-full lg:w-[70%] xl:w-[65%] 2xl:w-[60%] z-0 pointer-events-none overflow-hidden will-change-transform"
@@ -590,7 +612,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 max-w-[1500px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-14 w-full pt-20 sm:pt-24 lg:pt-22 pb-8 sm:pb-10 lg:pb-9">
-          <div className="max-w-lg lg:max-w-xl xl:max-w-[560px] space-y-3 sm:space-y-3.5 lg:space-y-3.5 xl:space-y-4">
+          <div ref={heroLeftRef} className="max-w-lg lg:max-w-xl xl:max-w-[560px] space-y-3 sm:space-y-3.5 lg:space-y-3.5 xl:space-y-4 will-change-transform">
             {/* Brand Micro-header */}
             <div className="flex items-center gap-2.5">
               <span ref={heroLineRef} className="w-8 h-[1.5px] bg-[#4a728e] shrink-0 block" />
@@ -666,7 +688,7 @@ export default function HomePage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
@@ -684,9 +706,11 @@ export default function HomePage() {
             <p className="text-sm sm:text-[15px] text-slate-700 max-w-xl mx-auto leading-relaxed font-normal">
               {trustHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch max-w-6xl mx-auto">
+          <ScrollRevealStagger
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch max-w-6xl mx-auto"
+          >
             {trustReasons.map((reason: any) => {
               const IconComp = iconMap[reason.icon] || Sparkles;
               return (
@@ -709,7 +733,7 @@ export default function HomePage() {
                 </Link>
               );
             })}
-          </div>
+          </ScrollRevealStagger>
         </div>
       </section>
 
@@ -757,7 +781,7 @@ export default function HomePage() {
         </svg>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
@@ -775,9 +799,10 @@ export default function HomePage() {
             <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal">
               {certificationsHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div
+          <ScrollRevealStagger
+            isReady={isCmsLoaded}
             className={`grid grid-cols-1 sm:grid-cols-2 ${
               certifications.length <= 4
                 ? "lg:grid-cols-4 max-w-6xl"
@@ -807,7 +832,7 @@ export default function HomePage() {
                     className="h-[340px] rounded-3xl bg-white/75 border border-white animate-pulse"
                   />
                 ))}
-          </div>
+          </ScrollRevealStagger>
         </div>
       </section>
 
@@ -816,7 +841,7 @@ export default function HomePage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="flex items-center justify-center gap-3 mb-2.5">
               <span className="w-12 h-[1px] bg-slate-400" />
               <span className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-700">
@@ -832,7 +857,7 @@ export default function HomePage() {
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
               {servicesHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* SVG ClipPath Definitions */}
           <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true" focusable="false">
@@ -883,7 +908,7 @@ export default function HomePage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[450px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
@@ -901,9 +926,11 @@ export default function HomePage() {
             <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal">
               {processHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 lg:gap-2.5 xl:gap-3.5 items-stretch">
+          <ScrollRevealStagger
+            className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 lg:gap-2.5 xl:gap-3.5 items-stretch"
+          >
             {processSteps.map((step: any, idx: number) => (
               <div
                 key={step.step || idx}
@@ -928,7 +955,7 @@ export default function HomePage() {
                 </h3>
               </div>
             ))}
-          </div>
+          </ScrollRevealStagger>
         </div>
       </section>
 
@@ -939,7 +966,7 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
@@ -957,10 +984,10 @@ export default function HomePage() {
             <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal">
               {categoriesHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 6 Categories Asymmetric Bento Grid - Rectangular Architectural Frames */}
-          <div className="space-y-4 sm:space-y-5">
+          <ScrollReveal className="space-y-4 sm:space-y-5">
             {/* CLUSTER 1: Categories 01, 02, 03 */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
               {/* Category 01: Featured Tall Card (Left) */}
@@ -1324,7 +1351,7 @@ export default function HomePage() {
                 </div>
               )}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -1333,7 +1360,7 @@ export default function HomePage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
@@ -1351,9 +1378,9 @@ export default function HomePage() {
             <p className="text-sm sm:text-[15px] text-slate-700 max-w-xl mx-auto leading-relaxed font-normal">
               {faqsHeader.desc}
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="space-y-3.5">
+          <ScrollRevealStagger staggerMs={55} className="space-y-3.5">
             {faqs.map((faq: any, index: number) => {
               const isOpen = activeFaqIndex === index;
               return (
@@ -1404,7 +1431,7 @@ export default function HomePage() {
                 </div>
               );
             })}
-          </div>
+          </ScrollRevealStagger>
         </div>
       </section>
 

@@ -73,7 +73,7 @@ export default function GsapVideoStorytelling() {
   const imagesRef = useRef<(HTMLImageElement | null)[]>(
     Array.from({ length: TOTAL_FRAMES }, () => null)
   );
-  const currentFrameRef = useRef(0);
+  const currentFrameFloatRef = useRef(-1);
   const targetProgressRef = useRef(0);
   const smoothProgressRef = useRef(0);
   const [preloaderReady, setPreloaderReady] = useState(false);
@@ -89,43 +89,29 @@ export default function GsapVideoStorytelling() {
     };
   }, []);
 
-  const drawFrame = useCallback((frameIdx: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Exact frame or nearest loaded fallback so scrubbing never blanks
-    let img = imagesRef.current[frameIdx];
-    if (!img || !img.complete || img.naturalWidth === 0) {
-      for (let offset = 1; offset < 45; offset++) {
-        const prev = imagesRef.current[frameIdx - offset];
-        if (prev && prev.complete && prev.naturalWidth > 0) {
-          img = prev;
-          break;
-        }
-        const next = imagesRef.current[frameIdx + offset];
-        if (next && next.complete && next.naturalWidth > 0) {
-          img = next;
-          break;
-        }
-      }
+  const getNearestLoaded = (idx: number): HTMLImageElement | null => {
+    const exact = imagesRef.current[idx];
+    if (exact && exact.complete && exact.naturalWidth > 0) return exact;
+    for (let offset = 1; offset < 45; offset++) {
+      const prev = imagesRef.current[idx - offset];
+      if (prev && prev.complete && prev.naturalWidth > 0) return prev;
+      const next = imagesRef.current[idx + offset];
+      if (next && next.complete && next.naturalWidth > 0) return next;
     }
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    return null;
+  };
 
-    const cw = canvas.width;
-    const ch = canvas.height;
-    ctx.clearRect(0, 0, cw, ch);
-
-    // Match studio marble/white backdrop cleanly
-    ctx.fillStyle = frameIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
-    ctx.fillRect(0, 0, cw, ch);
-
+  const drawImageToCanvas = (
+    ctx: CanvasRenderingContext2D,
+    img: HTMLImageElement,
+    cw: number,
+    ch: number,
+    alpha: number
+  ) => {
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const canvasRatio = cw / ch;
-
-    // Cover on desktop/landscape; contain on portrait mobile so all plinths stay visible
     const useContain = canvasRatio < 1.15;
+
     let drawW = cw;
     let drawH = ch;
     let offsetX = 0;
@@ -153,10 +139,48 @@ export default function GsapVideoStorytelling() {
       }
     }
 
+    ctx.globalAlpha = alpha;
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+  };
+
+  const drawFrame = useCallback((frameFloat: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const clamped = Math.min(TOTAL_FRAMES - 1, Math.max(0, frameFloat));
+    const baseIdx = Math.floor(clamped);
+    const nextIdx = Math.min(TOTAL_FRAMES - 1, baseIdx + 1);
+    const blend = clamped - baseIdx;
+
+    const baseImg = getNearestLoaded(baseIdx);
+    if (!baseImg) return;
+
+    const cw = canvas.width;
+    const ch = canvas.height;
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Match studio marble/white backdrop cleanly
+    ctx.fillStyle = baseIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
+    ctx.fillRect(0, 0, cw, ch);
+
+    drawImageToCanvas(ctx, baseImg, cw, ch, 1);
+
+    // Sub-frame crossfade blending during smooth glides; single crisp frame on fast flicks
+    const isFastScroll = Math.abs(targetProgressRef.current - smoothProgressRef.current) > 0.04;
+    if (!isFastScroll && nextIdx !== baseIdx && blend > 0.04) {
+      const nextImg = imagesRef.current[nextIdx];
+      if (nextImg && nextImg.complete && nextImg.naturalWidth > 0 && nextImg !== baseImg) {
+        drawImageToCanvas(ctx, nextImg, cw, ch, blend);
+      }
+    }
+
+    ctx.globalAlpha = 1;
   }, []);
 
-  // Progressive frame preloader (first 48 frames immediate during preloader, rest streamed in batches)
+  // Priority interleaved preloader with img.decode() so scroll never stalls on WebP decode
   useEffect(() => {
     let isCancelled = false;
 
@@ -169,29 +193,49 @@ export default function GsapVideoStorytelling() {
         const img = new window.Image();
         img.decoding = "async";
         img.src = getFrameUrl(idx);
-        img.onload = () => {
+        img.onload = async () => {
+          try {
+            if (typeof img.decode === "function") {
+              await img.decode();
+            }
+          } catch {
+            // Ignore decode errors on cancelled/broken frames
+          }
+          if (isCancelled) {
+            resolve();
+            return;
+          }
           imagesRef.current[idx] = img;
-          if (idx === currentFrameRef.current || idx === 0) {
-            drawFrame(currentFrameRef.current);
+          const activeIdx = Math.round(Math.max(0, currentFrameFloatRef.current));
+          if (Math.abs(idx - activeIdx) <= 1 || idx === 0) {
+            drawFrame(Math.max(0, currentFrameFloatRef.current));
           }
           resolve();
         };
         img.onerror = () => resolve();
       });
 
+    const loadBatchList = async (indices: number[], batchSize: number) => {
+      for (let i = 0; i < indices.length; i += batchSize) {
+        if (isCancelled) break;
+        await Promise.all(indices.slice(i, i + batchSize).map(loadFrame));
+      }
+    };
+
     const preloadSequence = async () => {
       await Promise.all(
         Array.from({ length: Math.min(48, TOTAL_FRAMES) }, (_, i) => loadFrame(i))
       );
 
-      for (let start = 48; start < TOTAL_FRAMES; start += 14) {
-        if (isCancelled) break;
-        const batch = Array.from(
-          { length: Math.min(14, TOTAL_FRAMES - start) },
-          (_, k) => loadFrame(start + k)
-        );
-        await Promise.all(batch);
+      const evens: number[] = [];
+      const odds: number[] = [];
+      for (let i = 48; i < TOTAL_FRAMES; i++) {
+        if (i % 2 === 0) evens.push(i);
+        else odds.push(i);
       }
+
+      await loadBatchList(evens, 12);
+      await loadBatchList(odds, 12);
     };
 
     preloadSequence();
@@ -201,15 +245,15 @@ export default function GsapVideoStorytelling() {
     };
   }, [drawFrame]);
 
-  // Retina-aware canvas resize
+  // Capped 1.25x DPR canvas resize (matches 1280x720 source without 4K GPU overdraw)
   useEffect(() => {
     const updateSize = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
-      drawFrame(currentFrameRef.current);
+      drawFrame(Math.max(0, currentFrameFloatRef.current));
     };
 
     updateSize();
@@ -217,7 +261,7 @@ export default function GsapVideoStorytelling() {
     return () => window.removeEventListener("resize", updateSize);
   }, [drawFrame]);
 
-  // Deterministic scroll listener + exponential-lerp rAF loop + single-product animations
+  // Deterministic scroll listener + weighted exponential-lerp rAF loop + single-product animations
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -234,14 +278,11 @@ export default function GsapVideoStorytelling() {
     const applyVisuals = (p: number) => {
       // Map 0..0.90 scroll progress to full 280 frames; final 10% holds end frame during veil lift
       const videoProgress = Math.min(1, p / 0.9);
-      const nextIdx = Math.min(
-        TOTAL_FRAMES - 1,
-        Math.max(0, Math.round(videoProgress * (TOTAL_FRAMES - 1)))
-      );
+      const nextFrameFloat = videoProgress * (TOTAL_FRAMES - 1);
 
-      if (nextIdx !== currentFrameRef.current) {
-        currentFrameRef.current = nextIdx;
-        drawFrame(nextIdx);
+      if (Math.abs(nextFrameFloat - currentFrameFloatRef.current) > 0.015) {
+        currentFrameFloatRef.current = nextFrameFloat;
+        drawFrame(nextFrameFloat);
       }
 
       // 1. Hairline bottom progress thread
@@ -276,7 +317,6 @@ export default function GsapVideoStorytelling() {
 
         if (videoProgress >= beat.start && videoProgress <= beat.end && p <= 0.91) {
           const local = (videoProgress - beat.start) / (beat.end - beat.start);
-          // Smooth bell curve: fades in cleanly, peaks in center, fades out before next product
           const intensity = Math.sin(local * Math.PI);
           maxBeatIntensity = Math.max(maxBeatIntensity, intensity);
           const liftY = (1 - intensity) * 18;
@@ -327,7 +367,6 @@ export default function GsapVideoStorytelling() {
       }
     };
 
-    // Sync immediately on mount
     const initialP = computeScrollProgress();
     targetProgressRef.current = initialP;
     smoothProgressRef.current = initialP;
@@ -339,8 +378,8 @@ export default function GsapVideoStorytelling() {
 
     const tick = () => {
       const diff = targetProgressRef.current - smoothProgressRef.current;
-      if (Math.abs(diff) > 0.00012) {
-        smoothProgressRef.current += diff * 0.11;
+      if (Math.abs(diff) > 0.00008) {
+        smoothProgressRef.current += diff * 0.075;
         applyVisuals(smoothProgressRef.current);
       }
       rafId = requestAnimationFrame(tick);
@@ -360,7 +399,7 @@ export default function GsapVideoStorytelling() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[650vh] bg-transparent z-30 pointer-events-none"
+      className="relative w-full h-[760vh] bg-transparent z-30 pointer-events-none"
     >
       {/* Pure, Unobstructed Full-Screen Sticky Video Stage (Zero Header, Zero Cards) */}
       <section
@@ -401,7 +440,7 @@ export default function GsapVideoStorytelling() {
             ref={(el) => {
               pearlRefs.current[idx] = el;
             }}
-            className={`hidden md:block absolute ${pos.left ? "" : ""} ${pos.size} rounded-full pointer-events-none opacity-0 will-change-transform`}
+            className={`hidden md:block absolute ${pos.size} rounded-full pointer-events-none opacity-0 will-change-transform`}
             style={{
               left: pos.left,
               top: pos.top,

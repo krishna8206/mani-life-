@@ -106,8 +106,9 @@ export default function GsapVideoStorytelling() {
     img: HTMLImageElement,
     cw: number,
     ch: number,
-    alpha: number
-  ) => {
+    alpha: number,
+    frameFloat: number
+  ): { useContain: boolean; drawH: number; offsetY: number } => {
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const canvasRatio = cw / ch;
     const useContain = canvasRatio < 1.15;
@@ -118,15 +119,19 @@ export default function GsapVideoStorytelling() {
     let offsetY = 0;
 
     if (useContain) {
+      // Mobile-only adaptive zoom: 1.10x on wide Trio frames -> 1.52x on centered Single Products
+      const singleT = Math.min(1, Math.max(0, (frameFloat - 135) / 22));
+      const mobileZoom = 1.1 + singleT * 0.42;
+
       if (canvasRatio > imgRatio) {
-        drawH = ch;
-        drawW = ch * imgRatio;
-        offsetX = (cw - drawW) / 2;
+        drawH = ch * mobileZoom;
+        drawW = drawH * imgRatio;
       } else {
-        drawW = cw;
-        drawH = cw / imgRatio;
-        offsetY = (ch - drawH) / 2;
+        drawW = cw * mobileZoom;
+        drawH = drawW / imgRatio;
       }
+      offsetX = (cw - drawW) / 2;
+      offsetY = (ch - drawH) / 2;
     } else {
       if (canvasRatio > imgRatio) {
         drawW = cw;
@@ -141,6 +146,7 @@ export default function GsapVideoStorytelling() {
 
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    return { useContain, drawH, offsetY };
   };
 
   const drawFrame = useCallback((frameFloat: number) => {
@@ -159,25 +165,44 @@ export default function GsapVideoStorytelling() {
 
     const cw = canvas.width;
     const ch = canvas.height;
+    const bgColor = baseIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, cw, ch);
 
     // Match studio marble/white backdrop cleanly
-    ctx.fillStyle = baseIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
+    ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, cw, ch);
 
-    drawImageToCanvas(ctx, baseImg, cw, ch, 1);
+    const metrics = drawImageToCanvas(ctx, baseImg, cw, ch, 1, clamped);
 
     // Sub-frame crossfade blending during smooth glides; single crisp frame on fast flicks
     const isFastScroll = Math.abs(targetProgressRef.current - smoothProgressRef.current) > 0.04;
     if (!isFastScroll && nextIdx !== baseIdx && blend > 0.04) {
       const nextImg = imagesRef.current[nextIdx];
       if (nextImg && nextImg.complete && nextImg.naturalWidth > 0 && nextImg !== baseImg) {
-        drawImageToCanvas(ctx, nextImg, cw, ch, blend);
+        drawImageToCanvas(ctx, nextImg, cw, ch, blend, clamped);
       }
     }
 
     ctx.globalAlpha = 1;
+
+    // Mobile-only top & bottom studio feathering so 16:9 edges melt invisibly into portrait screen
+    if (metrics.useContain && metrics.drawH > 0) {
+      const featherSize = Math.max(28, metrics.drawH * 0.16);
+      const topStart = Math.max(0, metrics.offsetY - 2);
+      const topGrad = ctx.createLinearGradient(0, topStart, 0, topStart + featherSize);
+      topGrad.addColorStop(0, bgColor);
+      topGrad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, topStart, cw, featherSize);
+
+      const botEnd = Math.min(ch, metrics.offsetY + metrics.drawH + 2);
+      const botGrad = ctx.createLinearGradient(0, botEnd - featherSize, 0, botEnd);
+      botGrad.addColorStop(0, "rgba(255,255,255,0)");
+      botGrad.addColorStop(1, bgColor);
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, botEnd - featherSize, cw, featherSize);
+    }
   }, []);
 
   // Priority interleaved preloader with img.decode() so scroll never stalls on WebP decode
@@ -399,7 +424,7 @@ export default function GsapVideoStorytelling() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[760vh] bg-transparent z-30 pointer-events-none"
+      className="relative w-full h-[600vh] md:h-[760vh] bg-transparent z-30 pointer-events-none"
     >
       {/* Pure, Unobstructed Full-Screen Sticky Video Stage (Zero Header, Zero Cards) */}
       <section
@@ -430,20 +455,18 @@ export default function GsapVideoStorytelling() {
 
         {/* Floating Luminous Active Micro-Pearls Flanking Centered Single Products */}
         {[
-          { left: "26%", top: "40%", size: "w-3 h-3" },
-          { left: "31%", top: "62%", size: "w-2.5 h-2.5" },
-          { left: "72%", top: "36%", size: "w-3.5 h-3.5" },
-          { left: "69%", top: "60%", size: "w-2.5 h-2.5" },
+          { cls: "left-[9%] top-[43%] md:left-[26%] md:top-[40%]", size: "w-2.5 h-2.5 md:w-3 md:h-3", mobileShow: true },
+          { cls: "md:left-[31%] md:top-[62%]", size: "w-2.5 h-2.5", mobileShow: false },
+          { cls: "left-[86%] top-[46%] md:left-[72%] md:top-[36%]", size: "w-2.5 h-2.5 md:w-3.5 md:h-3.5", mobileShow: true },
+          { cls: "md:left-[69%] md:top-[60%]", size: "w-2.5 h-2.5", mobileShow: false },
         ].map((pos, idx) => (
           <div
             key={`v-pearl-${idx}`}
             ref={(el) => {
               pearlRefs.current[idx] = el;
             }}
-            className={`hidden md:block absolute ${pos.size} rounded-full pointer-events-none opacity-0 will-change-transform`}
+            className={`${pos.mobileShow ? "block" : "hidden md:block"} absolute ${pos.cls} ${pos.size} rounded-full pointer-events-none opacity-0 will-change-transform`}
             style={{
-              left: pos.left,
-              top: pos.top,
               background:
                 idx % 2 === 0
                   ? "radial-gradient(circle at 30% 30%, #ffffff 0%, #bae6fd 50%, #0284c7 100%)"
@@ -462,14 +485,15 @@ export default function GsapVideoStorytelling() {
             }}
             className="absolute inset-0 z-10 pointer-events-none opacity-0 will-change-[transform,opacity]"
           >
-            <div className="max-w-[1400px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex items-end md:items-center justify-between pb-16 md:pb-0">
-              {/* Left Editorial Spec */}
-              <div className="max-w-[240px] sm:max-w-[270px] space-y-1.5">
-                <div className="flex items-center gap-2">
+            <div className="max-w-[1400px] mx-auto h-full px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row items-center justify-between pt-14 pb-20 md:py-0">
+              {/* Left Editorial Spec (Upper Studio Space on Mobile, Left on Desktop) */}
+              <div className="max-w-[270px] space-y-1.5 text-center md:text-left">
+                <div className="flex items-center justify-center md:justify-start gap-2">
                   <span className="w-6 h-[1px] bg-[#164666]/70" />
                   <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.24em] text-[#164666]">
                     {beat.leftTag}
                   </span>
+                  <span className="md:hidden w-6 h-[1px] bg-[#164666]/70" />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-cormorant font-semibold text-[#091e2f] leading-tight">
                   {beat.leftTitle}
@@ -479,9 +503,10 @@ export default function GsapVideoStorytelling() {
                 </p>
               </div>
 
-              {/* Right Editorial Spec (Desktop & Tablet) */}
-              <div className="hidden md:block max-w-[250px] text-right space-y-1.5">
-                <div className="flex items-center justify-end gap-2">
+              {/* Right Editorial Spec (Lower Studio Space on Mobile, Right on Desktop) */}
+              <div className="max-w-[260px] md:max-w-[250px] text-center md:text-right space-y-1.5">
+                <div className="flex items-center justify-center md:justify-end gap-2">
+                  <span className="md:hidden w-6 h-[1px] bg-[#164666]/70" />
                   <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.24em] text-[#164666]">
                     {beat.rightTag}
                   </span>

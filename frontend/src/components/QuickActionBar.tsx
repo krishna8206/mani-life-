@@ -1,10 +1,27 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { subscribeIntroState, getIntroCompleted } from "@/lib/introState";
 
 export default function QuickActionBar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const introStoreCompleted = useSyncExternalStore(
+    subscribeIntroState,
+    getIntroCompleted,
+    () => false
+  );
+  const introCompleted = !isHome || introStoreCompleted;
+
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div
+      className={`fixed bottom-6 right-6 z-40 transition-all duration-500 ease-out ${
+        isHome && !introCompleted
+          ? "opacity-0 scale-90 pointer-events-none"
+          : "opacity-100 scale-100 pointer-events-auto"
+      }`}
+    >
       {/* WhatsApp Direct - Mani Lifestyle Technical Sales */}
       <a
         href="https://wa.me/919724681096?text=Hello%20Mani%20Lifestyle,%20I%20am%20interested%20in%20cosmetic%20manufacturing%20and%20private%20label%20services."

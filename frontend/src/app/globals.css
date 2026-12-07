@@ -134,6 +134,12 @@
   50% { opacity: 0.8; }
 }
 
+@keyframes scrollPulse {
+  0% { transform: translateY(-100%); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translateY(240%); opacity: 0; }
+}
+
 .service-card-premium::before {
   content: '';
   position: absolute;

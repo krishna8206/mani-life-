@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 
 export default function Template({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  const [settled, setSettled] = useState(false);
 
   useEffect(() => {
     // Reset window scroll position to the top on every page change
@@ -14,7 +15,15 @@ export default function Template({ children }: { children: React.ReactNode }) {
       setMounted(true);
     }, 20);
 
-    return () => clearTimeout(timer);
+    // Clear transform after entrance so position:sticky descendants are never trapped
+    const settleTimer = setTimeout(() => {
+      setSettled(true);
+    }, 660);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(settleTimer);
+    };
   }, []);
 
   return (
@@ -28,10 +37,14 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
       {/* 2. Global Page Cascade Wrapper */}
       <div
-        className="w-full will-change-transform"
+        className={`w-full ${settled ? "" : "will-change-transform"}`}
         style={{
           opacity: mounted ? 1 : 0,
-          transform: mounted ? "translateY(0px)" : "translateY(12px)",
+          transform: settled
+            ? "none"
+            : mounted
+              ? "translateY(0px)"
+              : "translateY(12px)",
           transition: "opacity 600ms ease-out, transform 600ms cubic-bezier(0.16, 1, 0.3, 1)",
         }}
       >

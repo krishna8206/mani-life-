@@ -3,7 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import gsap from "gsap";
 import { API_BASE_URL } from "@/lib/config";
+import { INTRO_STATE_EVENT, getIntroCompleted } from "@/lib/introState";
 import {
   Sparkles,
   ArrowRight,
@@ -29,6 +31,7 @@ import CertificatePlaqueCard from "@/components/CertificatePlaqueCard";
 import SpatialFormularyStageShowcase from "@/components/SpatialFormularyStageShowcase";
 import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
+import GsapVideoStorytelling from "@/components/GsapVideoStorytelling";
 
 function PumpBottleIcon({
   className = "w-5 h-5",
@@ -261,7 +264,14 @@ export default function HomePage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quotePreselectedCategory, setQuotePreselectedCategory] = useState("Face Serums");
 
-  const [isHeroEntered, setIsHeroEntered] = useState(false);
+  const heroVisualRef = useRef<HTMLDivElement>(null);
+  const heroLineRef = useRef<HTMLSpanElement>(null);
+  const heroKickerRef = useRef<HTMLSpanElement>(null);
+  const heroHeadlineRef = useRef<HTMLHeadingElement>(null);
+  const heroSubRef = useRef<HTMLParagraphElement>(null);
+  const heroCtasRef = useRef<HTMLDivElement>(null);
+  const heroHighlightsRef = useRef<HTMLDivElement>(null);
+  const heroPlayedRef = useRef(false);
   const servicesSectionRef = useRef<HTMLDivElement>(null);
   const [isServicesVisible, setIsServicesVisible] = useState(false);
 
@@ -310,8 +320,140 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsHeroEntered(true), 40);
-    return () => clearTimeout(timer);
+    const playHeroEntrance = () => {
+      if (heroPlayedRef.current) return;
+      heroPlayedRef.current = true;
+
+      const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+
+      if (heroVisualRef.current) {
+        tl.fromTo(
+          heroVisualRef.current,
+          { opacity: 0, scale: 1.08, rotateY: -10 },
+          { opacity: 1, scale: 1, rotateY: 0, duration: 1.2, ease: "power3.out" },
+          0
+        );
+      }
+
+      if (heroLineRef.current) {
+        tl.fromTo(
+          heroLineRef.current,
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.7, ease: "power3.out" },
+          0.1
+        );
+      }
+
+      if (heroKickerRef.current) {
+        tl.fromTo(
+          heroKickerRef.current,
+          { opacity: 0, x: -12 },
+          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" },
+          0.18
+        );
+      }
+
+      if (heroHeadlineRef.current) {
+        tl.fromTo(
+          heroHeadlineRef.current,
+          { opacity: 0, y: 36 },
+          { opacity: 1, y: 0, duration: 0.95, ease: "power3.out" },
+          0.22
+        );
+      }
+
+      if (heroSubRef.current) {
+        tl.fromTo(
+          heroSubRef.current,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
+          0.34
+        );
+      }
+
+      if (heroCtasRef.current) {
+        tl.fromTo(
+          heroCtasRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
+          0.44
+        );
+      }
+
+      if (heroHighlightsRef.current) {
+        const items = heroHighlightsRef.current.children;
+        tl.fromTo(
+          items,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" },
+          0.52
+        );
+      }
+    };
+
+    const resetHeroEntrance = () => {
+      if (!heroPlayedRef.current) return;
+      heroPlayedRef.current = false;
+      const targets = [
+        heroVisualRef.current,
+        heroKickerRef.current,
+        heroHeadlineRef.current,
+        heroSubRef.current,
+        heroCtasRef.current,
+      ].filter(Boolean);
+      gsap.set(targets, { opacity: 0 });
+      if (heroLineRef.current) gsap.set(heroLineRef.current, { scaleX: 0 });
+      if (heroHighlightsRef.current) {
+        gsap.set(heroHighlightsRef.current.children, { opacity: 0 });
+      }
+    };
+
+    // Start hidden until scroll-video finishes
+    const initTargets = [
+      heroVisualRef.current,
+      heroKickerRef.current,
+      heroHeadlineRef.current,
+      heroSubRef.current,
+      heroCtasRef.current,
+    ].filter(Boolean);
+    gsap.set(initTargets, { opacity: 0 });
+    if (heroLineRef.current) gsap.set(heroLineRef.current, { scaleX: 0 });
+    if (heroHighlightsRef.current) {
+      gsap.set(heroHighlightsRef.current.children, { opacity: 0 });
+    }
+
+    if (getIntroCompleted()) {
+      playHeroEntrance();
+    }
+
+    const onIntroState = (e: Event) => {
+      const completed = Boolean((e as CustomEvent<{ completed: boolean }>).detail?.completed);
+      if (completed) {
+        playHeroEntrance();
+      } else {
+        resetHeroEntrance();
+      }
+    };
+    window.addEventListener(INTRO_STATE_EVENT, onIntroState);
+
+    // Fallback if user lands directly on #home-hero or lower sections via anchor
+    const heroEl = document.getElementById("home-hero");
+    const observer = heroEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
+              playHeroEntrance();
+            }
+          },
+          { threshold: [0.35] }
+        )
+      : null;
+    if (heroEl && observer) observer.observe(heroEl);
+
+    return () => {
+      window.removeEventListener(INTRO_STATE_EVENT, onIntroState);
+      observer?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -419,18 +561,18 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white">
-      {/* 1. HERO SECTION */}
-      <section className="relative w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center bg-[#f0f7fb] border-b border-slate-200 overflow-hidden">
+      {/* 0. GSAP 280-FRAME VIDEO STORYTELLING INTRO (After Preloader, Before Hero) */}
+      <GsapVideoStorytelling />
+
+      {/* 1. HERO SECTION (Pinned directly behind final video veil for zero-gap reveal) */}
+      <div className="relative h-[200dvh] -mt-[200dvh] z-20">
+        <section id="home-hero" className="sticky top-0 w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center bg-[#f0f7fb] border-b border-slate-200 overflow-hidden">
         <div
+          ref={heroVisualRef}
           className="absolute right-0 top-0 bottom-0 w-full lg:w-[70%] xl:w-[65%] 2xl:w-[60%] z-0 pointer-events-none overflow-hidden will-change-transform"
           style={{
             perspective: "1200px",
             transformOrigin: "right center",
-            transform: !isHeroEntered
-              ? "perspective(1200px) rotateY(-18deg) scale(0.94)"
-              : "perspective(1200px) rotateY(0deg) scale(1)",
-            opacity: isHeroEntered ? 1 : 0,
-            transition: "transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms ease-out",
           }}
         >
           <div className="relative w-full h-full">
@@ -448,34 +590,27 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 max-w-[1500px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-14 w-full pt-20 sm:pt-24 lg:pt-22 pb-8 sm:pb-10 lg:pb-9">
-          <div
-            className="max-w-lg lg:max-w-xl xl:max-w-[560px] space-y-3 sm:space-y-3.5 lg:space-y-3.5 xl:space-y-4 will-change-transform"
-            style={{
-              transform: isHeroEntered ? "translateY(0px)" : "translateY(28px)",
-              opacity: isHeroEntered ? 1 : 0,
-              transition: "transform 850ms cubic-bezier(0.16, 1, 0.3, 1) 100ms, opacity 850ms ease-out 100ms",
-            }}
-          >
+          <div className="max-w-lg lg:max-w-xl xl:max-w-[560px] space-y-3 sm:space-y-3.5 lg:space-y-3.5 xl:space-y-4">
             {/* Brand Micro-header */}
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
+              <span ref={heroLineRef} className="w-8 h-[1.5px] bg-[#4a728e] shrink-0 block" />
+              <span ref={heroKickerRef} className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
                 {heroKicker}
               </span>
             </div>
 
             {/* Master Headline */}
-            <h1 className="text-[2rem] sm:text-5xl md:text-5xl lg:text-[2.95rem] xl:text-[3.65rem] 2xl:text-[4.15rem] font-cormorant font-semibold text-[#091e2f] leading-[1.08] sm:leading-[1.04] tracking-tight">
+            <h1 ref={heroHeadlineRef} className="text-[2rem] sm:text-5xl md:text-5xl lg:text-[2.95rem] xl:text-[3.65rem] 2xl:text-[4.15rem] font-cormorant font-semibold text-[#091e2f] leading-[1.08] sm:leading-[1.04] tracking-tight">
               {heroHeadline}
             </h1>
 
             {/* Subtext */}
-            <p className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-slate-700 leading-relaxed max-w-lg font-normal">
+            <p ref={heroSubRef} className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-slate-700 leading-relaxed max-w-lg font-normal">
               {heroSubheadline}
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-0.5">
+            <div ref={heroCtasRef} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-0.5">
               <button
                 onClick={() => setIsQuoteModalOpen(true)}
                 className="px-6 py-3 sm:py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 shadow-md shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
@@ -494,7 +629,7 @@ export default function HomePage() {
 
             {/* Trust Highlights */}
             <div className="pt-3.5 sm:pt-4 border-t border-[#c8d9e6]/70">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2 max-w-lg lg:max-w-xl">
+              <div ref={heroHighlightsRef} className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2 max-w-lg lg:max-w-xl">
                 {heroHighlights.map((hl: any, idx: number) => {
                   const IconC = iconMap[hl.icon] || Sparkles;
                   return (
@@ -520,7 +655,8 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       {/* 1.5. HERO PRODUCT CATEGORIES (Spatial Formulary Architectural Stage) */}
       <SpatialFormularyStageShowcase onOpenQuote={handleOpenQuote} data={cmsData?.spatialStage} />

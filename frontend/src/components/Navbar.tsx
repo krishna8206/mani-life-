@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { navigationLinks } from "@/data/navigation";
 import QuoteModal from "@/components/QuoteModal";
+import { subscribeIntroState, getIntroCompleted } from "@/lib/introState";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -24,6 +25,12 @@ export default function Navbar() {
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const introStoreCompleted = useSyncExternalStore(
+    subscribeIntroState,
+    getIntroCompleted,
+    () => false
+  );
+  const introCompleted = !isHome || introStoreCompleted;
 
   // Track window scroll for desktop transparent vs solid navbar
   useEffect(() => {
@@ -69,11 +76,16 @@ export default function Navbar() {
 
   return (
     <>
-      {/* 1. FIXED TOP NAVBAR (Always strictly 56px / 64px on top) */}
+      {/* 1. FIXED TOP NAVBAR (Always strictly 56px / 64px on top; hidden on Home during scroll-video intro) */}
       <header
-        className={`fixed top-0 left-0 right-0 z-[60] w-full transition-all duration-300 ${
+        aria-hidden={isHome && !introCompleted}
+        className={`fixed top-0 left-0 right-0 z-[60] w-full transition-all duration-500 ease-out ${
+          isHome && !introCompleted
+            ? "opacity-0 -translate-y-4 pointer-events-none"
+            : "opacity-100 translate-y-0 pointer-events-auto"
+        } ${
           isHome && !isScrolled && !mobileMenuOpen
-            ? "bg-white/10 backdrop-blur-[3px] border-b border-transparent"
+            ? "bg-white/15 backdrop-blur-[6px] border-b border-transparent"
             : "bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-xs"
         }`}
       >

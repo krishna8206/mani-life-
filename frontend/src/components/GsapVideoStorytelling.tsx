@@ -155,17 +155,13 @@ export default function GsapVideoStorytelling() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const clamped = Math.min(TOTAL_FRAMES - 1, Math.max(0, frameFloat));
-    const baseIdx = Math.floor(clamped);
-    const nextIdx = Math.min(TOTAL_FRAMES - 1, baseIdx + 1);
-    const blend = clamped - baseIdx;
-
-    const baseImg = getNearestLoaded(baseIdx);
-    if (!baseImg) return;
+    const exactIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(frameFloat)));
+    const frameImg = getNearestLoaded(exactIdx);
+    if (!frameImg) return;
 
     const cw = canvas.width;
     const ch = canvas.height;
-    const bgColor = baseIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
+    const bgColor = exactIdx >= Math.floor(TOTAL_FRAMES * 0.45) ? "#ffffff" : "#f4f5f7";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, cw, ch);
 
@@ -173,18 +169,8 @@ export default function GsapVideoStorytelling() {
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, cw, ch);
 
-    const metrics = drawImageToCanvas(ctx, baseImg, cw, ch, 1, clamped);
-
-    // Sub-frame crossfade blending during smooth glides; single crisp frame on fast flicks
-    const isFastScroll = Math.abs(targetProgressRef.current - smoothProgressRef.current) > 0.04;
-    if (!isFastScroll && nextIdx !== baseIdx && blend > 0.04) {
-      const nextImg = imagesRef.current[nextIdx];
-      if (nextImg && nextImg.complete && nextImg.naturalWidth > 0 && nextImg !== baseImg) {
-        drawImageToCanvas(ctx, nextImg, cw, ch, blend, clamped);
-      }
-    }
-
-    ctx.globalAlpha = 1;
+    // Always render a single crisp frame at 100% opacity (zero double-exposure ghosting)
+    const metrics = drawImageToCanvas(ctx, frameImg, cw, ch, 1, exactIdx);
 
     // Mobile-only top & bottom studio feathering so 16:9 edges melt invisibly into portrait screen
     if (metrics.useContain && metrics.drawH > 0) {
@@ -303,11 +289,14 @@ export default function GsapVideoStorytelling() {
     const applyVisuals = (p: number) => {
       // Map 0..0.90 scroll progress to full 280 frames; final 10% holds end frame during veil lift
       const videoProgress = Math.min(1, p / 0.9);
-      const nextFrameFloat = videoProgress * (TOTAL_FRAMES - 1);
+      const nextFrameIdx = Math.min(
+        TOTAL_FRAMES - 1,
+        Math.max(0, Math.round(videoProgress * (TOTAL_FRAMES - 1)))
+      );
 
-      if (Math.abs(nextFrameFloat - currentFrameFloatRef.current) > 0.015) {
-        currentFrameFloatRef.current = nextFrameFloat;
-        drawFrame(nextFrameFloat);
+      if (nextFrameIdx !== currentFrameFloatRef.current) {
+        currentFrameFloatRef.current = nextFrameIdx;
+        drawFrame(nextFrameIdx);
       }
 
       // 1. Hairline bottom progress thread
@@ -379,7 +368,7 @@ export default function GsapVideoStorytelling() {
         } else {
           stageRef.current.style.opacity = "1";
           stageRef.current.style.transform = "translate3d(0, 0, 0)";
-          stageRef.current.style.filter = "blur(0px)";
+          stageRef.current.style.filter = "none";
           stageRef.current.style.pointerEvents = "auto";
         }
       }
@@ -403,8 +392,11 @@ export default function GsapVideoStorytelling() {
 
     const tick = () => {
       const diff = targetProgressRef.current - smoothProgressRef.current;
-      if (Math.abs(diff) > 0.00008) {
+      if (Math.abs(diff) > 0.00012) {
         smoothProgressRef.current += diff * 0.075;
+        applyVisuals(smoothProgressRef.current);
+      } else if (smoothProgressRef.current !== targetProgressRef.current) {
+        smoothProgressRef.current = targetProgressRef.current;
         applyVisuals(smoothProgressRef.current);
       }
       rafId = requestAnimationFrame(tick);

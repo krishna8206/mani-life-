@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  Sparkles,
   ChevronDown,
   Menu,
   X,
@@ -157,7 +156,6 @@ export default function Navbar() {
               onClick={() => setIsQuoteOpen(true)}
               className="inline-flex items-center gap-2 px-3.5 xl:px-5 py-2 xl:py-2.5 text-xs font-semibold bg-[#164666] hover:bg-[#10364f] text-white shadow-md shadow-[#164666]/20 rounded-lg transition-all hover:scale-[1.02] active:scale-95 cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sky-200" />
               <span>Request Custom Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -173,7 +171,6 @@ export default function Navbar() {
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-bold bg-[#164666] hover:bg-[#10364f] text-white rounded-lg shadow-sm active:scale-95 transition-all cursor-pointer whitespace-nowrap"
               aria-label="Request custom quote"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sky-200" />
               <span className="hidden sm:inline">Request Custom Quote</span>
               <span className="sm:hidden">Request Quote</span>
             </button>
@@ -287,7 +284,6 @@ export default function Navbar() {
               }}
               className="w-full py-2.5 bg-[#164666] hover:bg-[#10364f] active:scale-[0.98] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-sky-200" />
               <span>Request Custom Quote</span>
               <ArrowRight className="w-4 h-4" />
             </button>

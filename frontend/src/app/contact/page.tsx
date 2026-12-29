@@ -470,9 +470,6 @@ export default function ContactPage() {
           {/* RIGHT COLUMN: Enquiry Form                               */}
           {/* ──────────────────────────────────────────────────────── */}
           <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 md:p-12 border border-slate-200/90 shadow-xl relative overflow-hidden">
-            {/* Top decorative gradient bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#164666] via-[#1b628b] to-[#0284c7]" />
-
             {/* Header matching Site's Signature Style */}
             <div className="space-y-2 mb-8">
               <div className="flex items-center gap-2.5">

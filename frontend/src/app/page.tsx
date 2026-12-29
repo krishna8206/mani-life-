@@ -31,6 +31,7 @@ import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
 import BodyBathPinnedStage from "@/components/BodyBathPinnedStage";
 import HaircareDualStage from "@/components/HaircareDualStage";
+import ProcessJourneyShowcase from "@/components/ProcessJourneyShowcase";
 import { ScrollReveal, ScrollRevealStagger } from "@/components/ScrollReveal";
 
 function PumpBottleIcon({
@@ -653,61 +654,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. FROM IDEA TO REALITY */}
-      <section id="process" className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f8fafc] via-[#f0f7fb]/70 to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[450px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {processHeader.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
-              {processHeader.title}
-            </h2>
-
-            <div className="w-12 h-px bg-slate-300 mx-auto mt-4 mb-4" />
-
-            <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal">
-              {processHeader.desc}
-            </p>
-          </ScrollReveal>
-
-          <ScrollRevealStagger
-            className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 lg:gap-2.5 xl:gap-3.5 items-stretch"
-          >
-            {processSteps.map((step: any, idx: number) => (
-              <div
-                key={step.step || idx}
-                className="group relative flex flex-col items-center text-center bg-white rounded-2xl p-4 sm:p-5 lg:px-2.5 lg:py-5 xl:p-5 border border-slate-200/90 hover:border-[#164666]/40 shadow-xs hover:shadow-xl hover:shadow-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 flex-1 shrink-0"
-              >
-                {idx < processSteps.length - 1 && (
-                  <div className="hidden lg:flex absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-4 h-4 rounded-full bg-white border border-slate-200 text-[#1b628b] items-center justify-center shadow-2xs pointer-events-none">
-                    <ChevronRight className="w-2.5 h-2.5 text-[#1b628b]" strokeWidth={2.5} />
-                  </div>
-                )}
-
-                <span className="text-[10px] sm:text-[10.5px] font-bold tracking-[0.16em] text-[#164666] bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200/80 uppercase mb-3.5 group-hover:bg-[#164666] group-hover:text-white group-hover:border-[#164666] transition-colors duration-300">
-                  {step.label || `STEP ${idx + 1}`}
-                </span>
-
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#f0f7fb] border border-[#d9ecf7] text-[#164666] flex items-center justify-center mb-3.5 group-hover:bg-[#164666] group-hover:text-white group-hover:border-[#164666] group-hover:scale-105 group-hover:shadow-md transition-all duration-300">
-                  <span className="font-mono font-bold text-base">{step.step || idx + 1}</span>
-                </div>
-
-                <h3 className="text-[13.5px] sm:text-[14px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.01em] min-h-[36px] flex items-center justify-center text-center">
-                  {step.title}
-                </h3>
-              </div>
-            ))}
-          </ScrollRevealStagger>
-        </div>
-      </section>
+      {/* 4. FROM IDEA TO REALITY — Interactive Spec-to-Shelf Stage */}
+      <ProcessJourneyShowcase
+        header={processHeader}
+        steps={processSteps}
+        onOpenQuote={handleOpenQuote}
+      />
 
       {/* 3. PRODUCT CATEGORIES IN YOUR BRAND */}
       <section id="categories" className="relative pt-6 sm:pt-8 lg:pt-10 pb-6 sm:pb-8 lg:pb-10 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">

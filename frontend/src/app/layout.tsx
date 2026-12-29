@@ -81,8 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${dmSans.variable} ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${cormorant.variable} ${cinzel.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${cormorant.variable} ${cinzel.variable} antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a] font-sans selection:bg-blue-600 selection:text-white overflow-x-clip">
         <SmoothScrollProvider>

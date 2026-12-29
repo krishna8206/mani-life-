@@ -64,7 +64,7 @@ export const defaultContactData = {
     emails: [
       {
         id: 'email-1',
-        email: 'enquiry@manilifestyle.com',
+        email: 'info@manilifestyle.com',
         label: 'Inquiries',
       },
       {

@@ -149,7 +149,7 @@ const defaultCmsData = {
     emails: [
       {
         id: 'email-1',
-        email: 'enquiry@manilifestyle.com',
+        email: 'info@manilifestyle.com',
         label: 'Inquiries',
       },
       {
@@ -774,7 +774,7 @@ export default function ContactAdminPage() {
                             value={em.email}
                             onChange={(e) => handleUpdateEmail(eIdx, 'email', e.target.value)}
                             className="w-full px-2.5 py-1 bg-[#0b2136] border border-[#163e5c] rounded text-white font-medium"
-                            placeholder="e.g. enquiry@manilifestyle.com"
+                            placeholder="e.g. info@manilifestyle.com"
                           />
                           <input
                             type="text"

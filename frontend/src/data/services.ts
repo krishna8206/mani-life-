@@ -129,6 +129,35 @@ export const servicesData: ServiceDetail[] = [
     moq: "Aligned with product MOQ",
     image: "/images/services/custom-packaging.png",
   },
+  {
+    slug: "end-to-end-brand-launch",
+    title: "End-to-End Brand Launch",
+    tagline: "Turnkey formulation, packaging, compliance & pan-India dispatch under one roof",
+    shortDesc: "From formulation to packaging and regulatory documentation, we handle everything required to take your cosmetic brand to market.",
+    fullDesc: "Designed for founders and growing D2C beauty labels who want one accountable manufacturing partner from concept to retail shelf. We coordinate formulation selection or customization, primary vessel sourcing, regulatory INCI labeling, stability validation, automated filling, and pan-India logistics from our Ahmedabad WHO-GMP facility.",
+    features: [
+      "Complete turnkey launch: Formulation, filling, labeling & cartoning",
+      "500+ ready market-proven skincare, haircare & personal care bases",
+      "Custom primary packaging sourcing (droppers, airless pumps, jars, tubes)",
+      "CDSCO & cosmetic artwork compliance review before print",
+      "Batch-level Certificate of Analysis (COA) & microbiology clearance",
+      "Dedicated account coordination and pan-India dispatch support",
+    ],
+    deliverables: [
+      "Finished retail-ready units with custom labels & outer cartons",
+      "Complete COA, batch manufacturing record & stability documentation",
+      "INCI declaration & regulatory labeling text review",
+      "Export-ready master cartons with barcode & batch coding",
+    ],
+    suitableFor: [
+      "New D2C beauty & personal care brand founders",
+      "Salons, dermatologists & aesthetic clinics launching house lines",
+      "Retailers expanding into private-label skincare & haircare",
+    ],
+    timeline: "25 - 30 Business Days",
+    moq: "From 500 Units",
+    image: "/images/services-v3/v3_img4.jpg",
+  },
 ];
 
 export interface ProcessStage {

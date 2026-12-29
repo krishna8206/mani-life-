@@ -34,133 +34,68 @@ interface EmailItem {
   label?: string;
 }
 
-const defaultContactData = {
+interface ContactCmsData {
   hero: {
-    kicker: "Certified Cosmetics Manufacturer • Ahmedabad, India",
-    headlinePart1: "Contact ",
-    headlineHighlight: "Us.",
-    subheadline: "We're here to answer your questions and help you find the right solutions",
-    backgroundImage: "/images/contact-hero.webp",
-  },
+    kicker: string;
+    headlinePart1: string;
+    headlineHighlight: string;
+    subheadline: string;
+    backgroundImage: string;
+  };
   channels: {
-    eyebrow: "Direct Channels",
-    title: "Contact ",
-    highlight: "Info.",
-    description: "Feel free to ask us any questions\nor business enquiry, we will get back to you soon!",
-    contactCards: [
-      {
-        id: "card-hours",
-        category: "Shift Operating Hours",
-        primaryText: "Mon – Fri: 8.30am – 5.30pm",
-        secondaryText: "Sat (Alternate): 8.30am – 12.30pm",
-        thirdText: "",
-        link: "",
-        linkText: "",
-        copyable: false,
-        copyValue: "",
-        icon: "/images/icon-time.png",
-      },
-      {
-        id: "card-phone",
-        category: "Phone Calls",
-        primaryText: "+91 97246 81096",
-        secondaryText: "",
-        thirdText: "",
-        link: "tel:+919724681096",
-        linkText: "",
-        copyable: true,
-        copyValue: "+919724681096",
-        icon: "/images/icon-phone.png",
-      },
-      {
-        id: "card-whatsapp",
-        category: "Instant WhatsApp Chat",
-        primaryText: "+91 97246 81096",
-        secondaryText: "",
-        thirdText: "",
-        link: "https://wa.me/919724681096",
-        linkText: "Chat",
-        copyable: false,
-        copyValue: "",
-        icon: "/images/icon-whatsapp.png",
-      },
-      {
-        id: "card-location",
-        category: "Factory Cleanroom Address",
-        primaryText: "Plot No. C5, Road No. 5,",
-        secondaryText: "Gopal Charan Industrial Hub,",
-        thirdText: "Bakrol Bajrang, 382430, Ahmedabad",
-        link: "",
-        linkText: "",
-        copyable: true,
-        copyValue: "Plot No. C5, Road No. 5, Gopal Charan Industrial Hub, Bakrol Bajrang, 382430, Ahmedabad",
-        icon: "/images/icon-location.png",
-      },
-    ] as ContactCard[],
-    emails: [
-      {
-        id: "email-1",
-        email: "enquiry@manilifestyle.com",
-        label: "Inquiries",
-      },
-      {
-        id: "email-2",
-        email: "sales@manilifestyle.com",
-        label: "Sales",
-      },
-    ] as EmailItem[],
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    description: string;
+    contactCards: ContactCard[];
+    emails: EmailItem[];
     plantVisit: {
-      title: "Schedule Cleanroom Plant Visit",
-      description:
-        "Brand founders, salon owners, and procurement teams are warmly invited to inspect our automated vacuum homogenizers, microbiology QA lab, and Class 100,000 cleanroom.",
-      buttonText: "Book Factory Inspection Date",
-      whatsappUrl:
-        "https://wa.me/919724681096?text=Hello%20Mani%20Lifestyle,%20I%20would%20like%20to%20schedule%20a%20cleanroom%20factory%20inspection%20visit.",
-    },
-  },
+      title: string;
+      description: string;
+      buttonText: string;
+      whatsappUrl: string;
+    };
+  };
   enquiryForm: {
-    eyebrow: "Send an Inquiry",
-    title: "Enquiry ",
-    highlight: "Form.",
-    description: "Fill in the details below and our formulation compounding team will contact you promptly.",
-    nameLabel: "Name",
-    namePlaceholder: "Enter Your Name",
-    emailLabel: "E-mail",
-    emailPlaceholder: "Enter Your Email",
-    phoneLabel: "Contact Number",
-    phonePlaceholder: "Enter Your Contact Number",
-    messageLabel: "About Your Project",
-    messagePlaceholder: "Tell Us About Your Project",
-    submitButtonText: "Submit",
-    scriptUrl:
-      "https://script.google.com/macros/s/AKfycbzWRCmWe0G4_I7MpDhdwo_Tm_Vokm2g6BiR14bvRpTPaPDo_deU_wSh99iGSfnSZZGhtA/exec",
-    sourceFormTag: "Contact Us Form",
-    successTitle: "Success! Your query has been submitted.",
-    successDescription:
-      "Thank you for reaching out to Mani Lifestyle. Our technical and business team has received your inquiry and will contact you shortly.",
-    whatsappCtaText: "Connect via WhatsApp",
-    whatsappUrl:
-      "https://wa.me/919724681096?text=Hello%20Mani%20Lifestyle,%20I%20have%20submitted%20the%20contact%20enquiry%20form.",
-    resetButtonText: "Submit Another Query",
-  },
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    description: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitButtonText: string;
+    scriptUrl?: string;
+    sourceFormTag?: string;
+    successTitle: string;
+    successDescription: string;
+    whatsappCtaText: string;
+    whatsappUrl: string;
+    resetButtonText: string;
+  };
   facilityMap: {
-    eyebrow: "Manufacturing Headquarters",
-    title: "Visit Our ",
-    highlight: "Cleanroom Facility.",
-    subtitle: "Plot No. C5, Road No. 5, Gopal Charan Industrial Hub, Bakrol Bajrang, 382430, Ahmedabad, Gujarat, India.",
-    badgeTitle: "Gopal Charan Industrial Hub",
-    badgeSubtitle: "30 minutes from Sardar Vallabhbhai Patel International Airport (AMD)",
-    directionsButtonText: "Get Driving Directions",
-    directionsUrl: "https://maps.google.com/?q=Gopal+Charan+Industrial+Hub,+Bakrol+Bajrang,+Ahmedabad+382430",
-    copyAddressButtonText: "Copy Address",
-    fullAddress: "Plot No. C5, Road No. 5, Gopal Charan Industrial Hub, Bakrol Bajrang, 382430, Ahmedabad",
-    mapEmbedUrl:
-      "https://maps.google.com/maps?q=Gopal+Charan+Industrial+Hub,+Bakrol+Bajrang,+Ahmedabad+382430&t=&z=14&ie=UTF8&iwloc=&output=embed",
-  },
-};
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    subtitle: string;
+    badgeTitle: string;
+    badgeSubtitle: string;
+    directionsButtonText: string;
+    directionsUrl: string;
+    copyAddressButtonText: string;
+    fullAddress: string;
+    mapEmbedUrl: string;
+  };
+}
 
 export default function ContactPage() {
-  const [cms, setCms] = useState(defaultContactData);
+  const [cms, setCms] = useState<ContactCmsData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -174,36 +109,55 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedType, setCopiedType] = useState<string | null>(null);
 
+  const loadContactCms = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/contact-page`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(`Failed to load contact details (${res.status})`);
+      }
+      const data = await res.json();
+      if (!data || !data.hero || !data.channels) {
+        throw new Error("Contact page data is empty.");
+      }
+      setLoadError(null);
+      setCms(data as ContactCmsData);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : "Unable to load contact page data."
+      );
+    }
+  };
+
   useEffect(() => {
-    async function loadContactCms() {
+    let cancelled = false;
+    (async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/api/contact-page`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.hero) {
-            setCms({
-              hero: { ...defaultContactData.hero, ...(data.hero || {}) },
-              channels: {
-                ...defaultContactData.channels,
-                ...(data.channels || {}),
-                contactCards: data.channels?.contactCards || defaultContactData.channels.contactCards,
-                emails: data.channels?.emails || defaultContactData.channels.emails,
-                plantVisit: {
-                  ...defaultContactData.channels.plantVisit,
-                  ...(data.channels?.plantVisit || {}),
-                },
-              },
-              enquiryForm: { ...defaultContactData.enquiryForm, ...(data.enquiryForm || {}) },
-              facilityMap: { ...defaultContactData.facilityMap, ...(data.facilityMap || {}) },
-            });
-          }
+        const res = await fetch(`${API_BASE_URL}/api/contact-page`, {
+          cache: "no-store",
+        });
+        if (!res.ok) {
+          throw new Error(`Failed to load contact details (${res.status})`);
+        }
+        const data = await res.json();
+        if (!data || !data.hero || !data.channels) {
+          throw new Error("Contact page data is empty.");
+        }
+        if (!cancelled) {
+          setCms(data as ContactCmsData);
         }
       } catch (err) {
-        // Fallback to initial state gracefully
-        console.warn("Contact CMS loading using fallback defaults:", err);
+        if (!cancelled) {
+          setLoadError(
+            err instanceof Error ? err.message : "Unable to load contact page data."
+          );
+        }
       }
-    }
-    loadContactCms();
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleCopy = (text: string, type: string) => {
@@ -222,7 +176,7 @@ export default function ContactPage() {
       .replace(/^["']|["']$/g, "");
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawKey);
     const accessKey = isUuid ? rawKey : "444155b3-93d2-4724-b9fc-ce418b41fce4";
-    const scriptUrl = cms.enquiryForm.scriptUrl || defaultContactData.enquiryForm.scriptUrl;
+    const scriptUrl = cms?.enquiryForm?.scriptUrl || "";
 
     try {
       // 1. Send enquiry email directly to Marketing@manilifestyle.com via Web3Forms
@@ -241,7 +195,7 @@ export default function ContactPage() {
           email: formData.email,
           phone: formData.phone,
           message: formData.message || "No message provided.",
-          source: cms.enquiryForm.sourceFormTag || "Contact Us Form",
+          source: cms?.enquiryForm?.sourceFormTag || "Contact Us Form",
         }),
       });
 
@@ -257,7 +211,7 @@ export default function ContactPage() {
         sheetData.append("Email Address", formData.email);
         sheetData.append("Contact Number", formData.phone);
         sheetData.append("Message", formData.message || "No message provided.");
-        sheetData.append("Source Form", cms.enquiryForm.sourceFormTag || "Contact Us Form");
+        sheetData.append("Source Form", cms?.enquiryForm?.sourceFormTag || "Contact Us Form");
         fetch(scriptUrl, {
           method: "POST",
           body: sheetData,
@@ -278,6 +232,51 @@ export default function ContactPage() {
       setIsSubmitting(false);
     }
   };
+
+  if (loadError) {
+    return (
+      <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] relative overflow-hidden font-sans flex items-center justify-center px-4">
+        <CosmeticAmbientBackground />
+        <div className="relative z-10 max-w-md w-full rounded-2xl bg-white/95 border border-slate-200 p-8 text-center shadow-sm space-y-4">
+          <h1 className="text-xl font-heading font-semibold text-[#091e2f]">
+            Unable to Load Contact Information
+          </h1>
+          <p className="text-sm text-slate-600">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setLoadError(null);
+              loadContactCms();
+            }}
+            className="px-6 py-2.5 rounded-lg bg-[#164666] hover:bg-[#10364f] text-white text-sm font-medium transition-colors cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!cms) {
+    return (
+      <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] relative overflow-hidden font-sans">
+        <CosmeticAmbientBackground />
+        <section className="pt-20 pb-16 sm:pt-24 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start animate-pulse">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="h-4 w-56 rounded bg-slate-200" />
+              <div className="h-10 w-64 rounded bg-slate-200" />
+              <div className="h-4 w-full max-w-sm rounded bg-slate-200" />
+              <div className="h-24 w-full rounded-2xl bg-white/80 border border-slate-200/70" />
+              <div className="h-24 w-full rounded-2xl bg-white/80 border border-slate-200/70" />
+              <div className="h-24 w-full rounded-2xl bg-white/80 border border-slate-200/70" />
+            </div>
+            <div className="lg:col-span-7 h-[520px] rounded-3xl bg-white/85 border border-slate-200/70" />
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white relative overflow-hidden font-sans">

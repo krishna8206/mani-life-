@@ -22,7 +22,20 @@ interface ServiceOrganicCardProps {
   };
   index: number;
   isServicesVisible: boolean;
-  onOpenQuote: (serviceTitle: string) => void;
+  onOpenQuote?: (serviceTitle: string) => void;
+}
+
+function resolveServiceHref(service: { title: string; link?: string }): string {
+  if (service.link && service.link.startsWith("/services/")) {
+    return service.link;
+  }
+  const t = service.title.toLowerCase();
+  if (t.includes("private")) return "/services/private-label";
+  if (t.includes("contract")) return "/services/contract-manufacturing";
+  if (t.includes("custom")) return "/services/custom-formulation";
+  if (t.includes("brand") || t.includes("launch")) return "/services/end-to-end-brand-launch";
+  if (t.includes("packaging")) return "/services/packaging-solutions";
+  return "/services";
 }
 
 const serviceFeatureTags: Record<number, string[]> = {
@@ -37,13 +50,13 @@ export function ServiceOrganicCard({
   preset,
   index,
   isServicesVisible,
-  onOpenQuote,
 }: ServiceOrganicCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const [sheenActive, setSheenActive] = useState(false);
 
+  const detailHref = resolveServiceHref(service);
   const tags = serviceFeatureTags[index % 4] || ["Certified Quality", "Custom Specs", "Prompt Delivery"];
 
   // Ultra-smooth 3D cursor tracking tilt
@@ -153,11 +166,12 @@ export function ServiceOrganicCard({
         {/* ========================================================= */}
         {/* IMAGE STAGE WITH FLUID WAVE CUT (z-10)                   */}
         {/* ========================================================= */}
-        <div
+        <Link
+          href={detailHref}
           style={{
             transform: "translateZ(12px)",
           }}
-          className="relative w-full h-[195px] sm:h-[205px] lg:h-[215px] bg-sky-50 overflow-hidden shrink-0 transition-transform duration-500"
+          className="relative block w-full h-[195px] sm:h-[205px] lg:h-[215px] bg-sky-50 overflow-hidden shrink-0 transition-transform duration-500"
         >
           <div
             style={{ clipPath: `url(#service-wave-${service.id || index})` }}
@@ -209,7 +223,7 @@ export function ServiceOrganicCard({
               />
             </svg>
           </div>
-        </div>
+        </Link>
 
         {/* ========================================================= */}
         {/* TEXT CONTENT & RICH SPECIFICATIONS (z-25)                 */}
@@ -228,7 +242,7 @@ export function ServiceOrganicCard({
             </div>
 
             <h3 className="text-lg sm:text-[19px] lg:text-[20px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.01em] mb-1">
-              <Link href={service.link || "/services"}>{service.title}</Link>
+              <Link href={detailHref}>{service.title}</Link>
             </h3>
 
             <p className="text-xs sm:text-[12.5px] text-slate-600 leading-relaxed font-normal mb-2.5 line-clamp-2">
@@ -248,21 +262,26 @@ export function ServiceOrganicCard({
             </div>
           </div>
 
-          {/* Bottom Interactive Action Area */}
+          {/* Bottom Interactive Action Area — Navigates to Service Detail Page */}
           <div
             style={{ transform: "translateZ(38px)" }}
-            className="flex items-center justify-end pt-2 border-t border-sky-100/90 mt-1"
+            className="flex items-center justify-between pt-2 border-t border-sky-100/90 mt-1"
           >
-            <button
-              type="button"
-              onClick={() => onOpenQuote(service.title)}
-              aria-label={`Inquire about ${service.title}`}
+            <Link
+              href={detailHref}
+              className="text-[11px] font-semibold text-[#164666] hover:text-[#091e2f] transition-colors"
+            >
+              View Service Details
+            </Link>
+            <Link
+              href={detailHref}
+              aria-label={`View details for ${service.title}`}
               className="group/btn relative w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#1b628b] hover:bg-[#13496b] text-white flex items-center justify-center shadow-md shadow-[#1b628b]/25 transition-all duration-300 hover:scale-115 active:scale-95 cursor-pointer overflow-hidden shrink-0"
             >
               {/* Button Hover Glow Ripple */}
               <div className="absolute inset-0 bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" />
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

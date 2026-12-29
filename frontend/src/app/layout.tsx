@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import QuickActionBar from "@/components/QuickActionBar";
 import InitialPreloader from "@/components/InitialPreloader";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -84,11 +85,13 @@ export default function RootLayout({
       className={`${dmSans.variable} ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${cormorant.variable} ${cinzel.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a] font-sans selection:bg-blue-600 selection:text-white overflow-x-clip">
-        <InitialPreloader />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <QuickActionBar />
+        <SmoothScrollProvider>
+          <InitialPreloader />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <QuickActionBar />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

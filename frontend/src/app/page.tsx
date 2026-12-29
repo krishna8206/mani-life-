@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import gsap from "gsap";
 import { API_BASE_URL } from "@/lib/config";
 import {
   Sparkles,
@@ -31,7 +30,7 @@ import SpatialFormularyStageShowcase from "@/components/SpatialFormularyStageSho
 import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
 import BodyBathPinnedStage from "@/components/BodyBathPinnedStage";
-import HeroAtelierGallery from "@/components/HeroAtelierGallery";
+import HaircareDualStage from "@/components/HaircareDualStage";
 import { ScrollReveal, ScrollRevealStagger } from "@/components/ScrollReveal";
 
 function PumpBottleIcon({
@@ -265,12 +264,6 @@ export default function HomePage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quotePreselectedCategory, setQuotePreselectedCategory] = useState("Face Serums");
 
-  const heroKickerRef = useRef<HTMLDivElement>(null);
-  const heroHeadlineRef = useRef<HTMLHeadingElement>(null);
-  const heroSubRef = useRef<HTMLParagraphElement>(null);
-  const heroCtasRef = useRef<HTMLDivElement>(null);
-  const heroHighlightsRef = useRef<HTMLDivElement>(null);
-  const heroPlayedRef = useRef(false);
   const servicesSectionRef = useRef<HTMLDivElement>(null);
   const [isServicesVisible, setIsServicesVisible] = useState(false);
 
@@ -317,66 +310,6 @@ export default function HomePage() {
     }
     setIsQuoteModalOpen(true);
   };
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (heroPlayedRef.current) return;
-      heroPlayedRef.current = true;
-
-      const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
-
-      if (heroKickerRef.current) {
-        tl.fromTo(
-          heroKickerRef.current,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
-          0
-        );
-      }
-
-      if (heroHeadlineRef.current) {
-        tl.fromTo(
-          heroHeadlineRef.current,
-          { opacity: 0, y: 26 },
-          { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
-          0.08
-        );
-      }
-
-      if (heroSubRef.current) {
-        tl.fromTo(
-          heroSubRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-          0.18
-        );
-      }
-
-      if (heroCtasRef.current) {
-        tl.fromTo(
-          heroCtasRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-          0.26
-        );
-      }
-
-      if (heroHighlightsRef.current) {
-        const items = heroHighlightsRef.current.children;
-        tl.fromTo(
-          items,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" },
-          0.42
-        );
-      }
-    });
-
-    return () => {
-      heroPlayedRef.current = false;
-      ctx.revert();
-    };
-  }, []);
 
   useEffect(() => {
     const el = servicesSectionRef.current;
@@ -483,108 +416,16 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white">
-      {/* 1. HERO SECTION — 100dvh Luxury Editorial & 3D Atelier */}
-      <section
-        id="home-hero"
-        className="relative w-full min-h-[100dvh] flex flex-col justify-between bg-gradient-to-b from-[#edf6fc] via-[#f7fbfe] to-[#ffffff] border-b border-slate-200/80 overflow-hidden pt-22 sm:pt-24 pb-6 sm:pb-8"
-      >
-        {/* Ambient Studio Light Spheres */}
-        <div className="absolute -top-32 left-1/3 -translate-x-1/2 w-[820px] h-[420px] bg-sky-200/35 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-12 -right-24 w-[480px] h-[380px] bg-blue-100/40 rounded-full blur-[120px] pointer-events-none" />
-
-        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 w-full flex-1 flex flex-col justify-between">
-          {/* 1A. 2-Column Editorial + Real-Time 3D Showcase */}
-          <div className="my-auto py-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-            {/* Left Editorial Copy (No Capsules, No Generic Icons) */}
-            <div className="lg:col-span-6 text-left space-y-5">
-              <div
-                ref={heroKickerRef}
-                className="flex items-center gap-3"
-              >
-                <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.22em] font-semibold text-[#164666]">
-                  {heroKicker}
-                </span>
-              </div>
-
-              <h1
-                ref={heroHeadlineRef}
-                className="text-[2.15rem] sm:text-5xl lg:text-[3.15rem] xl:text-[3.65rem] font-heading font-medium text-[#091e2f] leading-[1.1] tracking-[-0.028em]"
-              >
-                {heroHeadline}
-              </h1>
-
-              <p
-                ref={heroSubRef}
-                className="text-xs sm:text-sm lg:text-[15px] text-slate-600 leading-relaxed max-w-xl font-normal"
-              >
-                {heroSubheadline}
-              </p>
-
-              <div
-                ref={heroCtasRef}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
-              >
-                <button
-                  onClick={() => setIsQuoteModalOpen(true)}
-                  className="px-7 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-[#164666]/18 transition-all hover:translate-y-[-1px] active:translate-y-0 cursor-pointer"
-                >
-                  <span>{heroPrimaryCta}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <Link
-                  href="/services"
-                  className="px-7 py-3.5 bg-white/85 hover:bg-white text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-slate-300/80 hover:border-[#164666] text-center transition-all"
-                >
-                  {heroSecondaryCta}
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Interactive GSAP Atelier Depth Gallery */}
-            <div className="lg:col-span-6">
-              <HeroAtelierGallery />
-            </div>
-          </div>
-
-          {/* 1B. Architectural Editorial Spec Bar (No Capsules, No Icon Boxes) */}
-          <div className="w-full flex flex-col items-center gap-3 pt-2">
-            <div
-              ref={heroHighlightsRef}
-              className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 border-y border-slate-200/80 py-3.5"
-            >
-              {heroHighlights.map((hl: any, idx: number) => (
-                <Link
-                  key={hl.id || idx}
-                  href={hl.link || "/services"}
-                  className={`group flex flex-col justify-center transition-colors ${
-                    idx > 0 ? "sm:border-l sm:border-slate-200/80 sm:pl-6" : ""
-                  }`}
-                >
-                  <span className="text-[9.5px] font-mono font-semibold uppercase tracking-[0.18em] text-[#1b628b]">
-                    0{idx + 1}
-                  </span>
-                  <div className="text-xs sm:text-[13px] font-semibold text-[#0f172a] group-hover:text-[#164666] leading-snug mt-0.5">
-                    {hl.title}
-                  </div>
-                  <div className="text-[10.5px] text-slate-500 leading-tight mt-0.5">
-                    {hl.subtitle}
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <a
-              href="#body-bath-gsap-stage"
-              className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#164666]/75 hover:text-[#164666] transition-colors"
-            >
-              <span>Scroll to explore</span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* 1 & 1.15. TWO-SECTION CONTINUOUS HAIRCARE BOTTLE JOURNEY */}
+      <HaircareDualStage
+        heroKicker={heroKicker}
+        heroHeadline={heroHeadline}
+        heroSubheadline={heroSubheadline}
+        heroPrimaryCta={heroPrimaryCta}
+        heroSecondaryCta={heroSecondaryCta}
+        heroHighlights={heroHighlights}
+        onOpenQuote={handleOpenQuote}
+      />
 
       {/* 1.25. SINGLE UNIFIED GSAP PINNED STAGE — Body & Bath Color Transformation (v4) */}
       <BodyBathPinnedStage onOpenQuote={handleOpenQuote} />

@@ -27,10 +27,14 @@
   }
 
   html {
-    scroll-behavior: smooth;
     background-color: var(--brand-bg);
     font-family: var(--font-sans);
     overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
   }
 
   body {
@@ -481,4 +485,37 @@
 
 .btn-shimmer-sweep:hover::after {
   transform: translateX(320%) skewX(-25deg);
+}
+
+/* --- CLEAN SPRINGY LUXURY PILL BUTTON TRANSITION --- */
+.btn-pill-spring {
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.btn-pill-spring:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-pill-spring:active {
+  transform: translateY(0px) scale(0.96);
+}
+
+/* --- SUBTLE LUXURY HERO TEXT GLINT & GLASS ORB DRIFT --- */
+@keyframes hero-ocean-glint {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-glint-text {
+  background: linear-gradient(110deg, #0b2b42 0%, #144769 36%, #287aad 50%, #144769 64%, #0b2b42 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-ocean-glint 7s ease-in-out infinite;
 }

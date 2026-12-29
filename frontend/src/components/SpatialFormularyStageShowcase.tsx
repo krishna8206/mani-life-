@@ -182,7 +182,7 @@ export default function SpatialFormularyStageShowcase({
                 </div>
 
                 {/* Middle Fixed-Height Bottle Uncap Stage */}
-                <div className="relative h-[245px] w-full flex items-end justify-center my-4 overflow-visible">
+                <div className="relative h-[306px] w-full flex items-end justify-center my-2 overflow-visible">
                   {/* Ambient Aura Under Bottle */}
                   <div
                     className="absolute bottom-3 w-36 h-36 rounded-full blur-2xl transition-opacity duration-500 pointer-events-none"
@@ -192,9 +192,9 @@ export default function SpatialFormularyStageShowcase({
                     }}
                   />
 
-                  {/* Subtle Reveal Callout When Uncapped */}
+                  {/* Subtle Reveal Callout When Uncapped (Positioned cleanly above max cap lift) */}
                   <div
-                    className={`absolute top-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-md bg-white/95 border border-slate-200/90 shadow-xs text-[10px] font-mono font-semibold text-[#164666] transition-all duration-400 pointer-events-none z-30 ${
+                    className={`absolute top-0 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-md bg-white/95 border border-slate-200/90 shadow-xs text-[10px] font-mono font-semibold text-[#164666] transition-all duration-400 pointer-events-none z-40 ${
                       isUncapped
                         ? "opacity-100 translate-y-0"
                         : "opacity-0 translate-y-2"
@@ -231,8 +231,8 @@ export default function SpatialFormularyStageShowcase({
                         height: "56px",
                         transformOrigin: "center top",
                         transform: isUncapped
-                          ? `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(-26px) rotate(3deg)`
-                          : `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(0px) rotate(0deg)`,
+                          ? `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(-28px)`
+                          : `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(0px)`,
                         borderRadius: "9999px",
                         background:
                           item.num === "03"
@@ -255,8 +255,8 @@ export default function SpatialFormularyStageShowcase({
                         width: `${item.capSize.w}px`,
                         height: `${item.capSize.h}px`,
                         transform: isUncapped
-                          ? `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(-26px) rotate(3deg)`
-                          : `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(0px) rotate(0deg)`,
+                          ? `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(-28px)`
+                          : `translateX(calc(-50% + ${item.capSize.offsetX}px)) translateY(0px)`,
                         clipPath: item.capSize.clipBottomPx
                           ? `inset(0 0 ${item.capSize.clipBottomPx}px 0)`
                           : undefined,

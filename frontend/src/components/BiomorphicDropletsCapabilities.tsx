@@ -202,7 +202,7 @@ export default function BiomorphicDropletsCapabilities({ capabilities: propsCaps
 
                   {/* Droplet Center Node: Luxury Serif Numeral + Cosmetic Instrument Icon */}
                   <div className="relative z-10 flex flex-col items-center">
-                    <span className="text-xs font-cormorant font-bold text-[#164666] tracking-widest mb-1">
+                    <span className="text-xs font-sans font-bold text-[#164666] tracking-widest mb-1">
                       {droplet.num}
                     </span>
                     <div className="w-10 h-10 rounded-full bg-white/95 text-[#164666] flex items-center justify-center shadow-xs border border-sky-200/70 group-hover:bg-[#164666] group-hover:text-white group-hover:border-[#164666] transition-all duration-300">
@@ -222,7 +222,7 @@ export default function BiomorphicDropletsCapabilities({ capabilities: propsCaps
 
                   {/* Unified Height Title Block */}
                   <div className="min-h-[58px] flex flex-col justify-center items-center mb-2">
-                    <h3 className="text-xl sm:text-[22px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-[19px] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors tracking-[-0.02em] leading-snug">
                       {droplet.title}
                     </h3>
                     <span className="text-[11px] font-sans uppercase tracking-wider font-semibold text-[#164666] mt-0.5">

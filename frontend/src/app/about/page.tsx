@@ -414,9 +414,9 @@ export default function AboutPage() {
               </div>
 
               {/* Signature Master Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-cormorant font-semibold text-[#091e2f] leading-[1.08] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.95rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {data.hero.headlinePart1}{" "}
-                <span className="font-cormorant font-semibold text-[#164666] block sm:inline">
+                <span className="font-heading font-semibold text-[#164666] block sm:inline">
                   {data.hero.headlineHighlight}
                 </span>
               </h1>
@@ -499,9 +499,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whoWeAre.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.whoWeAre.highlight}
               </span>
             </h2>
@@ -548,9 +548,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whyWeExist.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.whyWeExist.highlight}
               </span>
             </h2>
@@ -584,9 +584,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whatWeDo.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.whatWeDo.highlight}
               </span>
             </h2>
@@ -620,9 +620,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.productExpertise.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.productExpertise.highlight}
               </span>
             </h2>
@@ -656,9 +656,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.vision.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.vision.highlight}
               </span>
             </h2>
@@ -692,9 +692,9 @@ export default function AboutPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.infrastructure.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {data.infrastructure.highlight}
               </span>
             </h2>
@@ -742,7 +742,7 @@ export default function AboutPage() {
 
                     {/* Content */}
                     <div className="flex-1">
-                      <h3 className="text-base sm:text-[17px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug">
+                      <h3 className="text-base sm:text-[17px] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em]">
                         {feat.title}
                       </h3>
                       <p className="text-xs text-slate-500 leading-relaxed font-normal mt-0.5">
@@ -773,7 +773,7 @@ export default function AboutPage() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {data.consultationCta.title}
           </h2>
 

@@ -451,9 +451,9 @@ export default function ProductsPage() {
           </div>
 
           {/* Master Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.08]">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.12]">
             {cms.hero.headlinePart1}
-            <span className="font-cormorant font-semibold text-[#164666]">
+            <span className="font-heading font-semibold text-[#164666]">
               {cms.hero.headlineHighlight}
             </span>
           </h1>
@@ -505,9 +505,9 @@ export default function ProductsPage() {
             </span>
             <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {cms.personalCareSection.title}
-            <span className="font-cormorant font-semibold text-[#164666]">
+            <span className="font-heading font-semibold text-[#164666]">
               {cms.personalCareSection.highlight}
             </span>
           </h2>
@@ -578,9 +578,9 @@ export default function ProductsPage() {
             </span>
             <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {cms.skinCareSection.title}
-            <span className="font-cormorant font-semibold text-[#164666]">
+            <span className="font-heading font-semibold text-[#164666]">
               {cms.skinCareSection.highlight}
             </span>
           </h2>
@@ -642,10 +642,10 @@ export default function ProductsPage() {
                 })}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-cormorant font-semibold text-white tracking-tight leading-[1.12]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.45rem] font-heading font-medium text-white tracking-[-0.025em] leading-[1.18]">
               {cms.ctaSection.heading}
               <br />
-              <span className="font-cormorant font-semibold text-sky-200">
+              <span className="font-heading font-semibold text-sky-200">
                 {cms.ctaSection.highlight}
               </span>
             </h2>

@@ -1,17 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { API_BASE_URL } from "@/lib/config";
-import {
-  INTRO_STATE_EVENT,
-  getIntroCompleted,
-  setIntroCompleted,
-  shouldSkipVideoIntro,
-  subscribeSkipIntro,
-} from "@/lib/introState";
 import {
   Sparkles,
   ArrowRight,
@@ -37,7 +30,8 @@ import CertificatePlaqueCard from "@/components/CertificatePlaqueCard";
 import SpatialFormularyStageShowcase from "@/components/SpatialFormularyStageShowcase";
 import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
-import GsapVideoStorytelling from "@/components/GsapVideoStorytelling";
+import BodyBathPinnedStage from "@/components/BodyBathPinnedStage";
+import HeroAtelierGallery from "@/components/HeroAtelierGallery";
 import { ScrollReveal, ScrollRevealStagger } from "@/components/ScrollReveal";
 
 function PumpBottleIcon({
@@ -270,16 +264,8 @@ export default function HomePage() {
   const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(0);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quotePreselectedCategory, setQuotePreselectedCategory] = useState("Face Serums");
-  const skipVideoIntro = useSyncExternalStore(
-    subscribeSkipIntro,
-    shouldSkipVideoIntro,
-    () => false
-  );
 
-  const heroVisualRef = useRef<HTMLDivElement>(null);
-  const heroLeftRef = useRef<HTMLDivElement>(null);
-  const heroLineRef = useRef<HTMLSpanElement>(null);
-  const heroKickerRef = useRef<HTMLSpanElement>(null);
+  const heroKickerRef = useRef<HTMLDivElement>(null);
   const heroHeadlineRef = useRef<HTMLHeadingElement>(null);
   const heroSubRef = useRef<HTMLParagraphElement>(null);
   const heroCtasRef = useRef<HTMLDivElement>(null);
@@ -333,145 +319,64 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    let cleanupListeners: (() => void) | undefined;
-
     const ctx = gsap.context(() => {
-      const playHeroEntrance = () => {
-        if (heroPlayedRef.current) return;
-        heroPlayedRef.current = true;
+      if (heroPlayedRef.current) return;
+      heroPlayedRef.current = true;
 
-        const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+      const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
 
-        // Right side glides in from the right in 3D perspective
-        if (heroVisualRef.current) {
-          tl.fromTo(
-            heroVisualRef.current,
-            { opacity: 0, x: 75, scale: 1.06, rotateY: -12 },
-            { opacity: 1, x: 0, scale: 1, rotateY: 0, duration: 1.25, ease: "power3.out" },
-            0
-          );
-        }
-
-        // Left column converges from the left simultaneously
-        if (heroLeftRef.current) {
-          tl.fromTo(
-            heroLeftRef.current,
-            { opacity: 0, x: -55 },
-            { opacity: 1, x: 0, duration: 1.05, ease: "power3.out" },
-            0.05
-          );
-        }
-
-        if (heroLineRef.current) {
-          tl.fromTo(
-            heroLineRef.current,
-            { scaleX: 0, transformOrigin: "left center" },
-            { scaleX: 1, duration: 0.7, ease: "power3.out" },
-            0.14
-          );
-        }
-
-        if (heroKickerRef.current) {
-          tl.fromTo(
-            heroKickerRef.current,
-            { opacity: 0, x: -16 },
-            { opacity: 1, x: 0, duration: 0.65, ease: "power2.out" },
-            0.2
-          );
-        }
-
-        if (heroHeadlineRef.current) {
-          tl.fromTo(
-            heroHeadlineRef.current,
-            { opacity: 0, y: 28 },
-            { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
-            0.24
-          );
-        }
-
-        if (heroSubRef.current) {
-          tl.fromTo(
-            heroSubRef.current,
-            { opacity: 0, y: 22 },
-            { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
-            0.34
-          );
-        }
-
-        if (heroCtasRef.current) {
-          tl.fromTo(
-            heroCtasRef.current,
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
-            0.44
-          );
-        }
-
-        if (heroHighlightsRef.current) {
-          const items = heroHighlightsRef.current.children;
-          tl.fromTo(
-            items,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" },
-            0.52
-          );
-        }
-      };
-
-      if (skipVideoIntro || getIntroCompleted()) {
-        setIntroCompleted(true);
-        playHeroEntrance();
-        return;
+      if (heroKickerRef.current) {
+        tl.fromTo(
+          heroKickerRef.current,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+          0
+        );
       }
 
-      // First visit: start hidden until scroll-video reaches completion
-      const initTargets = [
-        heroVisualRef.current,
-        heroLeftRef.current,
-        heroKickerRef.current,
-        heroHeadlineRef.current,
-        heroSubRef.current,
-        heroCtasRef.current,
-      ].filter(Boolean);
-      gsap.set(initTargets, { opacity: 0 });
-      if (heroLineRef.current) gsap.set(heroLineRef.current, { scaleX: 0 });
+      if (heroHeadlineRef.current) {
+        tl.fromTo(
+          heroHeadlineRef.current,
+          { opacity: 0, y: 26 },
+          { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" },
+          0.08
+        );
+      }
+
+      if (heroSubRef.current) {
+        tl.fromTo(
+          heroSubRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" },
+          0.18
+        );
+      }
+
+      if (heroCtasRef.current) {
+        tl.fromTo(
+          heroCtasRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          0.26
+        );
+      }
+
       if (heroHighlightsRef.current) {
-        gsap.set(heroHighlightsRef.current.children, { opacity: 0 });
+        const items = heroHighlightsRef.current.children;
+        tl.fromTo(
+          items,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" },
+          0.42
+        );
       }
-
-      const onIntroState = (e: Event) => {
-        const completed = Boolean((e as CustomEvent<{ completed: boolean }>).detail?.completed);
-        if (completed) {
-          playHeroEntrance();
-        }
-      };
-      window.addEventListener(INTRO_STATE_EVENT, onIntroState);
-
-      const heroEl = document.getElementById("home-hero");
-      const observer = heroEl
-        ? new IntersectionObserver(
-            ([entry]) => {
-              if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
-                playHeroEntrance();
-              }
-            },
-            { threshold: [0.35] }
-          )
-        : null;
-      if (heroEl && observer) observer.observe(heroEl);
-
-      cleanupListeners = () => {
-        window.removeEventListener(INTRO_STATE_EVENT, onIntroState);
-        observer?.disconnect();
-      };
     });
 
     return () => {
-      cleanupListeners?.();
       heroPlayedRef.current = false;
       ctx.revert();
     };
-  }, [skipVideoIntro]);
+  }, []);
 
   useEffect(() => {
     const el = servicesSectionRef.current;
@@ -578,107 +483,111 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white">
-      {/* 0. GSAP 280-FRAME VIDEO STORYTELLING INTRO (First Visit Only) */}
-      {!skipVideoIntro && <GsapVideoStorytelling />}
+      {/* 1. HERO SECTION — 100dvh Luxury Editorial & 3D Atelier */}
+      <section
+        id="home-hero"
+        className="relative w-full min-h-[100dvh] flex flex-col justify-between bg-gradient-to-b from-[#edf6fc] via-[#f7fbfe] to-[#ffffff] border-b border-slate-200/80 overflow-hidden pt-22 sm:pt-24 pb-6 sm:pb-8"
+      >
+        {/* Ambient Studio Light Spheres */}
+        <div className="absolute -top-32 left-1/3 -translate-x-1/2 w-[820px] h-[420px] bg-sky-200/35 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute bottom-12 -right-24 w-[480px] h-[380px] bg-blue-100/40 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* 1. HERO SECTION (Overlapped behind video on first visit; direct flow on return) */}
-      <div className={skipVideoIntro ? "relative z-20" : "relative h-[200dvh] -mt-[200dvh] z-20"}>
-        <section
-          id="home-hero"
-          className={`${
-            skipVideoIntro ? "relative" : "sticky top-0"
-          } w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col justify-center bg-[#f0f7fb] border-b border-slate-200 overflow-hidden`}
-        >
-        <div
-          ref={heroVisualRef}
-          className="absolute right-0 top-0 bottom-0 w-full lg:w-[70%] xl:w-[65%] 2xl:w-[60%] z-0 pointer-events-none overflow-hidden will-change-transform"
-          style={{
-            perspective: "1200px",
-            transformOrigin: "right center",
-          }}
-        >
-          <div className="relative w-full h-full">
-            <Image
-              src="/images/mani-hero-right-side.jpg"
-              alt="Mani Lifestyle - Skincare & Cosmetic Formulations"
-              fill
-              priority
-              className="object-cover object-[right_center]"
-              quality={95}
-            />
-            <div className="absolute inset-y-0 left-0 w-36 sm:w-52 lg:w-72 bg-gradient-to-r from-[#f0f7fb] via-[#f0f7fb]/90 to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-[#f0f7fb]/85 sm:bg-[#f0f7fb]/75 lg:opacity-0 pointer-events-none" />
-          </div>
-        </div>
-
-        <div className="relative z-10 max-w-[1500px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-14 w-full pt-20 sm:pt-24 lg:pt-22 pb-8 sm:pb-10 lg:pb-9">
-          <div ref={heroLeftRef} className="max-w-lg lg:max-w-xl xl:max-w-[560px] space-y-3 sm:space-y-3.5 lg:space-y-3.5 xl:space-y-4 will-change-transform">
-            {/* Brand Micro-header */}
-            <div className="flex items-center gap-2.5">
-              <span ref={heroLineRef} className="w-8 h-[1.5px] bg-[#4a728e] shrink-0 block" />
-              <span ref={heroKickerRef} className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {heroKicker}
-              </span>
-            </div>
-
-            {/* Master Headline */}
-            <h1 ref={heroHeadlineRef} className="text-[2rem] sm:text-5xl md:text-5xl lg:text-[2.95rem] xl:text-[3.65rem] 2xl:text-[4.15rem] font-cormorant font-semibold text-[#091e2f] leading-[1.08] sm:leading-[1.04] tracking-tight">
-              {heroHeadline}
-            </h1>
-
-            {/* Subtext */}
-            <p ref={heroSubRef} className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-slate-700 leading-relaxed max-w-lg font-normal">
-              {heroSubheadline}
-            </p>
-
-            {/* Action Buttons */}
-            <div ref={heroCtasRef} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-0.5">
-              <button
-                onClick={() => setIsQuoteModalOpen(true)}
-                className="px-6 py-3 sm:py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 shadow-md shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 w-full flex-1 flex flex-col justify-between">
+          {/* 1A. 2-Column Editorial + Real-Time 3D Showcase */}
+          <div className="my-auto py-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            {/* Left Editorial Copy (No Capsules, No Generic Icons) */}
+            <div className="lg:col-span-6 text-left space-y-5">
+              <div
+                ref={heroKickerRef}
+                className="flex items-center gap-3"
               >
-                <span>{heroPrimaryCta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
+                <span className="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.22em] font-semibold text-[#164666]">
+                  {heroKicker}
+                </span>
+              </div>
 
-              <Link
-                href="/services"
-                className="px-6 py-3 sm:py-3.5 bg-white/90 hover:bg-white text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-[#c8d9e6] hover:border-[#164666] text-center transition-all shadow-xs backdrop-blur-xs"
+              <h1
+                ref={heroHeadlineRef}
+                className="text-[2.15rem] sm:text-5xl lg:text-[3.15rem] xl:text-[3.65rem] font-heading font-medium text-[#091e2f] leading-[1.1] tracking-[-0.028em]"
               >
-                {heroSecondaryCta}
-              </Link>
-            </div>
+                {heroHeadline}
+              </h1>
 
-            {/* Trust Highlights */}
-            <div className="pt-3.5 sm:pt-4 border-t border-[#c8d9e6]/70">
-              <div ref={heroHighlightsRef} className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2 max-w-lg lg:max-w-xl">
-                {heroHighlights.map((hl: any, idx: number) => {
-                  const IconC = iconMap[hl.icon] || Sparkles;
-                  return (
-                    <Link
-                      key={hl.id || idx}
-                      href={hl.link || "/services"}
-                      className={`flex items-center gap-2.5 group transition-colors py-0.5 ${idx > 0 ? "sm:border-l sm:border-[#c8d9e6]/70 sm:pl-3" : ""
-                        }`}
-                    >
-                      <IconC className="w-4 h-4 text-[#164666] shrink-0 transition-transform group-hover:scale-110" strokeWidth={1.8} />
-                      <div>
-                        <div className="text-[11px] sm:text-xs font-semibold text-[#0f172a] group-hover:text-[#164666] leading-tight">
-                          {hl.title}
-                        </div>
-                        <div className="text-[10px] text-[#64748b] leading-tight">
-                          {hl.subtitle}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
+              <p
+                ref={heroSubRef}
+                className="text-xs sm:text-sm lg:text-[15px] text-slate-600 leading-relaxed max-w-xl font-normal"
+              >
+                {heroSubheadline}
+              </p>
+
+              <div
+                ref={heroCtasRef}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
+              >
+                <button
+                  onClick={() => setIsQuoteModalOpen(true)}
+                  className="px-7 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-[#164666]/18 transition-all hover:translate-y-[-1px] active:translate-y-0 cursor-pointer"
+                >
+                  <span>{heroPrimaryCta}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <Link
+                  href="/services"
+                  className="px-7 py-3.5 bg-white/85 hover:bg-white text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-slate-300/80 hover:border-[#164666] text-center transition-all"
+                >
+                  {heroSecondaryCta}
+                </Link>
               </div>
             </div>
+
+            {/* Right Interactive GSAP Atelier Depth Gallery */}
+            <div className="lg:col-span-6">
+              <HeroAtelierGallery />
+            </div>
+          </div>
+
+          {/* 1B. Architectural Editorial Spec Bar (No Capsules, No Icon Boxes) */}
+          <div className="w-full flex flex-col items-center gap-3 pt-2">
+            <div
+              ref={heroHighlightsRef}
+              className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 border-y border-slate-200/80 py-3.5"
+            >
+              {heroHighlights.map((hl: any, idx: number) => (
+                <Link
+                  key={hl.id || idx}
+                  href={hl.link || "/services"}
+                  className={`group flex flex-col justify-center transition-colors ${
+                    idx > 0 ? "sm:border-l sm:border-slate-200/80 sm:pl-6" : ""
+                  }`}
+                >
+                  <span className="text-[9.5px] font-mono font-semibold uppercase tracking-[0.18em] text-[#1b628b]">
+                    0{idx + 1}
+                  </span>
+                  <div className="text-xs sm:text-[13px] font-semibold text-[#0f172a] group-hover:text-[#164666] leading-snug mt-0.5">
+                    {hl.title}
+                  </div>
+                  <div className="text-[10.5px] text-slate-500 leading-tight mt-0.5">
+                    {hl.subtitle}
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <a
+              href="#body-bath-gsap-stage"
+              className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#164666]/75 hover:text-[#164666] transition-colors"
+            >
+              <span>Scroll to explore</span>
+              <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
+            </a>
           </div>
         </div>
-        </section>
-      </div>
+      </section>
+
+      {/* 1.25. SINGLE UNIFIED GSAP PINNED STAGE — Body & Bath Color Transformation (v4) */}
+      <BodyBathPinnedStage onOpenQuote={handleOpenQuote} />
 
       {/* 1.5. HERO PRODUCT CATEGORIES (Spatial Formulary Architectural Stage) */}
       <SpatialFormularyStageShowcase onOpenQuote={handleOpenQuote} data={cmsData?.spatialStage} />
@@ -691,13 +600,13 @@ export default function HomePage() {
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
                 {trustHeader.eyebrow}
               </span>
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {trustHeader.title}
             </h2>
 
@@ -723,7 +632,7 @@ export default function HomePage() {
                     <IconComp className="w-6 h-6" strokeWidth={1.75} />
                   </div>
 
-                  <h3 className="text-lg sm:text-[19px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors tracking-tight leading-snug mb-2.5">
+                  <h3 className="text-[17px] sm:text-[18px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors tracking-[-0.01em] leading-snug mb-2">
                     {reason.title}
                   </h3>
 
@@ -790,7 +699,7 @@ export default function HomePage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {certificationsHeader.title}
             </h2>
 
@@ -844,13 +753,13 @@ export default function HomePage() {
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="flex items-center justify-center gap-3 mb-2.5">
               <span className="w-12 h-[1px] bg-slate-400" />
-              <span className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-700">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
                 {servicesHeader.eyebrow}
               </span>
               <span className="w-12 h-[1px] bg-slate-400" />
             </div>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-[3.65rem] font-cormorant font-semibold text-[#091e2f] leading-[1.08] tracking-tight mb-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-heading font-medium text-[#091e2f] leading-[1.16] tracking-[-0.025em] mb-3">
               {servicesHeader.title}
             </h2>
 
@@ -911,13 +820,13 @@ export default function HomePage() {
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
                 {processHeader.eyebrow}
               </span>
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {processHeader.title}
             </h2>
 
@@ -950,7 +859,7 @@ export default function HomePage() {
                   <span className="font-mono font-bold text-base">{step.step || idx + 1}</span>
                 </div>
 
-                <h3 className="text-sm sm:text-[15px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-tight min-h-[36px] flex items-center justify-center text-center">
+                <h3 className="text-[13.5px] sm:text-[14px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.01em] min-h-[36px] flex items-center justify-center text-center">
                   {step.title}
                 </h3>
               </div>
@@ -969,13 +878,13 @@ export default function HomePage() {
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
                 {categoriesHeader.eyebrow}
               </span>
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {categoriesHeader.title}
             </h2>
 
@@ -1016,7 +925,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-2xl sm:text-[1.75rem] lg:text-[2rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-2">
+                        <h3 className="text-2xl sm:text-[1.65rem] lg:text-[1.85rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-2">
                           {coreCategories[0].name}
                         </h3>
 
@@ -1037,7 +946,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors">
-                        <span className="font-cormorant italic text-sm sm:text-base font-medium tracking-wide">
+                        <span className="font-heading text-xs sm:text-[13px] font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-2">
@@ -1077,7 +986,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-xl sm:text-[1.45rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-1.5">
+                        <h3 className="text-lg sm:text-[1.25rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-1.5">
                           {coreCategories[1].name}
                         </h3>
 
@@ -1098,7 +1007,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors mt-auto">
-                        <span className="font-cormorant italic text-xs sm:text-sm font-medium tracking-wide">
+                        <span className="font-heading text-[11.5px] sm:text-xs font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -1125,7 +1034,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-xl sm:text-[1.45rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-1.5">
+                        <h3 className="text-lg sm:text-[1.25rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-1.5">
                           {coreCategories[2].name}
                         </h3>
 
@@ -1146,7 +1055,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors mt-auto">
-                        <span className="font-cormorant italic text-xs sm:text-sm font-medium tracking-wide">
+                        <span className="font-heading text-[11.5px] sm:text-xs font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -1189,7 +1098,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-xl sm:text-[1.45rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-1.5">
+                        <h3 className="text-lg sm:text-[1.25rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-1.5">
                           {coreCategories[3].name}
                         </h3>
 
@@ -1210,7 +1119,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors mt-auto">
-                        <span className="font-cormorant italic text-xs sm:text-sm font-medium tracking-wide">
+                        <span className="font-heading text-[11.5px] sm:text-xs font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -1257,7 +1166,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-xl sm:text-[1.45rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-1.5">
+                        <h3 className="text-lg sm:text-[1.25rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-1.5">
                           {coreCategories[4].name}
                         </h3>
 
@@ -1278,7 +1187,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors mt-auto">
-                        <span className="font-cormorant italic text-xs sm:text-sm font-medium tracking-wide">
+                        <span className="font-heading text-[11.5px] sm:text-xs font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -1317,7 +1226,7 @@ export default function HomePage() {
                           <span className="h-[1px] flex-1 bg-slate-300/80" />
                         </div>
 
-                        <h3 className="text-2xl sm:text-[1.75rem] lg:text-[2rem] font-cormorant font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-2">
+                        <h3 className="text-2xl sm:text-[1.65rem] lg:text-[1.85rem] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em] mb-2">
                           {coreCategories[5].name}
                         </h3>
 
@@ -1338,7 +1247,7 @@ export default function HomePage() {
                       </div>
 
                       <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-slate-700 group-hover:text-[#164666] transition-colors">
-                        <span className="font-cormorant italic text-sm sm:text-base font-medium tracking-wide">
+                        <span className="font-heading text-xs sm:text-[13px] font-medium tracking-[0.04em]">
                           Inspect Formulations
                         </span>
                         <div className="flex items-center gap-2">
@@ -1369,7 +1278,7 @@ export default function HomePage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {faqsHeader.title}
             </h2>
 

@@ -173,9 +173,9 @@ export default function FormulationDetailClient({
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-serif text-[#0f172a] font-normal leading-[1.12] tracking-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-heading font-medium text-[#0f172a] leading-[1.16] tracking-[-0.025em]">
                   {data.titleLine1 || (data.headline ? data.headline.replace(/ Manufacturer.*/, "") : data.name)}{" "}
-                  <span className="font-serif italic font-light text-[#1b628b]">
+                  <span className="font-heading font-semibold text-[#1b628b]">
                     {data.titleLine2 || "Manufacturer in India."}
                   </span>
                 </h1>
@@ -254,9 +254,9 @@ export default function FormulationDetailClient({
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[2.5rem] font-serif text-[#0f172a] font-normal leading-[1.12] tracking-tight uppercase">
+            <h2 className="text-2xl sm:text-3xl lg:text-[2.3rem] font-heading font-medium text-[#0f172a] leading-[1.18] tracking-[-0.02em] uppercase">
               WHY CHOOSE MANI LIFESTYLE AS YOUR{" "}
-              <span className="font-serif italic font-light text-[#1b628b]">
+              <span className="font-heading font-semibold text-[#1b628b]">
                 {data.name.toUpperCase()} MANUFACTURER?
               </span>
             </h2>
@@ -291,7 +291,7 @@ export default function FormulationDetailClient({
           {/* 3. EXPAND YOUR LINE SECTION (Matching Image 2 lower)    */}
           {/* ======================================================== */}
           <div className="mt-16 pt-12 border-t border-slate-200/80 max-w-4xl mx-auto space-y-5">
-            <h3 className="text-2xl sm:text-3xl font-serif text-[#0f172a] font-normal leading-tight">
+            <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#0f172a] leading-snug tracking-[-0.02em]">
               {data.expandHeadline}
             </h3>
 
@@ -331,7 +331,7 @@ export default function FormulationDetailClient({
                 <span className="text-xs uppercase tracking-wider text-[#4a728e] font-semibold">
                   More Options in {formulation.categoryTitle}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-serif text-[#0f172a] font-normal mt-0.5">
+                <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#0f172a] tracking-[-0.02em] mt-0.5">
                   Explore Other Formulation Variants
                 </h3>
               </div>

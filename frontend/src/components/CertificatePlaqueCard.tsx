@@ -346,7 +346,7 @@ export function CertificatePlaqueCard({
           </div>
 
           {/* --- 3. BOLD TITLE (MODERN SANS-SERIF) --- */}
-          <h3 className="text-[15px] sm:text-[16px] font-bold text-[#091e2f] leading-snug tracking-tight mb-2 text-center group-hover:text-[#164666] transition-colors">
+          <h3 className="text-[15px] sm:text-[16px] font-heading font-semibold text-[#091e2f] leading-snug tracking-[-0.015em] mb-2 text-center group-hover:text-[#164666] transition-colors">
             {name}
           </h3>
 
@@ -408,7 +408,7 @@ export function CertificatePlaqueCard({
                   >
                     {badgeCode}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0f172a] mt-1">
+                  <h3 className="text-base sm:text-lg font-heading font-semibold text-[#0f172a] tracking-[-0.015em] mt-1">
                     {name}
                   </h3>
                 </div>

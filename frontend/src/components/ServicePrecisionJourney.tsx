@@ -288,7 +288,7 @@ export default function ServicePrecisionJourney({
                 {/* Large Editorial Serif Number & Tag */}
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <span
-                    className={`text-4xl sm:text-5xl font-cormorant font-bold transition-all duration-500 inline-block select-none ${isNodeActive
+                    className={`text-3xl sm:text-4xl font-heading font-semibold transition-all duration-500 inline-block select-none ${isNodeActive
                       ? "text-[#164666] -translate-y-0.5"
                       : "text-[#164666]/25 group-hover:text-[#1b628b]/60"
                       }`}
@@ -305,7 +305,7 @@ export default function ServicePrecisionJourney({
                 </div>
 
                 {/* Service Title */}
-                <h3 className="text-2xl sm:text-3xl lg:text-[2rem] font-cormorant font-bold text-[#091e2f] leading-snug group-hover:text-[#164666] transition-colors duration-300">
+                <h3 className="text-xl sm:text-2xl lg:text-[1.6rem] font-heading font-medium text-[#091e2f] leading-snug tracking-[-0.02em] group-hover:text-[#164666] transition-colors duration-300">
                   {service.title}
                 </h3>
 

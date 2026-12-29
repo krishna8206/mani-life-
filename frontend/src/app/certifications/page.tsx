@@ -217,9 +217,9 @@ export default function CertificationsPage() {
               </div>
 
               {/* Authoritative Luxury Editorial Heading */}
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.06]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.12]">
                 {cms.hero.headlinePart1}
-                <span className="italic font-semibold text-[#164666]">
+                <span className="font-heading font-semibold text-[#164666]">
                   {cms.hero.headlineHighlight}
                 </span>
               </h1>
@@ -359,7 +359,7 @@ export default function CertificationsPage() {
                             </div>
                           </div>
 
-                          <h3 className="text-xl sm:text-[1.4rem] font-cormorant font-bold text-[#091e2f] leading-tight">
+                          <h3 className="text-lg sm:text-[1.15rem] font-heading font-medium text-[#091e2f] tracking-[-0.02em] leading-snug">
                             {cert.name}
                           </h3>
                           <p className="text-[10.5px] font-semibold text-[#164666]/85 mt-1">
@@ -446,9 +446,9 @@ export default function CertificationsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.12]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
               {cms.certificationsSection.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {cms.certificationsSection.highlight}
               </span>
             </h2>

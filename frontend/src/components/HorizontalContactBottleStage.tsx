@@ -123,7 +123,7 @@ export default function HorizontalContactBottleStage({
             <span className="w-8 h-[1.5px] bg-[#4a728e]" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-cormorant font-semibold text-[#091e2f] leading-[1.14] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {ctaBanner?.heading || "Schedule a Direct Consultation With Our Senior Team."}
           </h2>
 
@@ -171,7 +171,7 @@ export default function HorizontalContactBottleStage({
               <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#164666]">
                 MANILIFE&reg; FORMULARY
               </div>
-              <div className="text-lg font-cormorant font-semibold text-[#0f172a]">
+              <div className="text-base font-sans font-semibold text-[#0f172a]">
                 Direct Formulation &amp; Cleanroom Campus
               </div>
               <div className="text-[11px] text-slate-600 font-medium">

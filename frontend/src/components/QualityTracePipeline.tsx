@@ -135,9 +135,9 @@ export function QualityTracePipeline({
           </div>
 
           {/* Section Title */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {title}{" "}
-            <span className="font-cormorant font-semibold text-[#164666]">
+            <span className="font-heading font-semibold text-[#164666]">
               {highlight}
             </span>
           </h2>

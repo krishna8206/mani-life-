@@ -8,7 +8,6 @@ import React, {
   CSSProperties,
 } from "react";
 import Image from "next/image";
-import { notifyPreloaderDone } from "@/lib/introState";
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  TIMING CONSTANTS  (all in ms)
@@ -435,7 +434,6 @@ export default function InitialPreloader() {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     setTimeout(() => {
       setPhase("done");
-      notifyPreloaderDone();
     }, T_DONE);
   }, []);
 

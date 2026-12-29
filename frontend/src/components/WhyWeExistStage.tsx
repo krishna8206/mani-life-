@@ -157,7 +157,7 @@ export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistSta
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-4">
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl font-cormorant text-[#164666] font-bold tracking-tight">
+                        <span className="text-2xl font-sans text-[#164666] font-bold tracking-tight">
                           {pillar.num}
                         </span>
                         <span className="w-1.5 h-1.5 rounded-full bg-[#164666]" />
@@ -173,7 +173,7 @@ export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistSta
                     </div>
 
                     {/* Headline & Subtitle */}
-                    <h3 className="text-2xl sm:text-3xl font-cormorant font-bold text-[#091e2f] tracking-tight leading-tight mb-1">
+                    <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#091e2f] tracking-[-0.02em] leading-snug mb-1">
                       {pillar.title}
                     </h3>
                     <p className="text-xs sm:text-[13px] font-sans uppercase tracking-wider text-[#164666] font-semibold mb-3">
@@ -212,7 +212,7 @@ export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistSta
                 /* --- INACTIVE COLLAPSED VERTICAL SLAT --- */
                 <div className="h-full flex flex-col justify-between items-center py-2 animate-in fade-in duration-300">
                   {/* Watermark Numeral */}
-                  <span className="text-2xl font-cormorant text-[#164666]/40 font-bold tracking-tight group-hover:text-[#164666]">
+                  <span className="text-xl font-sans text-[#164666]/40 font-bold tracking-tight group-hover:text-[#164666]">
                     {pillar.num}
                   </span>
 
@@ -256,11 +256,11 @@ export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistSta
                 className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="text-xl font-cormorant font-bold text-[#164666]">
+                  <span className="text-lg font-sans font-bold text-[#164666]">
                     {pillar.num}
                   </span>
                   <div>
-                    <h4 className="text-lg font-cormorant font-bold text-[#091e2f] leading-tight">
+                    <h4 className="text-base font-heading font-medium text-[#091e2f] leading-tight tracking-[-0.02em]">
                       {pillar.title}
                     </h4>
                     <span className="text-[10px] uppercase tracking-wider text-[#1b628b] font-medium">

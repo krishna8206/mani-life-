@@ -172,8 +172,8 @@ export default function CategoryDetailClient({
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3 sm:space-y-4">
-          {/* Master Category Title - Unified Clean White Serif */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-cormorant font-semibold text-white leading-[1.08] tracking-tight drop-shadow-xl">
+          {/* Master Category Title */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-heading font-medium text-white leading-[1.12] tracking-[-0.025em] drop-shadow-xl">
             {showcase.hero.title}
           </h1>
 
@@ -228,9 +228,9 @@ export default function CategoryDetailClient({
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
                   Top {showcase.hero.title.replace(/ & .*/, "")} Manufacturers{" "}
-                  <span className="font-cormorant font-semibold text-[#164666]">
+                  <span className="font-heading font-semibold text-[#164666]">
                     in India.
                   </span>
                 </h2>
@@ -296,9 +296,9 @@ export default function CategoryDetailClient({
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {showcase.hero.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 Product Range.
               </span>
             </h2>
@@ -455,9 +455,9 @@ export default function CategoryDetailClient({
               <span className="w-8 h-[1.5px] bg-sky-300/80 shrink-0" />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white font-normal leading-[1.15] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-heading font-medium text-white leading-[1.18] tracking-[-0.025em]">
               Ready to Build Your Dream<br />
-              <span className="font-serif italic font-light text-sky-200">Personal Care Brand Together?</span>
+              <span className="font-heading font-medium text-sky-200">Personal Care Brand Together?</span>
             </h2>
 
             <p className="text-xs sm:text-sm lg:text-[15px] text-sky-100 max-w-xl mx-auto leading-relaxed font-normal">

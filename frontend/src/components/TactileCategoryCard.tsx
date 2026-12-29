@@ -203,7 +203,7 @@ export function TactileCategoryCard({
           </div>
 
           {/* Title */}
-          <h3 className="font-cormorant text-[17px] sm:text-[19px] font-bold text-[#091e2f] tracking-tight leading-snug line-clamp-1 group-hover:text-[#164666] transition-colors duration-200">
+          <h3 className="font-heading text-[16px] sm:text-[17.5px] font-medium text-[#091e2f] tracking-[-0.02em] leading-snug line-clamp-1 group-hover:text-[#164666] transition-colors duration-200">
             {title}
           </h3>
 

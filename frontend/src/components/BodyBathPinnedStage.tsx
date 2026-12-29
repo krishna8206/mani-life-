@@ -1,0 +1,263 @@
+"use client";
+
+import React, { useEffect, useRef, useState, useCallback } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ShieldCheck } from "lucide-react";
+
+const FRAME_COUNT = 116;
+
+const STAGE_DESCRIPTIONS = [
+  "Unbranded frosted slate-blue cleanroom vessels ready for your custom formulation.",
+  "Bespoke terracotta, amber & rose finishes with precision screen-printed branding.",
+  "Complete 4-SKU Body & Bath collection ready to launch from 500 units MOQ.",
+];
+
+function getFramePath(index: number): string {
+  const num = String(index + 1).padStart(3, "0");
+  return `/frames/body-bath/frame_${num}.webp`;
+}
+
+interface BodyBathPinnedStageProps {
+  onOpenQuote: (categoryName?: string) => void;
+}
+
+export default function BodyBathPinnedStage({
+  onOpenQuote,
+}: BodyBathPinnedStageProps) {
+  const [stageIdx, setStageIdx] = useState(0);
+  const [firstFrameReady, setFirstFrameReady] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasBoxRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const framesRef = useRef<(HTMLImageElement | null)[]>(
+    new Array(FRAME_COUNT).fill(null)
+  );
+  const progressRef = useRef(0);
+  const lastStageRef = useRef(0);
+
+  const drawFrame = useCallback((normProgress: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const frames = framesRef.current;
+    const targetIdx = Math.min(
+      FRAME_COUNT - 1,
+      Math.max(0, Math.round(normProgress * (FRAME_COUNT - 1)))
+    );
+
+    let img = frames[targetIdx];
+    if (!img || !img.complete || img.naturalWidth === 0) {
+      for (let offset = 1; offset < FRAME_COUNT; offset++) {
+        const left = frames[targetIdx - offset];
+        if (left && left.complete && left.naturalWidth > 0) {
+          img = left;
+          break;
+        }
+        const right = frames[targetIdx + offset];
+        if (right && right.complete && right.naturalWidth > 0) {
+          img = right;
+          break;
+        }
+      }
+    }
+
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = canvas.clientWidth;
+    const ch = canvas.clientHeight;
+    if (cw === 0 || ch === 0) return;
+
+    const targetW = Math.round(cw * dpr);
+    const targetH = Math.round(ch * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const boxRatio = cw / ch;
+    let drawW = cw;
+    let drawH = ch;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    if (imgRatio > boxRatio) {
+      drawW = cw;
+      drawH = cw / imgRatio;
+      offsetY = (ch - drawH) / 2;
+    } else {
+      drawH = ch;
+      drawW = ch * imgRatio;
+      offsetX = (cw - drawW) / 2;
+    }
+
+    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+  }, []);
+
+  // Preload all 116 Body & Bath frames (keyframes first)
+  useEffect(() => {
+    let cancelled = false;
+    const frames = framesRef.current;
+
+    const loadSingle = (idx: number) => {
+      if (cancelled || frames[idx]) return;
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = getFramePath(idx);
+      img.onload = () => {
+        if (cancelled) return;
+        frames[idx] = img;
+        if (idx === 0) {
+          setFirstFrameReady(true);
+          drawFrame(progressRef.current);
+        } else {
+          const curIdx = Math.round(progressRef.current * (FRAME_COUNT - 1));
+          if (Math.abs(curIdx - idx) <= 2) {
+            drawFrame(progressRef.current);
+          }
+        }
+      };
+    };
+
+    loadSingle(0);
+    loadSingle(Math.floor(FRAME_COUNT / 2));
+    loadSingle(FRAME_COUNT - 1);
+
+    for (let i = 1; i < FRAME_COUNT - 1; i++) {
+      loadSingle(i);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [drawFrame]);
+
+  // True GSAP ScrollTrigger Pin + Scrub
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: "top top",
+          end: "+=1500",
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.55,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            progressRef.current = p;
+            drawFrame(p);
+
+            const nextStage = p < 0.32 ? 0 : p < 0.72 ? 1 : 2;
+            if (nextStage !== lastStageRef.current) {
+              lastStageRef.current = nextStage;
+              setStageIdx(nextStage);
+            }
+          },
+        },
+      });
+
+      if (canvasBoxRef.current) {
+        tl.fromTo(
+          canvasBoxRef.current,
+          { scale: 0.96 },
+          { scale: 1.02, duration: 0.6, ease: "power2.out" },
+          0
+        );
+      }
+    }, sectionRef);
+
+    const handleResize = () => {
+      drawFrame(progressRef.current);
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      ctx.revert();
+    };
+  }, [drawFrame]);
+
+  return (
+    <section
+      id="body-bath-gsap-stage"
+      ref={sectionRef}
+      className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-white border-b border-slate-200/80 overflow-hidden flex items-center py-20 lg:py-0"
+    >
+      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT: Large, Borderless, Seamless 16:9 Transformation Stage */}
+          <div className="lg:col-span-7">
+            <div
+              ref={canvasBoxRef}
+              className="relative w-full aspect-video overflow-hidden"
+            >
+              {!firstFrameReady && (
+                <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-400 font-medium">
+                  Loading Body &amp; Bath transformation...
+                </div>
+              )}
+              <canvas
+                ref={canvasRef}
+                className="w-full h-full block mix-blend-multiply"
+                aria-label="Body and Bath Quartet blank to branded GSAP scroll transformation"
+              />
+            </div>
+          </div>
+
+          {/* RIGHT: Clean Aligned Editorial Copy & CTA */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left gap-5">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#164666] leading-none">
+                Body &amp; Bath • Blank to Branded
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.14]">
+              From Cleanroom Stock to{" "}
+              <span className="text-[#164666]">Your Signature Line.</span>
+            </h2>
+
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md min-h-[3rem]">
+              {STAGE_DESCRIPTIONS[stageIdx]}
+            </p>
+
+            {/* Properly Aligned CTA + ISO Row (No Capsules, No Star Icon) */}
+            <div className="flex flex-wrap items-center gap-5 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenQuote("Body & Bath Quartet Line")}
+                className="px-7 py-3.5 rounded-full bg-[#164666] hover:bg-[#10364f] text-white text-xs sm:text-sm font-medium shadow-lg shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.99] inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Launch Body &amp; Bath Line</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+
+              <div className="inline-flex items-center gap-2 text-xs text-slate-600 font-medium pl-1 border-l border-slate-200">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 ml-3" />
+                <span>ISO 22716 &amp; WHO-GMP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

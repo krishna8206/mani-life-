@@ -166,7 +166,7 @@ function InteractiveArchCard({
         <div>
           {/* Category Title: Refined Serif Font Style & Sizing */}
           <div className="min-h-[50px] flex items-center justify-center mb-1">
-            <h3 className="text-lg sm:text-[19px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-[1.25] tracking-tight">
+            <h3 className="text-base sm:text-[17px] font-heading font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-[1.3] tracking-[-0.02em]">
               {item.title}
             </h3>
           </div>

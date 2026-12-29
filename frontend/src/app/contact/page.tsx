@@ -302,9 +302,9 @@ export default function ContactPage() {
                   {cms.hero.kicker}
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.15rem] font-cormorant font-semibold text-[#091e2f] leading-[1.06] tracking-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-[2.95rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {cms.hero.headlinePart1}{" "}
-                <span className="italic font-semibold text-[#164666]">
+                <span className="font-heading font-semibold text-[#164666]">
                   {cms.hero.headlineHighlight}
                 </span>
               </h1>
@@ -447,7 +447,7 @@ export default function ContactPage() {
             {/* Cleanroom Plant Visit Callout Box (Theme Styling) */}
             {cms.channels.plantVisit && (
               <div className="p-6 rounded-2xl bg-gradient-to-br from-[#f0f7fb] to-white border border-[#c8d9e6] shadow-xs space-y-2.5">
-                <h3 className="font-bold text-[#164666] text-sm flex items-center gap-2">
+                <h3 className="font-heading font-semibold text-[#164666] text-sm tracking-[-0.01em] flex items-center gap-2">
                   <Building2 className="w-4 h-4 text-[#164666]" />
                   {cms.channels.plantVisit.title}
                 </h3>
@@ -482,9 +482,9 @@ export default function ContactPage() {
                   {cms.enquiryForm.eyebrow}
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
                 {cms.enquiryForm.title}{" "}
-                <span className="font-cormorant font-semibold text-[#164666]">
+                <span className="font-heading font-semibold text-[#164666]">
                   {cms.enquiryForm.highlight}
                 </span>
               </h2>
@@ -505,7 +505,7 @@ export default function ContactPage() {
                 <div className="w-16 h-16 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center mx-auto shadow-xs">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-cormorant font-bold text-[#091e2f]">
+                <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#091e2f] tracking-[-0.02em]">
                   {cms.enquiryForm.successTitle}
                 </h3>
                 <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
@@ -666,9 +666,9 @@ export default function ContactPage() {
               </span>
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
-            <h3 className="text-2xl sm:text-3xl lg:text-[2.65rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h3 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.facilityMap.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {cms.facilityMap.highlight}
               </span>
             </h3>

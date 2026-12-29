@@ -49,10 +49,6 @@ export const navigationLinks: NavItem[] = [
     href: "/products",
   },
   {
-    label: "FAQs",
-    href: "/#faqs",
-  },
-  {
     label: "Contact Us",
     href: "/contact",
   },

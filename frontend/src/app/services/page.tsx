@@ -317,13 +317,13 @@ export default function ServicesPage() {
               </div>
 
               {/* Master Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.15rem] font-cormorant font-semibold text-[#091e2f] leading-[1.06] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] xl:text-[3rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {cms.hero.headlinePart1} <br />
-                <span className="font-cormorant font-semibold text-[#164666]">
+                <span className="font-heading font-semibold text-[#164666]">
                   {cms.hero.headlineHighlight1}
                 </span>{" "}
                 <br className="hidden sm:inline" />
-                <span className="relative inline-block font-cormorant font-semibold text-[#164666]">
+                <span className="relative inline-block font-heading font-semibold text-[#164666]">
                   {cms.hero.headlineHighlight2}
                   {/* Painterly soft curve underline */}
                   <svg
@@ -429,9 +429,9 @@ export default function ServicesPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.precisionJourney.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {cms.precisionJourney.highlight}
               </span>
             </h2>
@@ -465,9 +465,9 @@ export default function ServicesPage() {
               <span className="w-8 h-[1.5px] bg-[#4a728e]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.lifecycleStages.title}{" "}
-              <span className="font-cormorant font-semibold text-[#164666]">
+              <span className="font-heading font-semibold text-[#164666]">
                 {cms.lifecycleStages.highlight}
               </span>
             </h2>
@@ -515,7 +515,7 @@ export default function ServicesPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-3xl font-cormorant font-bold text-[#091e2f] leading-snug">
+                      <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#091e2f] leading-snug tracking-[-0.02em]">
                         {activeStage.title}
                       </h3>
 
@@ -611,9 +611,9 @@ export default function ServicesPage() {
               <span className="w-12 h-[1px] bg-slate-300" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] tracking-tight leading-[1.12]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
               {cms.formulaModulation.title} <br />
-              <span className="font-cormorant font-semibold text-[#164666] inline-block mt-1">
+              <span className="font-heading font-semibold text-[#164666] inline-block mt-1">
                 {cms.formulaModulation.highlight}
               </span>
             </h2>
@@ -744,7 +744,7 @@ export default function ServicesPage() {
                 <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#164666]">
                   {cms.formulaModulation.centerDisc?.kicker || "YOUR VISION"}
                 </span>
-                <span className="text-base font-cormorant font-bold tracking-[0.15em] text-[#091e2f] mt-0.5">
+                <span className="text-sm font-heading font-bold tracking-[0.15em] text-[#091e2f] mt-0.5">
                   {cms.formulaModulation.centerDisc?.title || "OUR FORMULATION"}
                 </span>
 
@@ -772,7 +772,7 @@ export default function ServicesPage() {
                       {isRightCard ? (
                         <>
                           <div className="text-right max-w-[210px] space-y-0.5 mr-3">
-                            <h3 className="font-cormorant text-[1.18rem] font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight">
+                            <h3 className="font-heading text-[1.05rem] font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em]">
                               {step.title}
                             </h3>
                             <p className="text-[11px] text-[#64748b] leading-relaxed">
@@ -799,7 +799,7 @@ export default function ServicesPage() {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#164666]" />
                           </div>
                           <div className="text-left max-w-[210px] space-y-0.5">
-                            <h3 className="font-cormorant text-[1.18rem] font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight">
+                            <h3 className="font-heading text-[1.05rem] font-medium text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.02em]">
                               {step.title}
                             </h3>
                             <p className="text-[11px] text-[#64748b] leading-relaxed">
@@ -829,7 +829,7 @@ export default function ServicesPage() {
               <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#164666]">
                 {cms.formulaModulation.centerDisc?.kicker || "YOUR VISION"}
               </span>
-              <h3 className="text-lg font-cormorant font-bold tracking-wider text-[#091e2f]">
+              <h3 className="text-base font-heading font-semibold tracking-wider text-[#091e2f]">
                 {cms.formulaModulation.centerDisc?.title || "OUR FORMULATION"}
               </h3>
               <p className="text-xs text-[#64748b] leading-relaxed">
@@ -853,7 +853,7 @@ export default function ServicesPage() {
                       <span className="px-2 py-0.5 rounded-full bg-[#f0f6fa] border border-[#d2e4f0] text-[10px] font-bold text-[#164666]">
                         {item.stepNumber}
                       </span>
-                      <h4 className="font-cormorant text-base font-bold text-[#091e2f]">
+                      <h4 className="font-heading text-[15px] font-medium text-[#091e2f] tracking-[-0.02em]">
                         {item.title}
                       </h4>
                     </div>
@@ -884,9 +884,9 @@ export default function ServicesPage() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-cormorant font-semibold text-[#091e2f] leading-[1.12] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {cms.consultationCta.heading}{" "}
-            <span className="font-cormorant font-semibold text-[#164666]">
+            <span className="font-heading font-semibold text-[#164666]">
               {cms.consultationCta.highlight}
             </span>
           </h2>

@@ -103,7 +103,7 @@ export default function VisionPrinciplesShowcase({ principles: propsPrinciples }
               </span>
 
               {/* Headline */}
-              <h3 className="text-2xl sm:text-[25px] font-cormorant font-bold text-[#091e2f] tracking-tight mb-3 group-hover:text-[#164666] transition-colors leading-snug">
+              <h3 className="text-xl sm:text-[21px] font-heading font-medium text-[#091e2f] tracking-[-0.02em] mb-3 group-hover:text-[#164666] transition-colors leading-snug">
                 {item.title}
               </h3>
 

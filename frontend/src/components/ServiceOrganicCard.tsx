@@ -227,7 +227,7 @@ export function ServiceOrganicCard({
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-[22px] lg:text-[23px] font-cormorant font-bold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-tight mb-1">
+            <h3 className="text-lg sm:text-[19px] lg:text-[20px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.01em] mb-1">
               <Link href={service.link || "/services"}>{service.title}</Link>
             </h3>
 

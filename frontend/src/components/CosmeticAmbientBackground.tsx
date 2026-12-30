@@ -1,47 +1,54 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useRef, useEffect } from "react";
 
 export function CosmeticAmbientBackground() {
-  const [mousePos, setMousePos] = useState({ x: 50, y: 30 });
+  const haloRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      // Calculate normalized mouse position
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      setMousePos({ x, y });
+    const canHover =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover) return;
+
+    let rafId: number | null = null;
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.3;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (haloRef.current) {
+          haloRef.current.style.transform = `translate3d(${targetX - 240}px, ${targetY - 240}px, 0)`;
+        }
+      });
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  // 24 animated cosmetic serum bubbles with deterministic properties
+  // 12 well-spaced serum bubbles (zero backdrop-filter, pure GPU transform+opacity)
   const bubbles = useMemo(
     () => [
-      { id: 1, left: "5%", size: 28, delay: "0s", duration: "14s", drift: "35px" },
-      { id: 2, left: "12%", size: 16, delay: "3s", duration: "11s", drift: "-25px" },
-      { id: 3, left: "18%", size: 34, delay: "7s", duration: "16s", drift: "40px" },
-      { id: 4, left: "24%", size: 12, delay: "1.5s", duration: "9s", drift: "-18px" },
-      { id: 5, left: "31%", size: 22, delay: "5s", duration: "13s", drift: "28px" },
-      { id: 6, left: "38%", size: 40, delay: "9s", duration: "18s", drift: "-30px" },
-      { id: 7, left: "45%", size: 14, delay: "4s", duration: "10s", drift: "22px" },
-      { id: 8, left: "52%", size: 30, delay: "8s", duration: "15s", drift: "-35px" },
-      { id: 9, left: "59%", size: 18, delay: "2s", duration: "12s", drift: "26px" },
-      { id: 10, left: "66%", size: 36, delay: "6s", duration: "17s", drift: "-28px" },
-      { id: 11, left: "73%", size: 15, delay: "10s", duration: "11s", drift: "32px" },
-      { id: 12, left: "80%", size: 26, delay: "3.5s", duration: "14s", drift: "-22px" },
-      { id: 13, left: "87%", size: 32, delay: "7.5s", duration: "16s", drift: "38px" },
-      { id: 14, left: "94%", size: 16, delay: "0.5s", duration: "10s", drift: "-20px" },
-      { id: 15, left: "9%", size: 24, delay: "8.5s", duration: "15s", drift: "25px" },
-      { id: 16, left: "22%", size: 38, delay: "11s", duration: "19s", drift: "-35px" },
-      { id: 17, left: "36%", size: 14, delay: "6.5s", duration: "11s", drift: "18px" },
-      { id: 18, left: "50%", size: 28, delay: "2.8s", duration: "14s", drift: "-26px" },
-      { id: 19, left: "64%", size: 20, delay: "12s", duration: "13s", drift: "30px" },
-      { id: 20, left: "78%", size: 34, delay: "4.8s", duration: "17s", drift: "-32px" },
-      { id: 21, left: "91%", size: 18, delay: "9.2s", duration: "12s", drift: "20px" },
-      { id: 22, left: "28%", size: 22, delay: "13.5s", duration: "15s", drift: "-24px" },
+      { id: 1, left: "6%", size: 28, delay: "0s", duration: "15s", drift: "30px", desktopOnly: false },
+      { id: 2, left: "15%", size: 16, delay: "3.5s", duration: "12s", drift: "-22px", desktopOnly: true },
+      { id: 3, left: "24%", size: 32, delay: "7s", duration: "17s", drift: "36px", desktopOnly: false },
+      { id: 4, left: "34%", size: 20, delay: "2s", duration: "13s", drift: "-24px", desktopOnly: true },
+      { id: 5, left: "44%", size: 36, delay: "8.5s", duration: "18s", drift: "28px", desktopOnly: false },
+      { id: 6, left: "53%", size: 15, delay: "4.5s", duration: "11s", drift: "-20px", desktopOnly: true },
+      { id: 7, left: "63%", size: 30, delay: "6s", duration: "16s", drift: "32px", desktopOnly: false },
+      { id: 8, left: "72%", size: 18, delay: "1.5s", duration: "12s", drift: "-26px", desktopOnly: true },
+      { id: 9, left: "81%", size: 34, delay: "9s", duration: "17s", drift: "24px", desktopOnly: false },
+      { id: 10, left: "89%", size: 22, delay: "5s", duration: "14s", drift: "-28px", desktopOnly: true },
+      { id: 11, left: "11%", size: 24, delay: "10.5s", duration: "16s", drift: "22px", desktopOnly: true },
+      { id: 12, left: "94%", size: 16, delay: "0.8s", duration: "12s", drift: "-18px", desktopOnly: false },
     ],
     []
   );
@@ -50,57 +57,53 @@ export function CosmeticAmbientBackground() {
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none select-none z-0 overflow-hidden"
-      style={{ contain: "paint" }}
+      style={{ contain: "strict", transform: "translateZ(0)" }}
     >
       {/* --- 1. BASE LUXURY LABORATORY TINT --- */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#f8fafc] via-[#f1f7fb]/70 to-[#eef6fa]/90 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#f8fafc] via-[#f1f7fb]/75 to-[#eef6fa]/90 pointer-events-none" />
 
-      {/* --- 2. VIBRANT MOVING FLUID AURORA ORBS (CLEARLY VISIBLE & GPU-ACCELERATED) --- */}
-      {/* Orb 1: Upper Right Vibrant Sky Cyan */}
+      {/* --- 2. SOFT PRE-FEATHERED RADIAL AURORA ORBS (Zero CSS filter:blur overhead) --- */}
       <div
-        className="absolute -top-32 right-[-5%] w-[680px] h-[680px] rounded-full blur-[90px] opacity-75 animate-fluid-1 pointer-events-none"
+        className="absolute -top-48 right-[-10%] w-[840px] h-[840px] rounded-full opacity-75 animate-fluid-1 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0.25) 45%, rgba(224, 242, 254, 0.1) 70%, transparent 80%)",
+            "radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.14) 36%, rgba(224, 242, 254, 0.04) 58%, transparent 72%)",
         }}
       />
 
-      {/* Orb 2: Left Center Warm Pearl Champagne / Gold Radiance */}
       <div
-        className="absolute top-[25%] left-[-10%] w-[620px] h-[620px] rounded-full blur-[100px] opacity-65 animate-fluid-2 pointer-events-none"
+        className="absolute top-[20%] left-[-14%] w-[780px] h-[780px] rounded-full opacity-65 animate-fluid-2 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(245, 158, 11, 0.20) 45%, rgba(254, 243, 199, 0.1) 70%, transparent 80%)",
+            "radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(245, 158, 11, 0.11) 36%, rgba(254, 243, 199, 0.03) 58%, transparent 72%)",
         }}
       />
 
-      {/* Orb 3: Right Lower Botanical Marine Teal */}
       <div
-        className="absolute top-[50%] right-[-8%] w-[650px] h-[650px] rounded-full blur-[95px] opacity-70 animate-fluid-3 pointer-events-none"
+        className="absolute top-[46%] right-[-12%] w-[820px] h-[820px] rounded-full opacity-70 animate-fluid-3 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(20, 184, 166, 0.40) 0%, rgba(45, 212, 191, 0.22) 45%, rgba(204, 251, 241, 0.1) 70%, transparent 80%)",
+            "radial-gradient(circle, rgba(20, 184, 166, 0.24) 0%, rgba(45, 212, 191, 0.12) 36%, rgba(204, 251, 241, 0.03) 58%, transparent 72%)",
         }}
       />
 
-      {/* Orb 4: Bottom Center Royal Deep Navy / Indigo Aurora */}
       <div
-        className="absolute -bottom-36 left-[20%] w-[750px] h-[750px] rounded-full blur-[110px] opacity-60 animate-fluid-1 pointer-events-none"
+        className="hidden sm:block absolute -bottom-52 left-[16%] w-[900px] h-[900px] rounded-full opacity-60 animate-fluid-1 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(22, 70, 102, 0.38) 0%, rgba(14, 116, 144, 0.22) 50%, transparent 75%)",
+            "radial-gradient(circle, rgba(22, 70, 102, 0.22) 0%, rgba(14, 116, 144, 0.11) 40%, transparent 70%)",
         }}
       />
 
-      {/* Interactive Cursor Light Halo */}
+      {/* Interactive Cursor Light Halo (Zero-rerender direct GPU transform, no blur filter) */}
       <div
-        className="absolute w-[450px] h-[450px] rounded-full blur-[80px] opacity-40 pointer-events-none transition-all duration-700 ease-out"
+        ref={haloRef}
+        className="hidden lg:block absolute top-0 left-0 w-[480px] h-[480px] rounded-full opacity-65 pointer-events-none will-change-transform"
         style={{
-          left: `${mousePos.x}%`,
-          top: `${mousePos.y}%`,
-          transform: "translate(-50%, -50%)",
+          transform: "translate3d(40vw, 25vh, 0)",
+          transition: "transform 350ms cubic-bezier(0.16, 1, 0.3, 1)",
           background:
-            "radial-gradient(circle, rgba(56, 189, 248, 0.40) 0%, rgba(20, 184, 166, 0.20) 50%, transparent 70%)",
+            "radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(20, 184, 166, 0.09) 42%, transparent 70%)",
         }}
       />
 
@@ -113,12 +116,12 @@ export function CosmeticAmbientBackground() {
         }}
       />
 
-      {/* --- 4. ANIMATED FLOATING COSMETIC SERUM GLASS BUBBLES --- */}
+      {/* --- 4. ANIMATED FLOATING COSMETIC SERUM GLASS BUBBLES (Zero Backdrop Blur) --- */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {bubbles.map((b) => (
           <div
             key={b.id}
-            className="absolute rounded-full animate-bubble-rise pointer-events-none"
+            className={`${b.desktopOnly ? "hidden sm:block" : ""} absolute rounded-full animate-bubble-rise pointer-events-none`}
             style={
               {
                 left: b.left,
@@ -129,11 +132,9 @@ export function CosmeticAmbientBackground() {
                 animationDuration: b.duration,
                 "--drift-x": b.drift,
                 background:
-                  "radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.70) 30%, rgba(56, 189, 248, 0.35) 65%, rgba(14, 116, 144, 0.15) 100%)",
+                  "radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.65) 32%, rgba(56, 189, 248, 0.28) 68%, rgba(14, 116, 144, 0.12) 100%)",
                 border: "1px solid rgba(255, 255, 255, 0.85)",
-                boxShadow:
-                  "inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(14, 165, 233, 0.18)",
-                backdropFilter: "blur(2px)",
+                boxShadow: "0 3px 10px rgba(14, 165, 233, 0.12)",
               } as React.CSSProperties
             }
           >

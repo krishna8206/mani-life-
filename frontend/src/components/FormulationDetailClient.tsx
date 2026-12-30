@@ -313,7 +313,7 @@ export default function FormulationDetailClient({
                 className="px-5 py-3.5 bg-white hover:bg-slate-50 text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-[#c8d9e6] hover:border-[#164666] transition-all shadow-xs flex items-center gap-1.5"
               >
                 <ChevronLeft className="w-4 h-4 text-[#164666]" />
-                <span>Back to All {data.categoryTitle}s</span>
+                <span>Back to {data.categoryTitle} Range</span>
               </Link>
             </div>
           </div>
@@ -329,17 +329,17 @@ export default function FormulationDetailClient({
             <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
               <div>
                 <span className="text-xs uppercase tracking-wider text-[#4a728e] font-semibold">
-                  More Options in {formulation.categoryTitle}
+                  Recommended in {formulation.categoryTitle}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-heading font-medium text-[#0f172a] tracking-[-0.02em] mt-0.5">
-                  Explore Other Formulation Variants
+                  More {formulation.categoryTitle} Formulations
                 </h3>
               </div>
               <Link
                 href={`/products/${catSlug}`}
                 className="text-xs font-semibold text-[#164666] hover:text-[#10364f] flex items-center gap-1 shrink-0"
               >
-                <span>View Full Catalog</span>
+                <span>View All {formulation.categoryTitle}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

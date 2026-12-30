@@ -1,3 +1,5 @@
+import { extendedFormulations } from "./rangeCatalogExtensions";
+
 export interface FormulationDetail {
   slug: string;
   categorySlug: string;
@@ -2259,6 +2261,555 @@ export const faceWashFormulations: Record<string, FormulationDetail> = {
   ]
 },
 
+  "shampoo": {
+  "slug": "shampoo",
+  "categorySlug": "hair-care",
+  "categoryTitle": "Hair Care",
+  "name": "Shampoo",
+  "headline": "Private Label Shampoo Manufacturer",
+  "tagline": "Sulfate-Free Amino Acid, Keratin & Botanical Scalp Cleansing Shampoo",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-hair-care.png",
+  "imageAlt": "Private Label Shampoo Bottle Packaging - Mani Lifestyle",
+  "overviewParagraphs": [
+    "At Mani Lifestyle, we are a trusted Private Label Shampoo Manufacturer in India, formulating salon-grade and clinical hair cleansers tailored for D2C brands, trichology clinics, and retail haircare lines.",
+    "Our R&D bench develops mild, sulfate-free amino-acid and glucoside surfactant matrices enriched with Hydrolyzed Keratin, Biotin, Onion Black Seed, Rosemary, and Pro-Vitamin B5 to gently purify the scalp without stripping natural lipids.",
+    "Whether you are launching an anti-hair fall shampoo, an anti-dandruff scalp therapy, or a color-safe keratin smoothing cleanser, our Ahmedabad facility handles custom fragrance, viscosity profiling, and compliant packaging."
+  ],
+  "keyActives": [
+    "Hydrolyzed Keratin & Silk Peptides",
+    "Biotin (Vitamin B7) & Niacinamide",
+    "Pro-Vitamin B5 (D-Panthenol)",
+    "Rosemary, Bhringraj & Argan Extracts"
+  ],
+  "skinTypes": [
+    "Dry & Frizz-Prone Hair",
+    "Thinning & Hair-Fall Scalp",
+    "Oily & Dandruff-Prone Scalp",
+    "Color & Keratin Treated Hair"
+  ],
+  "format": "Sulfate-Free Pearlescent or Clear Gel Cleanser",
+  "pH": "pH 5.2 - 5.6 (Scalp Friendly)",
+  "packagingOptions": [
+    "200ml / 300ml / 500ml Pump Bottles",
+    "Flip-Top Cylindrical PET & HDPE Bottles",
+    "Salon Backbar 1000ml Dispenser Bottles",
+    "Custom Metallic & Matte Label Finishes"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Zero Harsh Sulfates & Silicones",
+      "description": "Mild coconut-derived and amino surfactants that generate rich, creamy micro-foam while protecting scalp barrier lipids."
+    },
+    {
+      "title": "Targeted Hair Concerns",
+      "description": "Customizable active blends for anti-hair fall, dandruff control (Piroctone Olamine / Tea Tree), volume boost, or post-keratin maintenance."
+    },
+    {
+      "title": "ISO 22716 & WHO-GMP Manufacturing",
+      "description": "Compounded under strict hygiene controls in Ahmedabad with viscosity, pH, and stability verification."
+    },
+    {
+      "title": "Startup-Friendly 500 MOQ",
+      "description": "Flexible minimum order quantities and rapid sample turnaround to launch your custom shampoo SKU quickly."
+    }
+  ],
+  "expandHeadline": "Launch Your Signature Hair Care Shampoo Line",
+  "expandParagraphs": [
+    "Mani Lifestyle delivers turnkey OEM and private label shampoo manufacturing with customizable fragrances, pearlized or crystal-clear textures, and retail-ready packaging.",
+    "Contact our Ahmedabad formulation team to request pilot bench samples tailored to your haircare brief."
+  ]
+},
+
+  "conditioner": {
+  "slug": "conditioner",
+  "categorySlug": "hair-care",
+  "categoryTitle": "Hair Care",
+  "name": "Conditioner",
+  "headline": "Private Label Hair Conditioner Manufacturer",
+  "tagline": "Silicone-Free Moisture-Lock Argan, Shea & Silk Protein Conditioner",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-hair-care.png",
+  "imageAlt": "Private Label Hair Conditioner Packaging - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle manufactures rich, detangling private label hair conditioners formulated to seal hair cuticles, repair thermal and UV damage, and leave strands effortlessly smooth without heavy build-up.",
+    "Our conditioning emulsions pair cationic plant-derived conditioning agents with Moroccan Argan Oil, Cold-Pressed Shea Butter, Hydrolyzed Wheat & Silk Proteins, and Ceramide complexes for intense slip and mirror shine.",
+    "Available in rinse-off daily conditioners, deep protein repair conditioners, and curly-hair co-wash formulas crafted in our WHO-GMP facility in Ahmedabad."
+  ],
+  "keyActives": [
+    "Cold-Pressed Moroccan Argan Oil",
+    "Hydrolyzed Silk & Wheat Protein",
+    "Raw Shea Butter & Squalane",
+    "D-Panthenol & Vitamin E Acetate"
+  ],
+  "skinTypes": [
+    "Frizzy & Unruly Strands",
+    "Dry, Brittle & Split Ends",
+    "Curly & Coily Hair Patterns",
+    "Chemically & Heat Damaged Hair"
+  ],
+  "format": "Velvet Cationic Emulsion Cream",
+  "pH": "pH 4.2 - 4.8 (Cuticle Sealing)",
+  "packagingOptions": [
+    "150ml / 200ml Inverted Squeeze Tubes",
+    "250ml / 300ml Luxury Pump Bottles",
+    "Matte Frosted Jars for Deep Conditioners",
+    "Custom Foil & Silk-Screen Branding"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Acidic Cuticle-Sealing pH",
+      "description": "Balanced at pH 4.2-4.8 to flatten raised hair cuticles, locking in hydration and amplifying natural light reflection."
+    },
+    {
+      "title": "Weightless Detangling Slip",
+      "description": "Silicone-free bio-ester alternatives deliver effortless wet-combing without weighing down fine or medium hair."
+    },
+    {
+      "title": "Bespoke Sensory & Aroma Profiles",
+      "description": "Coordinated fragrance notes matching your companion shampoo and hair mist line."
+    },
+    {
+      "title": "Low MOQ & Fast Turnaround",
+      "description": "Start with 500 units per SKU with full stability documentation and packaging support."
+    }
+  ],
+  "expandHeadline": "Complete Your Hair Care Trio With Precision Conditioning",
+  "expandParagraphs": [
+    "Pair your shampoo launch with a matched botanical or keratin conditioner manufactured in Ahmedabad to international quality standards.",
+    "Request a custom conditioning sample formulated to your target viscosity and slip profile."
+  ]
+},
+
+  "hair-mist": {
+  "slug": "hair-mist",
+  "categorySlug": "hair-care",
+  "categoryTitle": "Hair Care",
+  "name": "Hair Mist",
+  "headline": "Private Label Hair Mist Manufacturer",
+  "tagline": "Weightless Hydration, Thermal Defense & Fine Botanical Scent Hair Mist",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-hair-care.png",
+  "imageAlt": "Private Label Hair Mist Spray Bottle - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle formulates ultra-fine, alcohol-free private label hair mists engineered to refresh scalp and strands on the go, tame flyaways, and shield hair against heat styling and urban pollution.",
+    "Infused with Rose Hydrosol, Pro-Vitamin B5, Aloe Vera Distillate, Silk Amino Acids, and UV-protectant plant peptides, our hair mists impart silky softness and long-lasting fine fragrance without drying alcohol.",
+    "Compounded in sterile Ahmedabad cleanrooms with micro-emulsification clarity for effortless fine-mist atomization."
+  ],
+  "keyActives": [
+    "Pro-Vitamin B5 (Panthenol)",
+    "Damask Rose & Botanical Hydrosols",
+    "Hydrolyzed Silk Amino Acids",
+    "UV-Shield Plant Peptides & Aloe"
+  ],
+  "skinTypes": [
+    "All Hair Types & Textures",
+    "Post-Styling Frizz Control",
+    "Fine Hair Needing Weightless Shine",
+    "Daily Perfume & Freshness Mist"
+  ],
+  "format": "Alcohol-Free Micro-Atomized Leave-In Mist",
+  "pH": "pH 4.8 - 5.3",
+  "packagingOptions": [
+    "50ml / 100ml Fine-Mist Atomizer Glass Bottles",
+    "Travel Pocket Sprays (30ml - 50ml)",
+    "Frosted PET Mist Pumps with Overcaps",
+    "Custom Metallic Collar Atomizers"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Zero Drying Alcohol",
+      "description": "Gentle hydrosol and micro-emulsion carriers leave strands hydrated and fragrant without dehydrating hair cuticles."
+    },
+    {
+      "title": "Multi-Benefit Leave-In Shield",
+      "description": "Combines anti-frizz conditioning, static reduction, and fine fragrance longevity in a single lightweight spray."
+    },
+    {
+      "title": "Ultra-Fine Non-Drip Atomization",
+      "description": "Carefully calibrated viscosity ensures even cloud dispersion without wetting or flattening styled hair."
+    },
+    {
+      "title": "Ready for 500-Unit Brand Launches",
+      "description": "Turnkey OEM support from scent development to bottle decoration and regulatory labeling."
+    }
+  ],
+  "expandHeadline": "Elevate Your Hair Care Collection With Luxury Leave-In Mists",
+  "expandParagraphs": [
+    "Complete your Hair Care range alongside Shampoo and Conditioner with high-margin aromatic and thermal-defense hair mists.",
+    "Get in touch with our Ahmedabad lab for custom fragrance mist prototypes."
+  ]
+},
+
+  "body-shower": {
+  "slug": "body-shower",
+  "categorySlug": "body-care",
+  "categoryTitle": "Body Care",
+  "name": "Body Shower",
+  "headline": "Private Label Body Shower Gel Manufacturer",
+  "tagline": "pH 5.5 Amino-Hydrating Aromatherapy Body Wash & Shower Gel",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-care.png",
+  "imageAlt": "Private Label Body Shower Gel Bottle - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle is a specialized Private Label Body Shower Gel Manufacturer in Ahmedabad, crafting crystal-clear botanical shower gels, creamy moisturizing body washes, and gentle exfoliating shower cleansers.",
+    "Formulated with mild, sulfate-free glucosides, Glycerin, Niacinamide, and skin-soothing Aloe Vera & Essential Oils, our body washes produce dense, velvety lather that cleanses thoroughly while keeping skin supple.",
+    "We tailor sensory profiles across energizing citrus, calming French lavender, woody oud, and clinical AHA/BHA body acne shower washes with flexible startup MOQs."
+  ],
+  "keyActives": [
+    "Sodium Cocoyl Glutamate & Coco-Glucoside",
+    "Niacinamide & Pro-Vitamin B5",
+    "Botanical Glycerine & Aloe Barbadensis",
+    "Pure Essential Oil Aroma Blends"
+  ],
+  "skinTypes": [
+    "Dry & Sensitive Body Skin",
+    "Daily Refresh & Spa Bath Care",
+    "Back-Acne & Rough Texture (Optional BHA)",
+    "All Skin Profiles"
+  ],
+  "format": "Sulfate-Free Suspended Gel or Creamy Wash",
+  "pH": "pH 5.3 - 5.7",
+  "packagingOptions": [
+    "250ml / 300ml / 500ml Pump Dispenser Bottles",
+    "200ml Flip-Top Soft-Touch Bottles",
+    "Suspended Botanical Bead Clear Bottles",
+    "Custom Waterproof Wrap & Screen Print"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Non-Drying pH 5.5 Matrix",
+      "description": "Protects the acid mantle after every shower, eliminating tight, chalky post-wash dryness."
+    },
+    {
+      "title": "Luxury Aromatherapy & Clinical Options",
+      "description": "Develop spa-inspired essential oil blends or targeted niacinamide/salicylic body washes under one roof."
+    },
+    {
+      "title": "Rich Foam & Crystal Clarity",
+      "description": "Expert surfactant balance gives generous lather and stable suspension for jojoba beads or herbal extracts."
+    },
+    {
+      "title": "WHO-GMP & ISO 22716 Certified",
+      "description": "Batch-tested for viscosity, microbiological safety, and fragrance stability."
+    }
+  ],
+  "expandHeadline": "Build a Bestselling Bath & Body Line With Mani Lifestyle",
+  "expandParagraphs": [
+    "Whether targeting D2C luxury bath wellness or everyday retail body care, our Ahmedabad campus develops standout shower formulations.",
+    "Request sample kits for creamy, gel, or exfoliating body shower variants today."
+  ]
+},
+
+  "body-lotion": {
+  "slug": "body-lotion",
+  "categorySlug": "body-care",
+  "categoryTitle": "Body Care",
+  "name": "Body Lotion",
+  "headline": "Private Label Body Lotion Manufacturer",
+  "tagline": "48-Hour Whipped Shea Butter, Ceramide & Niacinamide Hydrating Body Lotion",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-care.png",
+  "imageAlt": "Private Label Body Lotion Pump Bottle - Mani Lifestyle",
+  "overviewParagraphs": [
+    "At Mani Lifestyle, we formulate fast-absorbing, non-greasy Private Label Body Lotions designed specifically for humid Indian summers as well as rich winter barrier nourishment.",
+    "Using homogenized emulsions of African Shea Butter, Cocoa Butter, Sweet Almond Oil, Hyaluronic Acid, and 2%-5% Niacinamide, our body lotions melt instantly into skin to smooth rough elbows, knees, and dry patches.",
+    "Available in ultra-light gel-lotions, deep moisture winter milks, brightening tone-even lotions, and SPF-infused daytime body lotions."
+  ],
+  "keyActives": [
+    "Unrefined Shea Butter & Cocoa Butter",
+    "Niacinamide (Vitamin B3) 2% - 5%",
+    "Cold-Pressed Sweet Almond & Jojoba Oil",
+    "Multi-Weight Hyaluronic Acid & Vitamin E"
+  ],
+  "skinTypes": [
+    "Dry, Flaky & Dehydrated Skin",
+    "Normal to Combination Skin",
+    "Uneven Tone & Dull Limbs",
+    "All-Season Daily Body Hydration"
+  ],
+  "format": "Fast-Absorbing Micro-Emulsion Body Milk",
+  "pH": "pH 5.2 - 5.8",
+  "packagingOptions": [
+    "200ml / 300ml / 400ml Lotion Pump Bottles",
+    "Travel-Size 100ml Flip-Cap Tubes",
+    "Matte Pastel Soft-Touch Dispensers",
+    "Airless Body Emulsion Bottles"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Zero Sticky After-Feel",
+      "description": "Carefully chosen natural emollient esters deliver silky velvet skin touch without transferring oil onto clothes."
+    },
+    {
+      "title": "Custom Active & Texture Library",
+      "description": "Choose between airy gel-lotions, whipped butter milks, or ceramide barrier repair lotions tailored to your market."
+    },
+    {
+      "title": "Tropical Climate Stability Tested",
+      "description": "Validated at 45°C / 75% RH to ensure emulsions never separate during Indian logistics and storage."
+    },
+    {
+      "title": "Low 500-Unit Startup MOQ",
+      "description": "Ideal for emerging D2C body care brands, salons, and hospitality amenity programs."
+    }
+  ],
+  "expandHeadline": "Scale Your Daily Body Care Range With Confidence",
+  "expandParagraphs": [
+    "Partner with Mani Lifestyle in Ahmedabad for bespoke body lotions crafted with clean actives, long-lasting fragrances, and premium pump packaging.",
+    "Connect with our technical team for custom lotion bench prototypes."
+  ]
+},
+
+  "slimming-cream": {
+  "slug": "slimming-cream",
+  "categorySlug": "body-care",
+  "categoryTitle": "Body Care",
+  "name": "Slimming Cream",
+  "headline": "Private Label Slimming & Contouring Cream Manufacturer",
+  "tagline": "Thermogenic Caffeine, L-Carnitine & Botanical Contouring Body Cream",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-care.png",
+  "imageAlt": "Private Label Body Slimming Cream - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle develops targeted Private Label Slimming & Body Contouring Creams engineered for D2C wellness brands, aesthetic spas, and body-sculpting retail lines.",
+    "Our active complex blends encapsulated Caffeine, L-Carnitine, Green Coffee Bean Extract, Ivy (Hedera Helix) Extract, and Centella Asiatica (Gotu Kola) with a gentle warming botanical activator to support microcirculation and smoother skin texture.",
+    "Crafted in Ahmedabad under ISO 22716 and WHO-GMP standards with non-staining, massage-friendly glide that absorbs cleanly into waist, thigh, and arm contours."
+  ],
+  "keyActives": [
+    "Encapsulated Caffeine & Green Coffee Extract",
+    "L-Carnitine & Centella Asiatica (Gotu Kola)",
+    "Hedera Helix (Ivy) & Ginger Root Extract",
+    "Firming Marine Collagen & Vitamin E"
+  ],
+  "skinTypes": [
+    "Targeted Waist, Thigh & Arm Toning",
+    "Cellulite Texture Smoothing",
+    "Post-Workout & Spa Contour Massage",
+    "All Adult Skin Types (Patch-Tested)"
+  ],
+  "format": "Fast-Absorbing Massage Emulsion / Gel-Cream",
+  "pH": "pH 5.3 - 5.8",
+  "packagingOptions": [
+    "100ml / 200ml Matte Flip-Top Tubes",
+    "200g Frosted & Heavy-Base Cosmetic Jars",
+    "Roller-Ball Massage Applicator Tubes",
+    "Airless Body Contouring Pumps"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Balanced Thermogenic Sensory",
+      "description": "Calibrated gentle warming or cooling-menthol variants designed for comfortable daily application without harsh skin stinging."
+    },
+    {
+      "title": "High-Glide Massage Absorption",
+      "description": "Spreads smoothly for 2-3 minute lymphatic massage and dries down non-greasy under activewear."
+    },
+    {
+      "title": "Skin-Firming Botanical Synergy",
+      "description": "Pairs toning xanthines with elasticity-supporting peptides and botanicals for visibly firmer skin appearance."
+    },
+    {
+      "title": "Turnkey Compliance & Low MOQ",
+      "description": "Clean cosmetic-compliant INCI labeling and accessible 500-unit startup production batches."
+    }
+  ],
+  "expandHeadline": "Launch Specialty Body Contouring Formulations",
+  "expandParagraphs": [
+    "Differentiate your Body Care brand with high-repeat specialty toning and slimming creams manufactured in our Ahmedabad facility.",
+    "Request a custom warming or cooling-gel sample from our R&D laboratory."
+  ]
+},
+
+  "bust-up-gel": {
+  "slug": "bust-up-gel",
+  "categorySlug": "body-care",
+  "categoryTitle": "Body Care",
+  "name": "Bust Up Gel",
+  "headline": "Private Label Bust Firming & Lifting Gel Manufacturer",
+  "tagline": "Botanical Kigelia Africana, Pueraria Mirifica & Marine Collagen Firming Gel",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-care.png",
+  "imageAlt": "Private Label Bust Firming Gel - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle formulates specialized Private Label Bust Firming & Elasticity Gels crafted with gentle, phyto-botanical tightening actives for women's wellness and specialty body care brands.",
+    "Our serum-gel suspension combines Kigelia Africana Fruit Extract, Pueraria Mirifica, Hydrolyzed Marine Collagen, Elastin Peptides, and Multi-Molecular Hyaluronic Acid to hydrate delicate skin, support firmness, and enhance natural suppleness.",
+    "Developed in cleanroom suites in Ahmedabad with an ultra-light, non-sticky clear gel texture that absorbs in seconds and leaves zero residue on intimate apparel."
+  ],
+  "keyActives": [
+    "Kigelia Africana & Pueraria Mirifica Extracts",
+    "Hydrolyzed Marine Collagen & Elastin Peptides",
+    "Fenugreek & Wild Yam Phyto-Extracts",
+    "Triple Hyaluronic Acid & Vitamin E"
+  ],
+  "skinTypes": [
+    "Post-Pregnancy Elasticity Care",
+    "Delicate Bust & Décolletage Firming",
+    "Dry & Elasticity-Depleted Skin",
+    "Sensitive Skin Profiles"
+  ],
+  "format": "Clear Peptide Serum-Gel",
+  "pH": "pH 5.2 - 5.6",
+  "packagingOptions": [
+    "100ml / 150ml Airless Treatment Pumps",
+    "100ml Precision Nozzle Soft Tubes",
+    "Frosted Glass Pump Bottles",
+    "Discreet Luxury Outer Cartons"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "Phyto-Botanical Firming Complex",
+      "description": "Concentrated Kigelia, collagen, and peptide actives clinically aligned to nourish and tone delicate décolletage skin."
+    },
+    {
+      "title": "Feather-Light Zero-Residue Gel",
+      "description": "Water-serum suspension absorbs cleanly within seconds with zero stickiness or oil staining."
+    },
+    {
+      "title": "Safe, Hormone-Free Cosmetic Formula",
+      "description": "100% paraben-free, sulfate-free cosmetic topical formulation tested for mildness and dermal tolerance."
+    },
+    {
+      "title": "Confidential OEM & 500-Unit MOQ",
+      "description": "Full NDA protection, custom bottle sourcing, and rapid cleanroom batch manufacturing in Ahmedabad."
+    }
+  ],
+  "expandHeadline": "Expand Into High-Growth Women's Wellness Body Care",
+  "expandParagraphs": [
+    "Add high-margin targeted firming and elasticity gels to your Body Care catalog with end-to-end R&D and packaging support.",
+    "Contact Mani Lifestyle to test a custom firming serum-gel prototype."
+  ]
+},
+
+  "brightening-sunscreen": {
+  "slug": "brightening-sunscreen",
+  "categorySlug": "body-sunscreen",
+  "categoryTitle": "Body Sunscreen",
+  "name": "Brightening Sunscreen",
+  "headline": "Private Label Brightening Body Sunscreen Manufacturer",
+  "tagline": "SPF 50+ PA++++ Niacinamide, Vitamin C & Zero-White-Cast UV Body Milk",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-sunscreen.png",
+  "imageAlt": "Private Label Brightening Body Sunscreen Tube - Mani Lifestyle",
+  "overviewParagraphs": [
+    "Mani Lifestyle is a specialized Private Label Brightening Body Sunscreen Manufacturer in India, combining photostable broad-spectrum SPF 50+ UVA/UVB protection with tone-correcting actives tailored for Indian skin tones.",
+    "Our water-light hybrid body sunscreen milk integrates Tinosorb & Uvinul UV filters with 3% Niacinamide, Ethyl Ascorbic Acid (Vitamin C), and Alpha Arbutin to prevent sun tanning while visibly brightening sun-exposed arms, neck, and shoulders.",
+    "Engineered for zero white cast, zero eye-stinging, and sweat-resistant wear across humid tropical climates."
+  ],
+  "keyActives": [
+    "Photostable Hybrid UV Filters (SPF 50+ PA++++)",
+    "Niacinamide 3% + Ethyl Ascorbic Acid (Vit C)",
+    "Alpha Arbutin & Licorice Root Extract",
+    "Squalane & Soothing Aloe Barbadensis"
+  ],
+  "skinTypes": [
+    "All Indian Skin Tones (Zero White Cast)",
+    "Tan-Prone Arms, Neck & Outdoor Wear",
+    "Dull & Sun-Damaged Body Skin",
+    "Oily to Normal Body Skin"
+  ],
+  "format": "Zero-White-Cast Brightening Body Fluid",
+  "pH": "pH 5.5 - 6.2",
+  "packagingOptions": [
+    "100ml / 150ml / 200ml Matte Squeeze Tubes",
+    "150ml UV-Protected Lotion Pump Bottles",
+    "Travel Flip-Top Tubes with Foil Seals",
+    "Custom Waterproof Coastal Labels"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "True Zero White Cast on Deeper Tones",
+      "description": "Advanced dispersion of next-generation organic and micro-mineral filters leaves a transparent, satin finish."
+    },
+    {
+      "title": "Dual Sun Defense + De-Tan Brightening",
+      "description": "Combines broad-spectrum UVA/UVB blocking with stabilized Vitamin C & Niacinamide to reduce UV-induced pigmentation."
+    },
+    {
+      "title": "Sweat & Humidity Resistant Emulsion",
+      "description": "Non-tacky film-forming matrix resists melting during Indian summer commutes and outdoor activities."
+    },
+    {
+      "title": "SPF Lab Testing & Low 500 MOQ",
+      "description": "Produced in WHO-GMP cleanrooms with in-vitro/in-vivo SPF validation support and startup-friendly minimums."
+    }
+  ],
+  "expandHeadline": "Launch High-Demand Body Sun Care Under Your Brand",
+  "expandParagraphs": [
+    "Capture India's rapidly growing daily body sun-protection category with fast-absorbing brightening sunscreens compounded in Ahmedabad.",
+    "Request a bench sample of our SPF 50+ Brightening Body Sunscreen today."
+  ]
+},
+
+  "moisturizing-sunscreen": {
+  "slug": "moisturizing-sunscreen",
+  "categorySlug": "body-sunscreen",
+  "categoryTitle": "Body Sunscreen",
+  "name": "Moisturizing Sunscreen",
+  "headline": "Private Label Moisturizing Body Sunscreen Manufacturer",
+  "tagline": "SPF 50+ PA++++ Ceramide, Hyaluronic Acid & Aloe Hydrating Body Sunscreen",
+  "cleanroomBadge": "Class 100K Cleanroom Compounding",
+  "moqBadge": "MOQ Starting 500 Units",
+  "image": "/images/range/arch-uniform-body-sunscreen.png",
+  "imageAlt": "Private Label Moisturizing Body Sunscreen Tube - Mani Lifestyle",
+  "overviewParagraphs": [
+    "At Mani Lifestyle, we manufacture barrier-nourishing Private Label Moisturizing Body Sunscreens that eliminate the chalky tightness of traditional sunblocks by pairing high UV defense with 24-hour skin hydration.",
+    "Compounded with Ceramides 1, 3, 6-II, Multi-Molecular Hyaluronic Acid, Oat Lipid, and Cooling Aloe Vera alongside broad-spectrum SPF 50+ filters, this serum-lotion sunscreen hydrates dry skin while blocking UVA, UVB, and blue light.",
+    "Formulated in our Ahmedabad cleanroom facility to glide effortlessly like a luxury body moisturizer with a dewy, invisible finish."
+  ],
+  "keyActives": [
+    "Broad-Spectrum UV Shield (SPF 50+ PA++++)",
+    "Ceramides 1, 3, 6-II Barrier Complex",
+    "Hyaluronic Acid & Panthenol (Pro-Vit B5)",
+    "Organic Aloe Vera & Oat Milk Extract"
+  ],
+  "skinTypes": [
+    "Dry, Dehydrated & Sensitive Skin",
+    "Daily Body Moisturizer + SPF 2-in-1",
+    "Post-Exfoliation & Active Users",
+    "All Skin Tones (Invisible Finish)"
+  ],
+  "format": "Serum-Lotion Hydrating UV Emulsion",
+  "pH": "pH 5.4 - 6.0",
+  "packagingOptions": [
+    "100ml / 150ml / 200ml Soft Squeeze Tubes",
+    "200ml Family-Size Pump Bottles",
+    "Eco PCR Sugarcane Tubes",
+    "Custom Satin & Soft-Touch Sleeves"
+  ],
+  "whyChoosePoints": [
+    {
+      "title": "2-in-1 Moisturizer + High SPF",
+      "description": "Replaces separate body lotion and sunscreen steps with a breathable, ceramide-rich hydration shield."
+    },
+    {
+      "title": "Soothing Zero-Sting Comfort",
+      "description": "Alcohol-free, oxybenzone-free formula enriched with Panthenol and Aloe to keep sensitive skin calm under harsh sun."
+    },
+    {
+      "title": "Instant Absorption Without Chalkiness",
+      "description": "Breaks cleanly on skin contact with zero greasy residue or pilling on limbs."
+    },
+    {
+      "title": "Turnkey OEM & 500-Unit Startup MOQ",
+      "description": "Complete formulation, packaging compatibility testing, and compliant sun-care labeling from Ahmedabad."
+    }
+  ],
+  "expandHeadline": "Bring Everyday Hydrating Body Sunscreens to Market",
+  "expandParagraphs": [
+    "Build customer loyalty with a moisturizing body sunscreen people genuinely enjoy wearing every single morning.",
+    "Get in touch with Mani Lifestyle's formulation desk to order pilot samples."
+  ]
+},
+  ...extendedFormulations,
 };
 
 /**
@@ -2312,6 +2863,21 @@ export function getFormulationDetail(productSlug: string, categorySlug?: string)
     "essential-oil": { title: "Essential Oil", image: "/images/categories/cat-essential-oil.jpg" },
     "masks-lip-eye": { title: "Sheet Mask", image: "/images/categories/cat-sheet-mask.jpg" },
     "sheet-masks": { title: "Sheet Mask", image: "/images/categories/cat-sheet-mask.jpg" },
+    "hair-care": { title: "Hair Care", image: "/images/range/arch-uniform-hair-care.png" },
+    "body-care": { title: "Body Care", image: "/images/range/arch-uniform-body-care.png" },
+    "body-sunscreen": { title: "Body Sunscreen", image: "/images/range/arch-uniform-body-sunscreen.png" },
+    "scrub": { title: "Scrub", image: "/images/range/arch-uniform-scrub.png" },
+    "bath-salt": { title: "Bath Salt", image: "/images/range/arch-uniform-bath-salt.png" },
+    "cleansers": { title: "Cleansers", image: "/images/skincare/arch-skincare-cleansers.png" },
+    "toners-mists": { title: "Toners & Mists", image: "/images/skincare/arch-skincare-toners-mists.png" },
+    "exfoliators": { title: "Exfoliators", image: "/images/skincare/arch-skincare-exfoliators.png" },
+    "sunscreens": { title: "Sunscreens", image: "/images/skincare/arch-skincare-sunscreens.png" },
+    "face-masks": { title: "Face Masks", image: "/images/skincare/arch-skincare-face-masks.png" },
+    "spot-treatments": { title: "Spot Treatments", image: "/images/skincare/arch-skincare-spot-treatments.png" },
+    "eye-care": { title: "Eye Care", image: "/images/skincare/arch-skincare-eye-care.png" },
+    "lip-care": { title: "Lip Care", image: "/images/skincare/arch-skincare-lip-care.png" },
+    "makeup-removers": { title: "Makeup Removers", image: "/images/skincare/arch-skincare-makeup-removers.png" },
+    "body-care-skincare": { title: "Body Care", image: "/images/skincare/arch-skincare-body-care.png" },
   };
 
   const catMeta = (categorySlug && categoryMap[categorySlug]) || categoryMap["cleansers-toners"];

@@ -1,3 +1,5 @@
+import { extendedCategoryMetas } from "./rangeCatalogExtensions";
+
 export interface ProductItem {
   id: string;
   name: string;
@@ -233,6 +235,91 @@ export const productCategories: CategoryMeta[] = [
       { label: "Target", value: "Salons & Spas" },
     ],
   },
+  {
+    slug: "hair-care",
+    title: "Hair Care Formulations",
+    shortTitle: "Hair Care",
+    tagline: "Sulfate-free shampoos, moisture-lock conditioners & botanical hair mists",
+    division: "Personal Care Range",
+    description: "Complete cleanroom-compounded hair care line featuring mild amino-acid & keratin shampoos, cuticle-sealing silk protein conditioners, and weightless aromatic hair mists tailored for D2C and salon brands.",
+    heroColor: "from-[#164666] to-[#10364f]",
+    image: "/images/range/arch-uniform-hair-care.png",
+    manufacturingOverview: {
+      leadSummary: "Mani Lifestyle manufactures salon-grade private label hair care formulations in Ahmedabad, offering turnkey development across gentle shampoos, detangling conditioners, and fine-mist leave-in sprays.",
+      capabilities: [
+        "Sulfate-free amino-acid and glucoside shampoo surfactant systems",
+        "Cuticle-sealing acidic pH 4.2-4.8 botanical conditioners",
+        "Alcohol-free hydrosol & Pro-Vitamin B5 hair fragrance mists",
+        "Custom pearlized, clear-gel, or creamy emulsion finishes",
+      ],
+      targetProfiles: ["Dry & Frizzy Hair", "Thinning & Hair-Fall Scalp", "Color & Keratin Treated Hair", "Daily Volumizing & Shine"],
+      availableFormats: ["Sulfate-Free Shampoo", "Moisture-Lock Conditioner", "Leave-In Hair Mist"],
+      packagingTypes: ["200ml - 500ml Pump Bottles", "150ml - 200ml Squeeze Tubes", "50ml - 100ml Fine Mist Atomizers"],
+    },
+    stats: [
+      { label: "Core Formats", value: "Shampoo, Cond., Mist" },
+      { label: "Surfactants", value: "100% Sulfate Free" },
+      { label: "Startup MOQ", value: "500 Units" },
+      { label: "Batch Turnaround", value: "21 Days" },
+    ],
+  },
+  {
+    slug: "body-care",
+    title: "Body Care Formulations",
+    shortTitle: "Body Care",
+    tagline: "Aromatherapy body shower gels, whipped lotions, slimming creams & bust firming gels",
+    division: "Personal Care Range",
+    description: "Comprehensive everyday and specialty body care formulations including pH 5.5 amino body washes, non-greasy shea & niacinamide lotions, thermogenic slimming creams, and botanical bust firming gels.",
+    heroColor: "from-[#164666] to-[#1b628b]",
+    image: "/images/range/arch-uniform-body-care.png",
+    manufacturingOverview: {
+      leadSummary: "As a dedicated private label body care manufacturer in India, Mani Lifestyle compounds high-repeat daily bath & hydration staples alongside high-margin targeted body contouring and firming formulations.",
+      capabilities: [
+        "pH 5.5 sulfate-free aromatherapy & clinical body shower gels",
+        "Fast-absorbing 48-hour whipped shea & niacinamide body lotions",
+        "Thermogenic caffeine & L-carnitine slimming contouring creams",
+        "Phyto-botanical Kigelia & marine collagen bust firming serum-gels",
+      ],
+      targetProfiles: ["Dry & Dehydrated Body Skin", "Daily Spa Bath Care", "Targeted Body Contouring", "Elasticity & Décolletage Firming"],
+      availableFormats: ["Body Shower Gel", "Hydrating Body Lotion", "Slimming Contour Cream", "Bust Firming Gel"],
+      packagingTypes: ["200ml - 400ml Lotion & Shower Pumps", "100ml - 200ml Contour Tubes", "100ml Airless Treatment Pumps"],
+    },
+    stats: [
+      { label: "Body Care Range", value: "4 Core Lines" },
+      { label: "Climate Stability", value: "45°C / 75% RH Tested" },
+      { label: "Startup MOQ", value: "500 Units" },
+      { label: "Batch Turnaround", value: "21 Days" },
+    ],
+  },
+  {
+    slug: "body-sunscreen",
+    title: "Body Sunscreen Formulations",
+    shortTitle: "Body Sunscreen",
+    tagline: "SPF 50+ PA++++ zero-white-cast brightening & barrier-moisturizing body sunscreens",
+    division: "Personal Care Range",
+    description: "Photostable broad-spectrum body sunscreens formulated specifically for Indian skin tones and humid tropical wear, pairing hybrid UVA/UVB protection with brightening Niacinamide or barrier-locking Ceramides.",
+    heroColor: "from-[#164666] to-[#0f172a]",
+    image: "/images/range/arch-uniform-body-sunscreen.png",
+    manufacturingOverview: {
+      leadSummary: "Mani Lifestyle formulates lightweight, zero-white-cast private label body sunscreens in Ahmedabad cleanrooms, combining broad-spectrum UV filters with skincare actives that feel like breathable body milks.",
+      capabilities: [
+        "Photostable SPF 50+ PA++++ hybrid UVA/UVB & blue light defense",
+        "Zero white cast across all Indian and deeper skin tones",
+        "Brightening variant with 3% Niacinamide, Vitamin C & Alpha Arbutin",
+        "Moisturizing variant with Ceramides 1, 3, 6-II & Hyaluronic Acid",
+      ],
+      targetProfiles: ["Outdoor Commutes & Tan Prevention", "Dry & Sensitive Body Skin", "All Indian Skin Tones", "Sweat-Resistant Tropical Wear"],
+      availableFormats: ["Brightening Body Sunscreen Fluid", "Moisturizing Body Sunscreen Lotion"],
+      packagingTypes: ["100ml - 200ml Matte Squeeze Tubes", "150ml - 200ml UV-Shield Pump Bottles"],
+    },
+    stats: [
+      { label: "UV Defense", value: "SPF 50+ PA++++" },
+      { label: "Finish", value: "Zero White Cast" },
+      { label: "Startup MOQ", value: "500 Units" },
+      { label: "Batch Turnaround", value: "21 Days" },
+    ],
+  },
+  ...extendedCategoryMetas,
 ];
 
 export const sampleProducts: ProductItem[] = [

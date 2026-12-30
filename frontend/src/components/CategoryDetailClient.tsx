@@ -142,14 +142,97 @@ export default function CategoryDetailClient({
     setIsQuoteOpen(true);
   };
 
-  // Split items evenly into 3 columns (matching editorial column layout)
+  // Split items evenly into 3 columns (or compact centered grid for 1-4 item categories)
   const allItems = [...showcase.productRange.items].sort((a, b) =>
     (a.id || '').localeCompare(b.id || '', undefined, { numeric: true })
   );
+  const isCompactRange = allItems.length <= 4;
   const colSize = Math.ceil(allItems.length / 3);
   const col1 = allItems.slice(0, colSize);
   const col2 = allItems.slice(colSize, colSize * 2);
   const col3 = allItems.slice(colSize * 2);
+
+  const renderRangeItem = (item: (typeof allItems)[number], idx: number) => {
+    const itemSlug =
+      ("slug" in item && typeof item.slug === "string" ? item.slug : "") ||
+      item.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
+    if (isCompactRange) {
+      return (
+        <Link
+          key={item.id || idx}
+          href={`/products/${showcase.slug}/${itemSlug}`}
+          className="group relative p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-white via-white to-[#f2f8fc] border border-slate-200/90 hover:border-[#164666]/50 shadow-xs hover:shadow-lg hover:shadow-sky-900/5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 flex flex-col justify-between gap-3 cursor-pointer"
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-[#164666] border border-sky-200/70">
+                {item.tag || showcase.hero.title}
+              </span>
+              {item.moq && (
+                <span className="text-[10.5px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70">
+                  {item.moq} MOQ
+                </span>
+              )}
+            </div>
+            <h3 className="text-lg sm:text-xl font-heading font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors">
+              {item.name}
+            </h3>
+            {item.format && (
+              <p className="text-xs sm:text-[13px] font-medium text-[#1b628b]">
+                {item.format}
+              </p>
+            )}
+            {item.target && (
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Ideal for: {item.target}
+              </p>
+            )}
+          </div>
+
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#164666]">
+            <span>Explore Formulation</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </div>
+        </Link>
+      );
+    }
+
+    return (
+      <Link
+        key={item.id || idx}
+        href={`/products/${showcase.slug}/${itemSlug}`}
+        className="w-full text-left py-3.5 px-2 flex items-center justify-between group hover:bg-sky-50/60 rounded-lg transition-all cursor-pointer"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          {(item as any).image ? (
+            <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200/90 shadow-2xs group-hover:scale-105 transition-transform">
+              <Image
+                src={(item as any).image}
+                alt={item.name}
+                fill
+                className="object-cover"
+                sizes="32px"
+              />
+            </div>
+          ) : (
+            <span className="text-[#1b628b] font-bold text-base group-hover:translate-x-1 transition-transform shrink-0">
+              »
+            </span>
+          )}
+          <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors truncate">
+            {item.name}
+          </span>
+        </div>
+        <span className="text-xs text-[#1b628b] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity font-semibold shrink-0 ml-2">
+          View Details →
+        </span>
+      </Link>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#0f172a]">
@@ -259,6 +342,35 @@ export default function CategoryDetailClient({
                 </div>
               )}
 
+              {/* Recommended Formulations Quick-Jump Strip Right Inside Overview */}
+              {allItems.length > 0 && (
+                <div className="pt-3 border-t border-slate-100">
+                  <div className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#4a728e] mb-2.5">
+                    Recommended {showcase.hero.title} Formulations
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {allItems.slice(0, 6).map((item, idx) => {
+                      const itemSlug =
+                        ("slug" in item && typeof item.slug === "string" ? item.slug : "") ||
+                        item.name
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, "-")
+                          .replace(/(^-|-$)/g, "");
+                      return (
+                        <Link
+                          key={item.id || idx}
+                          href={`/products/${showcase.slug}/${itemSlug}`}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-50/80 hover:bg-[#164666] text-[#164666] hover:text-white border border-sky-200/90 hover:border-[#164666] text-xs font-semibold transition-colors shadow-2xs"
+                        >
+                          <span>{item.name}</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Action Buttons */}
               <div className="pt-4 flex flex-wrap items-center gap-3">
                 <button
@@ -282,24 +394,27 @@ export default function CategoryDetailClient({
       </section>
 
       {/* ======================================================== */}
-      {/* 3. PRODUCT RANGE SECTION (UNBOXED 3-COLUMN EDITORIAL LIST) */}
+      {/* 3. PRODUCT RANGE / RECOMMENDATIONS SECTION              */}
       {/* ======================================================== */}
-      <section className="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header (Matching Website's Signature Style) */}
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="flex items-center justify-center gap-2.5 mb-2.5">
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                Proven Cosmetic Formulations • Flexible Low MOQ
+                {isCompactRange
+                  ? `Recommended ${showcase.hero.title} Lines • Flexible Low MOQ`
+                  : "Proven Cosmetic Formulations • Flexible Low MOQ"}
               </span>
               <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
+              {isCompactRange ? "Recommended " : ""}
               {showcase.hero.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
-                Product Range.
+                {isCompactRange ? "Formulations." : "Product Range."}
               </span>
             </h2>
 
@@ -308,122 +423,24 @@ export default function CategoryDetailClient({
             </p>
           </div>
 
-          {/* 3-Column Clean Unboxed Editorial List (Matching Image 2) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 lg:gap-x-16 gap-y-0">
-            {/* Column 1 */}
-            <div className="divide-y divide-slate-200/80">
-              {col1.map((item, idx) => {
-                const itemSlug = ("slug" in item && typeof item.slug === "string" ? item.slug : "") || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-                return (
-                  <Link
-                    key={idx}
-                    href={`/products/${showcase.slug}/${itemSlug}`}
-                    className="w-full text-left py-3.5 px-2 flex items-center justify-between group hover:bg-sky-50/60 rounded-lg transition-all cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3">
-                      {(item as any).image ? (
-                        <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200/90 shadow-2xs group-hover:scale-105 transition-transform">
-                          <Image
-                            src={(item as any).image}
-                            alt={item.name}
-                            fill
-                            className="object-cover"
-                            sizes="32px"
-                          />
-                        </div>
-                      ) : (
-                        <span className="text-[#1b628b] font-bold text-base group-hover:translate-x-1 transition-transform shrink-0">
-                          »
-                        </span>
-                      )}
-                      <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors">
-                        {item.name}
-                      </span>
-                    </div>
-                    <span className="text-xs text-[#1b628b] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity font-semibold shrink-0 ml-2">
-                      View Details →
-                    </span>
-                  </Link>
-                );
-              })}
+          {/* Product Range List (Compact Centered Grid for 1-4 Items, 3-Column Editorial List Otherwise) */}
+          {isCompactRange ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+              {allItems.map((item, idx) => renderRangeItem(item, idx))}
             </div>
-
-            {/* Column 2 */}
-            <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 md:border-t-0">
-              {col2.map((item, idx) => {
-                const itemSlug = ("slug" in item && typeof item.slug === "string" ? item.slug : "") || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-                return (
-                  <Link
-                    key={idx}
-                    href={`/products/${showcase.slug}/${itemSlug}`}
-                    className="w-full text-left py-3.5 px-2 flex items-center justify-between group hover:bg-sky-50/60 rounded-lg transition-all cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3">
-                      {(item as any).image ? (
-                        <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200/90 shadow-2xs group-hover:scale-105 transition-transform">
-                          <Image
-                            src={(item as any).image}
-                            alt={item.name}
-                            fill
-                            className="object-cover"
-                            sizes="32px"
-                          />
-                        </div>
-                      ) : (
-                        <span className="text-[#1b628b] font-bold text-base group-hover:translate-x-1 transition-transform shrink-0">
-                          »
-                        </span>
-                      )}
-                      <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors">
-                        {item.name}
-                      </span>
-                    </div>
-                    <span className="text-xs text-[#1b628b] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity font-semibold shrink-0 ml-2">
-                      View Details →
-                    </span>
-                  </Link>
-                );
-              })}
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 lg:gap-x-16 gap-y-0">
+              <div className="divide-y divide-slate-200/80">
+                {col1.map((item, idx) => renderRangeItem(item, idx))}
+              </div>
+              <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 md:border-t-0">
+                {col2.map((item, idx) => renderRangeItem(item, idx))}
+              </div>
+              <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 md:border-t-0">
+                {col3.map((item, idx) => renderRangeItem(item, idx))}
+              </div>
             </div>
-
-            {/* Column 3 */}
-            <div className="divide-y divide-slate-200/80 border-t border-slate-200/80 md:border-t-0">
-              {col3.map((item, idx) => {
-                const itemSlug = ("slug" in item && typeof item.slug === "string" ? item.slug : "") || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-                return (
-                  <Link
-                    key={idx}
-                    href={`/products/${showcase.slug}/${itemSlug}`}
-                    className="w-full text-left py-3.5 px-2 flex items-center justify-between group hover:bg-sky-50/60 rounded-lg transition-all cursor-pointer"
-                  >
-                    <div className="flex items-center gap-3">
-                      {(item as any).image ? (
-                        <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200/90 shadow-2xs group-hover:scale-105 transition-transform">
-                          <Image
-                            src={(item as any).image}
-                            alt={item.name}
-                            fill
-                            className="object-cover"
-                            sizes="32px"
-                          />
-                        </div>
-                      ) : (
-                        <span className="text-[#1b628b] font-bold text-base group-hover:translate-x-1 transition-transform shrink-0">
-                          »
-                        </span>
-                      )}
-                      <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors">
-                        {item.name}
-                      </span>
-                    </div>
-                    <span className="text-xs text-[#1b628b] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity font-semibold shrink-0 ml-2">
-                      View Details →
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+          )}
 
           {/* Clean Editorial Bottom Note (Unboxed) */}
           <div className="mt-14 pt-8 border-t border-slate-100 text-center text-xs text-[#64748b]">

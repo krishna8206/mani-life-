@@ -1,3 +1,5 @@
+import { extendedCategoryShowcases } from "./rangeCatalogExtensions";
+
 export interface RangeCardItem {
   id: string;
   name: string;
@@ -315,6 +317,7 @@ export const categoryShowcases: Record<string, CategoryShowcase> = {
         { id: "CR-28", name: "Dark Spot Removal Cream", slug: "dark-spot-removal-cream", categorySlug: "suncare-moisturizers", tag: "Brightening & Spots", format: "Targeted Depigmenting Cream", target: "Post-Acne Scars & Sun Spots", moq: "500 Units", isActive: true },
         { id: "CR-29", name: "Retinol Cream", slug: "retinol-cream", categorySlug: "suncare-moisturizers", tag: "Anti-Aging & Night", format: "Time-Release Night Salve", target: "Fine Lines & Skin Firmness", moq: "500 Units", isActive: true },
         { id: "CR-30", name: "Anti Aging Cream", slug: "anti-aging-cream", categorySlug: "suncare-moisturizers", tag: "Anti-Aging & Night", format: "Multi-Peptide Youth Cream", target: "Collagen Loss & Elasticity", moq: "500 Units", isActive: true },
+        { id: "CR-31", name: "Gel Moisturizer", slug: "gel-moisturizer", categorySlug: "suncare-moisturizers", tag: "Barrier & Hydration", format: "Cooling Aqua-Break Hydrogel", target: "Oily, Combination & Humid-Weather Hydration", moq: "500 Units", isActive: true },
       ],
     },
   },
@@ -394,6 +397,8 @@ export const categoryShowcases: Record<string, CategoryShowcase> = {
         { id: "EO-28", name: "Bergamot Oil", slug: "bergamot-oil", categorySlug: "body-bath-wellness", tag: "Citrus & Energizing", format: "FCF Bergapten-Free Citrus", target: "Uplifting Bright Citrus Fragrance", moq: "500 Units", isActive: true },
         { id: "EO-29", name: "Jasmine Oil", slug: "jasmine-oil", categorySlug: "body-bath-wellness", tag: "Floral & Calming", format: "Jasminum Grandiflorum Extract", target: "Sensuous Floral Night Bloom", moq: "500 Units", isActive: true },
         { id: "EO-30", name: "Chamomile Essential Oil", slug: "chamomile-essential-oil", categorySlug: "body-bath-wellness", tag: "Floral & Calming", format: "German Blue Chamomile (Chamazulene)", target: "Deep Skin Soothing & Relaxation", moq: "500 Units", isActive: true },
+        { id: "EO-31", name: "Body Massage Oil", slug: "body-massage-oil", categorySlug: "body-bath-wellness", tag: "Body & Spa", format: "Non-Sticky Botanical Massage Elixir", target: "Deep Tissue Relaxation & Skin Glow", moq: "500 Units", isActive: true },
+        { id: "EO-32", name: "Aromatherapy Essence", slug: "aromatherapy-essence", categorySlug: "body-bath-wellness", tag: "Aromatherapy", format: "100% Pure Concentrated Aromatic Blend", target: "Stress Relief & Holistic Wellness", moq: "500 Units", isActive: true },
       ],
     },
   },
@@ -458,6 +463,145 @@ export const categoryShowcases: Record<string, CategoryShowcase> = {
       ],
     },
   },
+
+  "hair-care": {
+    id: "PC-01",
+    slug: "hair-care",
+    aliases: ["haircare"],
+    isActive: true,
+    hero: {
+      title: "Hair Care",
+      subtitle: "Sulfate-free shampoos, silk protein conditioners & botanical hair mists crafted for modern haircare brands.",
+      bgImage: "/images/range/arch-uniform-hair-care.png",
+    },
+    manufacturerSection: {
+      title: "TOP HAIR CARE MANUFACTURERS IN INDIA",
+      subtitle: "Turnkey Private Label Shampoo, Conditioner & Hair Mist Solutions",
+      image: "/images/range/arch-uniform-hair-care.png",
+      imageAlt: "Private Label Hair Care Bottle Packaging - Mani Lifestyle",
+      paragraphs: [
+        {
+          text: "Mani Lifestyle is a specialized Private Label Hair Care Manufacturer in Ahmedabad, crafting salon-grade shampoos, moisture-lock conditioners, and weightless hair mists tailored for D2C brands and professional salons.",
+          highlight: "Private Label Hair Care Manufacturer",
+        },
+        {
+          text: "Our R&D team formulates mild, sulfate-free amino-acid cleansers paired with Hydrolyzed Keratin, Moroccan Argan Oil, Biotin, and Pro-Vitamin B5 to protect scalp health and boost natural hair shine.",
+        },
+        {
+          text: "From pearlized anti-hair fall shampoos and acidic pH 4.5 cuticle-sealing conditioners to alcohol-free fragrance hair mists, every formulation is compounded in ISO 22716 and WHO-GMP cleanrooms starting at just 500 units.",
+        },
+      ],
+      highlights: [
+        "100% Sulfate-Free & Silicone-Free Formulation Options",
+        "Matched Shampoo, Conditioner & Hair Mist Fragrance Systems",
+        "Cuticle-Sealing Acidic pH Balance & Thermal Defense Actives",
+        "ISO 22716 & WHO-GMP Cleanroom Compounding (500 MOQ)",
+      ],
+    },
+    productRange: {
+      title: "HAIR CARE PRODUCT RANGE",
+      description: "Explore our core Hair Care formulations available for custom OEM & private label manufacturing:",
+      filterTags: ["All Formulations"],
+      items: [
+        { id: "HC-01", name: "Shampoo", slug: "shampoo", categorySlug: "hair-care", tag: "Hair Care", format: "Sulfate-Free Amino & Keratin Cleanser", target: "Gentle Scalp Cleansing & Strand Volume", moq: "500 Units", isActive: true },
+        { id: "HC-02", name: "Conditioner", slug: "conditioner", categorySlug: "hair-care", tag: "Hair Care", format: "Argan & Silk Protein Smoothing Emulsion", target: "Cuticle Sealing, Detangling & Frizz Control", moq: "500 Units", isActive: true },
+        { id: "HC-03", name: "Mist", slug: "hair-mist", categorySlug: "hair-care", tag: "Hair Care", format: "Weightless Pro-Vitamin B5 Aromatic Mist", target: "Instant Refresh, Shine & Heat Shield", moq: "500 Units", isActive: true },
+      ],
+    },
+  },
+
+  "body-care": {
+    id: "PC-02",
+    slug: "body-care",
+    aliases: ["bodycare"],
+    isActive: true,
+    hero: {
+      title: "Body Care",
+      subtitle: "pH-balanced body shower gels, 48-hour hydrating lotions, slimming creams & bust firming gels.",
+      bgImage: "/images/range/arch-uniform-body-care.png",
+    },
+    manufacturerSection: {
+      title: "PRIVATE LABEL BODY CARE MANUFACTURER IN INDIA",
+      subtitle: "Daily Bath Essentials & Specialty Body Formulations Under Your Brand",
+      image: "/images/range/arch-uniform-body-care.png",
+      imageAlt: "Private Label Body Care Packaging - Mani Lifestyle",
+      paragraphs: [
+        {
+          text: "As a leading Private Label Body Care Manufacturer in Ahmedabad, Mani Lifestyle develops complete everyday bath and targeted body treatment lines — from soothing pH 5.5 shower gels and fast-absorbing body lotions to toning slimming creams and firming bust gels.",
+          highlight: "Private Label Body Care Manufacturer",
+        },
+        {
+          text: "Every emulsion and gel is stability-tested for tropical Indian climates (45°C / 75% RH) with zero sticky residue, blending botanical butters, Niacinamide, Caffeine, L-Carnitine, and Kigelia Africana extracts.",
+        },
+        {
+          text: "Whether you are launching a D2C wellness line or expanding a retail catalog, our Ahmedabad facility provides custom textures, fine fragrances, and export-ready packaging starting at 500 units.",
+        },
+      ],
+      highlights: [
+        "pH 5.5 Sulfate-Free Aromatherapy & Niacinamide Body Showers",
+        "Non-Greasy 48-Hour Whipped Shea & Cocoa Body Lotions",
+        "Thermogenic Caffeine Contouring & Phyto-Firming Specialty Gels",
+        "WHO-GMP & ISO 22716 Certified Manufacturing (500 MOQ)",
+      ],
+    },
+    productRange: {
+      title: "BODY CARE PRODUCT RANGE",
+      description: "Explore all Body Care formulations ready for your private label brand:",
+      filterTags: ["All Formulations"],
+      items: [
+        { id: "BC-01", name: "Body Shower", slug: "body-shower", categorySlug: "body-care", tag: "Body Care", format: "pH 5.5 Amino-Hydrating Shower Gel", target: "Sulfate-Free Daily Body Cleansing", moq: "500 Units", isActive: true },
+        { id: "BC-02", name: "Lotion", slug: "body-lotion", categorySlug: "body-care", tag: "Body Care", format: "Whipped Shea & Niacinamide Emulsion", target: "48-Hour Non-Greasy Skin Hydration", moq: "500 Units", isActive: true },
+        { id: "BC-03", name: "Slimming Cream", slug: "slimming-cream", categorySlug: "body-care", tag: "Body Care", format: "Thermogenic Caffeine & L-Carnitine Gel-Cream", target: "Targeted Contouring, Firming & Toning", moq: "500 Units", isActive: true },
+        { id: "BC-04", name: "Bust Up Gel", slug: "bust-up-gel", categorySlug: "body-care", tag: "Body Care", format: "Botanical Kigelia & Marine Collagen Serum-Gel", target: "Skin Elasticity, Lift & Firming Care", moq: "500 Units", isActive: true },
+      ],
+    },
+  },
+
+  "body-sunscreen": {
+    id: "PC-03",
+    slug: "body-sunscreen",
+    aliases: ["bodysunscreen"],
+    isActive: true,
+    hero: {
+      title: "Body Sunscreen",
+      subtitle: "Zero-white-cast SPF 50+ PA++++ brightening and barrier-moisturizing body sunscreens.",
+      bgImage: "/images/range/arch-uniform-body-sunscreen.png",
+    },
+    manufacturerSection: {
+      title: "BODY SUNSCREEN MANUFACTURER IN INDIA",
+      subtitle: "Broad-Spectrum SPF 50+ PA++++ Protection Tailored for Indian Skin",
+      image: "/images/range/arch-uniform-body-sunscreen.png",
+      imageAlt: "Private Label Body Sunscreen Tube Packaging - Mani Lifestyle",
+      paragraphs: [
+        {
+          text: "Mani Lifestyle is a trusted Private Label Body Sunscreen Manufacturer in India, engineering photostable SPF 50+ PA++++ body sunscreens that glide effortlessly without chalky white cast or sticky grease.",
+          highlight: "Private Label Body Sunscreen Manufacturer",
+        },
+        {
+          text: "Our specialized sun-care bench offers two distinct consumer formats: a Brightening Body Sunscreen powered by Niacinamide, Vitamin C & Alpha Arbutin to prevent tanning, and a Moisturizing Body Sunscreen enriched with Ceramides 1, 3, 6-II & Hyaluronic Acid.",
+        },
+        {
+          text: "Compounded in Class 100K cleanrooms in Ahmedabad with sweat-resistant tropical performance, oxybenzone-free safety, and startup-friendly 500-unit minimums.",
+        },
+      ],
+      highlights: [
+        "Photostable SPF 50+ PA++++ Broad-Spectrum UVA/UVB Filters",
+        "True Zero White Cast Across All Indian Skin Tones",
+        "Sweat & Humidity Resistant Non-Tacky Tropical Emulsions",
+        "ISO 22716 & WHO-GMP Cleanroom Production (500 MOQ)",
+      ],
+    },
+      productRange: {
+        title: "BODY SUNSCREEN PRODUCT RANGE",
+        description: "Explore our specialized Body Sunscreen formulations:",
+        filterTags: ["All Formulations"],
+        items: [
+          { id: "BS-01", name: "Brightening Sunscreen", slug: "brightening-sunscreen", categorySlug: "body-sunscreen", tag: "Body Sunscreen", format: "Niacinamide & Vitamin C Broad-Spectrum Milk", target: "UV Defense, Tan Prevention & Tone Clarity", moq: "500 Units", isActive: true },
+          { id: "BS-02", name: "Moisturizing Sunscreen", slug: "moisturizing-sunscreen", categorySlug: "body-sunscreen", tag: "Body Sunscreen", format: "Ceramide & Hyaluronic Water-Light Fluid", target: "Zero-White-Cast UV Protection & Hydration", moq: "500 Units", isActive: true },
+        ],
+      },
+    },
+  ...extendedCategoryShowcases,
 };
 
 /**

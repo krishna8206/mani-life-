@@ -359,6 +359,166 @@ const defaultRangeData = {
   },
 };
 
+// Complete route map for all Personal Care (6 cards) and Skin Care (12 cards) categories & sub-pages
+const RANGE_CARD_ROUTES: Record<
+  string,
+  { categoryHref: string; itemLinks: Record<string, string> }
+> = {
+  // --- Personal Care Range ---
+  "hair-care": {
+    categoryHref: "/products/hair-care",
+    itemLinks: {
+      Shampoo: "/products/hair-care/shampoo",
+      Conditioner: "/products/hair-care/conditioner",
+      Mist: "/products/hair-care/hair-mist",
+    },
+  },
+  "body-care": {
+    categoryHref: "/products/body-care",
+    itemLinks: {
+      "Body Shower": "/products/body-care/body-shower",
+      Lotion: "/products/body-care/body-lotion",
+      "Slimming Cream": "/products/body-care/slimming-cream",
+      "Bust Up Gel": "/products/body-care/bust-up-gel",
+    },
+  },
+  "body-sunscreen": {
+    categoryHref: "/products/body-sunscreen",
+    itemLinks: {
+      "Brightening Sunscreen": "/products/body-sunscreen/brightening-sunscreen",
+      "Moisturizing Sunscreen": "/products/body-sunscreen/moisturizing-sunscreen",
+    },
+  },
+  scrub: {
+    categoryHref: "/products/scrub",
+    itemLinks: {
+      "Body Refining Scrub": "/products/scrub/body-refining-scrub",
+      "Body Exfoliating Gel": "/products/scrub/body-exfoliating-gel",
+    },
+  },
+  "essential-oil": {
+    categoryHref: "/products/body-bath-wellness",
+    itemLinks: {
+      "Body Massage Oil": "/products/body-bath-wellness/body-massage-oil",
+      "Aromatherapy Essence": "/products/body-bath-wellness/aromatherapy-essence",
+    },
+  },
+  "bath-salt": {
+    categoryHref: "/products/bath-salt",
+    itemLinks: {
+      "Relaxing Bath Salt": "/products/bath-salt/relaxing-bath-salt",
+      "Calming Bath Salt": "/products/bath-salt/calming-bath-salt",
+    },
+  },
+
+  // --- Skin Care Range ---
+  cleansers: {
+    categoryHref: "/products/cleansers",
+    itemLinks: {
+      "Face Wash": "/products/cleansers/face-wash",
+      "Micellar Water": "/products/cleansers/micellar-water",
+      "Cream Cleanser": "/products/cleansers/cream-cleanser",
+      "Gel Cleanser": "/products/cleansers/gel-cleanser",
+    },
+  },
+  "toners-mists": {
+    categoryHref: "/products/toners-mists",
+    itemLinks: {
+      "Hydrating Toner": "/products/toners-mists/hydrating-toner",
+      "Astringent Toner": "/products/toners-mists/astringent-toner",
+      "Facial Mist": "/products/toners-mists/facial-mist",
+    },
+  },
+  exfoliators: {
+    categoryHref: "/products/exfoliators",
+    itemLinks: {
+      "Scrub (Physical)": "/products/exfoliators/physical-scrub",
+      "AHA/BHA Exfoliants": "/products/exfoliators/aha-bha-exfoliants",
+    },
+  },
+  serums: {
+    categoryHref: "/products/skincare-serums",
+    itemLinks: {
+      "Vitamin C Serum": "/products/skincare-serums/vitamin-c-serum",
+      "Hyaluronic Acid Serum": "/products/skincare-serums/hyaluronic-acid-serum",
+      "Niacinamide Serum": "/products/skincare-serums/niacinamide-serums",
+    },
+  },
+  moisturizers: {
+    categoryHref: "/products/suncare-moisturizers",
+    itemLinks: {
+      "Gel Moisturizer": "/products/suncare-moisturizers/gel-moisturizer",
+      "Night Cream": "/products/suncare-moisturizers/night-cream",
+      "Day Cream": "/products/suncare-moisturizers/day-cream",
+      "Brightening Cream": "/products/suncare-moisturizers/brightening-cream",
+    },
+  },
+  sunscreens: {
+    categoryHref: "/products/sunscreens",
+    itemLinks: {
+      "SPF 30/50 Sunscreen": "/products/sunscreens/spf-30-50-sunscreen",
+      "Tinted Sunscreen": "/products/sunscreens/tinted-sunscreen",
+      "Gel-based Sunscreen": "/products/sunscreens/gel-based-sunscreen",
+    },
+  },
+  "face-masks": {
+    categoryHref: "/products/face-masks",
+    itemLinks: {
+      "Peel-Off Mask": "/products/face-masks/peel-off-mask",
+      "Clay Mask": "/products/face-masks/clay-mask",
+      "Sheet Mask": "/products/face-masks/sheet-mask",
+    },
+  },
+  "spot-treatments": {
+    categoryHref: "/products/spot-treatments",
+    itemLinks: {
+      "Anti-Acne Gel": "/products/spot-treatments/anti-acne-gel",
+      "Dark Spot Corrector": "/products/spot-treatments/dark-spot-corrector",
+      "Pigmentation Serum": "/products/spot-treatments/pigmentation-serum",
+    },
+  },
+  "eye-care": {
+    categoryHref: "/products/eye-care",
+    itemLinks: {
+      "Under Eye Cream": "/products/eye-care/under-eye-cream",
+      "Eye Serum": "/products/eye-care/eye-serum",
+      "Eye Gel": "/products/eye-care/eye-gel",
+    },
+  },
+  "lip-care": {
+    categoryHref: "/products/lip-care",
+    itemLinks: {
+      "Lip Balm": "/products/lip-care/lip-balm",
+      "Lip Scrub": "/products/lip-care/lip-scrub",
+      "Lip Butter": "/products/lip-care/lip-butter",
+    },
+  },
+  "makeup-removers": {
+    categoryHref: "/products/makeup-removers",
+    itemLinks: {
+      "Oil-Based Remover": "/products/makeup-removers/oil-based-remover",
+      "Cleansing Balm": "/products/makeup-removers/cleansing-balm",
+      "Makeup Removing Wipes": "/products/makeup-removers/makeup-removing-wipes",
+    },
+  },
+  "body-care-skin": {
+    categoryHref: "/products/body-care-skincare",
+    itemLinks: {
+      "Body Lotion": "/products/body-care-skincare/active-body-lotion",
+      "Body Butter": "/products/body-care-skincare/body-butter",
+      "Body Scrub": "/products/body-care-skincare/body-scrub",
+    },
+  },
+};
+
+function getRangeCardRoute(card: { id?: string; title?: string }) {
+  const normalizedTitle = (card.title || "").toLowerCase().trim().replace(/\s+/g, "-");
+  return (
+    (card.id ? RANGE_CARD_ROUTES[card.id] : undefined) ||
+    RANGE_CARD_ROUTES[normalizedTitle]
+  );
+}
+
 export default function ProductsPage() {
   const [cms, setCms] = useState(defaultRangeData);
   const [isCmsLoaded, setIsCmsLoaded] = useState(false);
@@ -434,12 +594,12 @@ export default function ProductsPage() {
   const ctaPhoneClean = (cms.ctaSection?.phone || "+91 97246 81096").replace(/[^0-9]/g, "");
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white relative overflow-x-clip">
       {/* --- PREMIUM ZERO-LAG COSMETIC AMBIENT BACKGROUND ANIMATION --- */}
       <CosmeticAmbientBackground />
 
       {/* --- 1. HERO SECTION (THEMED WITH HOMEPAGE DESIGN SYSTEM) --- */}
-      <section className="relative w-full pt-16 pb-12 sm:pt-20 sm:pb-16 text-center bg-white/45 backdrop-blur-sm border-b border-sky-200/40 px-4">
+      <section className="relative w-full pt-16 pb-12 sm:pt-20 sm:pb-16 text-center bg-white/65 border-b border-sky-200/40 px-4">
         <div className="max-w-4xl mx-auto space-y-4">
           {/* Brand Micro-header */}
           <div className="flex items-center justify-center gap-2.5">
@@ -465,7 +625,7 @@ export default function ProductsPage() {
 
           {/* Intro Text Box */}
           <div className="pt-1 max-w-2xl mx-auto">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#c8d9e6] shadow-xs text-xs sm:text-sm text-[#475569] leading-relaxed text-center">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/95 border border-[#c8d9e6] shadow-xs text-xs sm:text-sm text-[#475569] leading-relaxed text-center">
               {cms.hero.introBox}
             </div>
           </div>
@@ -517,53 +677,38 @@ export default function ProductsPage() {
           </p>
         </div>
 
-        {searchQuery ? (
-          filteredPersonalCare.length > 0 ? (
-            <div className="grid grid-cols-1 min-[860px]:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 justify-items-center">
-              {filteredPersonalCare.map((card, idx) => (
-                <div key={card.id || idx} className="w-full flex justify-center min-w-0">
+        {filteredPersonalCare.length > 0 ? (
+          <div className="grid grid-cols-1 min-[860px]:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 justify-items-center">
+            {filteredPersonalCare.map((card, idx) => {
+              const cardRoute = getRangeCardRoute(card);
+              return (
+                <div
+                  key={card.id || idx}
+                  className="w-full flex justify-center min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_350px]"
+                >
                   {isCmsLoaded ? (
                     <TactileCategoryCard
                       id={card.id}
                       title={card.title}
                       archImage={card.archImage}
                       categorySlug={card.categorySlug}
+                      categoryHref={cardRoute?.categoryHref}
+                      itemLinks={cardRoute?.itemLinks}
                       icon={getCategoryIcon(card.icon)}
                       items={card.items || []}
                       priority={idx < 3}
                       index={idx}
                     />
                   ) : (
-                    <div className="w-full max-w-[380px] h-[420px] rounded-3xl bg-white/75 border border-slate-200/80 animate-pulse" />
+                    <div className="w-full max-w-[380px] h-[348px] rounded-3xl bg-white/75 border border-slate-200/80 animate-pulse" />
                   )}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-6 text-slate-400 text-xs">
-              No personal care formulations matching &ldquo;{searchQuery}&rdquo;.
-            </div>
-          )
+              );
+            })}
+          </div>
         ) : (
-          <div className="grid grid-cols-1 min-[860px]:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 justify-items-center">
-            {personalCards.map((card, idx) => (
-              <div key={card.id || idx} className="w-full flex justify-center min-w-0">
-                {isCmsLoaded ? (
-                  <TactileCategoryCard
-                    id={card.id}
-                    title={card.title}
-                    archImage={card.archImage}
-                    categorySlug={card.categorySlug}
-                    icon={getCategoryIcon(card.icon)}
-                    items={card.items || []}
-                    priority={idx < 3}
-                    index={idx}
-                  />
-                ) : (
-                  <div className="w-full max-w-[380px] h-[420px] rounded-3xl bg-white/75 border border-slate-200/80 animate-pulse" />
-                )}
-              </div>
-            ))}
+          <div className="text-center py-6 text-slate-400 text-xs">
+            No personal care formulations matching &ldquo;{searchQuery}&rdquo;.
           </div>
         )}
       </section>
@@ -592,21 +737,29 @@ export default function ProductsPage() {
 
         {filteredSkinCare.length > 0 ? (
           <div className="grid grid-cols-1 min-[860px]:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 justify-items-center">
-            {filteredSkinCare.map((category, idx) => (
-              <div key={category.id || idx} className="w-full flex justify-center min-w-0">
-                <TactileCategoryCard
-                  id={category.id}
-                  title={category.title}
-                  archImage={category.archImage}
-                  categorySlug={category.categorySlug}
-                  icon={getCategoryIcon(category.icon)}
-                  items={category.items || []}
-                  tag={category.tag}
-                  priority={idx < 3}
-                  index={idx}
-                />
-              </div>
-            ))}
+            {filteredSkinCare.map((category, idx) => {
+              const cardRoute = getRangeCardRoute(category);
+              return (
+                <div
+                  key={category.id || idx}
+                  className="w-full flex justify-center min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_350px]"
+                >
+                  <TactileCategoryCard
+                    id={category.id}
+                    title={category.title}
+                    archImage={category.archImage}
+                    categorySlug={category.categorySlug}
+                    categoryHref={cardRoute?.categoryHref}
+                    itemLinks={cardRoute?.itemLinks}
+                    icon={getCategoryIcon(category.icon)}
+                    items={category.items || []}
+                    tag={category.tag}
+                    priority={idx < 3}
+                    index={idx}
+                  />
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-8 text-slate-400 text-xs">
@@ -619,8 +772,14 @@ export default function ProductsPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20 relative z-10">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#10364f] via-[#164666] to-[#0a2333] text-white p-8 sm:p-12 md:p-14 text-center shadow-2xl shadow-[#164666]/25 border border-sky-400/20">
           {/* Subtle Ambient Background Radiance */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-400/10 rounded-full blur-3xl pointer-events-none" />
+          <div
+            className="absolute -top-16 -right-16 w-96 h-96 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%)" }}
+          />
+          <div
+            className="absolute -bottom-16 -left-16 w-96 h-96 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(45,212,191,0.16) 0%, transparent 70%)" }}
+          />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pb-1">
@@ -633,7 +792,7 @@ export default function ProductsPage() {
                   return (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-white/[0.08] hover:bg-white/[0.14] text-sky-100 border border-white/15 backdrop-blur-md transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-white/[0.1] hover:bg-white/[0.16] text-sky-100 border border-white/15 transition-colors"
                     >
                       <Icon className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                       <span>{item}</span>
@@ -657,7 +816,7 @@ export default function ProductsPage() {
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
               <button
                 onClick={() => handleOpenQuote("All Product Range General RFQ")}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#164666] hover:bg-sky-50 text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-black/20 transition-all hover:scale-102 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#164666] hover:bg-sky-50 text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-black/20 transition-transform hover:scale-102 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-[#164666]" />
                 <span>{cms.ctaSection.primaryButtonText}</span>
@@ -666,7 +825,7 @@ export default function ProductsPage() {
 
               <a
                 href={`tel:${ctaPhoneClean}`}
-                className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-white/25 text-xs sm:text-sm font-semibold rounded-xl backdrop-blur-md transition-all hover:border-white/40"
+                className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/18 text-white border border-white/25 text-xs sm:text-sm font-semibold rounded-xl transition-colors hover:border-white/40"
               >
                 <Phone className="w-4 h-4 text-sky-300" />
                 <span>{cms.ctaSection.secondaryButtonText}</span>

@@ -244,7 +244,16 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-cleansers.png",
         icon: "Droplets",
         tag: "Purifying & Barrier",
-        items: ["Face Wash", "Micellar Water", "Cream Cleanser", "Gel Cleanser"],
+        items: [
+          "Foaming Face Wash",
+          "Cleanser Cream",
+          "Pimple Control Face Wash",
+          "Micellar Cleanser",
+          "Scrubs & Exfoliations",
+          "Facial Wipes",
+          "Makeup Remover",
+          "Waterless Face Cleanser",
+        ],
       },
       {
         id: "toners-mists",
@@ -253,7 +262,16 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-toners-mists.png",
         icon: "Sparkles",
         tag: "pH Balance & Hydration",
-        items: ["Hydrating Toner", "Astringent Toner", "Facial Mist"],
+        items: [
+          "Skin Tonics",
+          "Rose Water Toner",
+          "Various Herbal Ext. Toners",
+          "Alcohol & Oil Free Toners",
+          "Stronger Toners",
+          "Toner for Dry Skin",
+          "Toner for Blemished Skin",
+          "Toner for Mild Exfoliation",
+        ],
       },
       {
         id: "exfoliators",
@@ -280,7 +298,16 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-moisturizers.png",
         icon: "Feather",
         tag: "Barrier Lipid Lock",
-        items: ["Gel Moisturizer", "Night Cream", "Day Cream", "Brightening Cream"],
+        items: [
+          "Face Moisture",
+          "Serums & Essence",
+          "Night Cream",
+          "Face Oil",
+          "With Ceramides",
+          "Toner for Dry Skin",
+          "Instant Moisturizer",
+          "After Shave Moisturizers",
+        ],
       },
       {
         id: "sunscreens",
@@ -289,7 +316,17 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-sunscreens.png",
         icon: "Sun",
         tag: "Broad Spectrum UV",
-        items: ["SPF 30/50 Sunscreen", "Tinted Sunscreen", "Gel-based Sunscreen"],
+        items: [
+          "Face Sunscreen",
+          "Body Sunscreen",
+          "Broad Spectrum Sunscreen",
+          "Hybrid Sunscreen",
+          "Sunscreen with Moisturiser",
+          "Mineral Sunscreen",
+          "Hair Product with Sunscreen",
+          "Organic & Inorganic UV Filters",
+          "Sunscreen with Antioxidants & Anti-Aging",
+        ],
       },
       {
         id: "face-masks",
@@ -316,7 +353,13 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-eye-care.png",
         icon: "Eye",
         tag: "Delicate Periorbital",
-        items: ["Under Eye Cream", "Eye Serum", "Eye Gel"],
+        items: [
+          "Eye Mask",
+          "Puffiness",
+          "Eye Makeup Remover",
+          "Under Eye Cream & Serum",
+          "Dark Circles & Wrinkles Care",
+        ],
       },
       {
         id: "lip-care",
@@ -325,7 +368,7 @@ const defaultRangeData = {
         archImage: "/images/skincare/arch-skincare-lip-care.png",
         icon: "Heart",
         tag: "Emollient Conditioning",
-        items: ["Lip Balm", "Lip Scrub", "Lip Butter"],
+        items: ["Lip Balm", "Lip Scrub", "Lip Mask", "Lip Gloss", "Lip Oil"],
       },
       {
         id: "makeup-removers",
@@ -337,13 +380,24 @@ const defaultRangeData = {
         items: ["Oil-Based Remover", "Cleansing Balm", "Makeup Removing Wipes"],
       },
       {
-        id: "body-care-skin",
-        title: "Body Care",
+        id: "feminine-maternity-care",
+        title: "Feminine & Maternity Care",
         categorySlug: "body-bath-wellness",
         archImage: "/images/skincare/arch-skincare-body-care.png",
         icon: "ShieldCheck",
-        tag: "Total Body Radiance",
-        items: ["Body Lotion", "Body Butter", "Body Scrub"],
+        tag: "Gentle & Safe Care",
+        items: [
+          "Intimate Hygiene",
+          "Anti Stretch Mark",
+          "Nipple Cream",
+          "Skin Care Oil",
+          "Body Butters & Others",
+          "Belly Balm",
+          "Firming Lotion",
+          "Antiacne Face Wash",
+          "Intimate Lightening Cream",
+          "Feminine Wipes",
+        ],
       },
     ] as SkinCareCategory[],
   },
@@ -415,18 +469,27 @@ const RANGE_CARD_ROUTES: Record<
   cleansers: {
     categoryHref: "/products/cleansers",
     itemLinks: {
-      "Face Wash": "/products/cleansers/face-wash",
-      "Micellar Water": "/products/cleansers/micellar-water",
-      "Cream Cleanser": "/products/cleansers/cream-cleanser",
-      "Gel Cleanser": "/products/cleansers/gel-cleanser",
+      "Foaming Face Wash": "/products/cleansers/foaming-face-wash",
+      "Cleanser Cream": "/products/cleansers/cleanser-cream",
+      "Pimple Control Face Wash": "/products/cleansers/pimple-control-face-wash",
+      "Micellar Cleanser": "/products/cleansers/micellar-cleanser",
+      "Scrubs & Exfoliations": "/products/cleansers/scrubs-exfoliations",
+      "Facial Wipes": "/products/cleansers/facial-wipes",
+      "Makeup Remover": "/products/cleansers/makeup-remover",
+      "Waterless Face Cleanser": "/products/cleansers/waterless-face-cleanser",
     },
   },
   "toners-mists": {
     categoryHref: "/products/toners-mists",
     itemLinks: {
-      "Hydrating Toner": "/products/toners-mists/hydrating-toner",
-      "Astringent Toner": "/products/toners-mists/astringent-toner",
-      "Facial Mist": "/products/toners-mists/facial-mist",
+      "Skin Tonics": "/products/toners-mists/skin-tonics",
+      "Rose Water Toner": "/products/toners-mists/rose-water-toner",
+      "Various Herbal Ext. Toners": "/products/toners-mists/herbal-extract-toners",
+      "Alcohol & Oil Free Toners": "/products/toners-mists/alcohol-oil-free-toners",
+      "Stronger Toners": "/products/toners-mists/stronger-toners",
+      "Toner for Dry Skin": "/products/toners-mists/toner-for-dry-skin",
+      "Toner for Blemished Skin": "/products/toners-mists/toner-for-blemished-skin",
+      "Toner for Mild Exfoliation": "/products/toners-mists/toner-for-mild-exfoliation",
     },
   },
   exfoliators: {
@@ -447,18 +510,28 @@ const RANGE_CARD_ROUTES: Record<
   moisturizers: {
     categoryHref: "/products/suncare-moisturizers",
     itemLinks: {
-      "Gel Moisturizer": "/products/suncare-moisturizers/gel-moisturizer",
+      "Face Moisture": "/products/suncare-moisturizers/face-moisture",
+      "Serums & Essence": "/products/suncare-moisturizers/serums-essence",
       "Night Cream": "/products/suncare-moisturizers/night-cream",
-      "Day Cream": "/products/suncare-moisturizers/day-cream",
-      "Brightening Cream": "/products/suncare-moisturizers/brightening-cream",
+      "Face Oil": "/products/suncare-moisturizers/face-oil",
+      "With Ceramides": "/products/suncare-moisturizers/ceramide-moisturizer",
+      "Toner for Dry Skin": "/products/suncare-moisturizers/moisturizing-dry-skin-toner",
+      "Instant Moisturizer": "/products/suncare-moisturizers/instant-moisturizer",
+      "After Shave Moisturizers": "/products/suncare-moisturizers/after-shave-moisturizers",
     },
   },
   sunscreens: {
     categoryHref: "/products/sunscreens",
     itemLinks: {
-      "SPF 30/50 Sunscreen": "/products/sunscreens/spf-30-50-sunscreen",
-      "Tinted Sunscreen": "/products/sunscreens/tinted-sunscreen",
-      "Gel-based Sunscreen": "/products/sunscreens/gel-based-sunscreen",
+      "Face Sunscreen": "/products/sunscreens/face-sunscreen",
+      "Body Sunscreen": "/products/sunscreens/sun-care-body-sunscreen",
+      "Broad Spectrum Sunscreen": "/products/sunscreens/broad-spectrum-sunscreen",
+      "Hybrid Sunscreen": "/products/sunscreens/hybrid-sunscreen",
+      "Sunscreen with Moisturiser": "/products/sunscreens/sunscreen-with-moisturizer",
+      "Mineral Sunscreen": "/products/sunscreens/mineral-sunscreen",
+      "Hair Product with Sunscreen": "/products/sunscreens/hair-product-with-sunscreen",
+      "Organic & Inorganic UV Filters": "/products/sunscreens/organic-inorganic-uv-filters",
+      "Sunscreen with Antioxidants & Anti-Aging": "/products/sunscreens/antioxidant-anti-aging-sunscreen",
     },
   },
   "face-masks": {
@@ -480,9 +553,11 @@ const RANGE_CARD_ROUTES: Record<
   "eye-care": {
     categoryHref: "/products/eye-care",
     itemLinks: {
-      "Under Eye Cream": "/products/eye-care/under-eye-cream",
-      "Eye Serum": "/products/eye-care/eye-serum",
-      "Eye Gel": "/products/eye-care/eye-gel",
+      "Eye Mask": "/products/eye-care/eye-mask",
+      Puffiness: "/products/eye-care/eye-puffiness-relief",
+      "Eye Makeup Remover": "/products/eye-care/eye-makeup-remover",
+      "Under Eye Cream & Serum": "/products/eye-care/under-eye-cream-serum",
+      "Dark Circles & Wrinkles Care": "/products/eye-care/dark-circles-wrinkles-care",
     },
   },
   "lip-care": {
@@ -490,7 +565,9 @@ const RANGE_CARD_ROUTES: Record<
     itemLinks: {
       "Lip Balm": "/products/lip-care/lip-balm",
       "Lip Scrub": "/products/lip-care/lip-scrub",
-      "Lip Butter": "/products/lip-care/lip-butter",
+      "Lip Mask": "/products/lip-care/lip-mask",
+      "Lip Gloss": "/products/lip-care/lip-gloss",
+      "Lip Oil": "/products/lip-care/lip-oil",
     },
   },
   "makeup-removers": {
@@ -501,12 +578,19 @@ const RANGE_CARD_ROUTES: Record<
       "Makeup Removing Wipes": "/products/makeup-removers/makeup-removing-wipes",
     },
   },
-  "body-care-skin": {
-    categoryHref: "/products/body-care-skincare",
+  "feminine-maternity-care": {
+    categoryHref: "/products/feminine-maternity-care",
     itemLinks: {
-      "Body Lotion": "/products/body-care-skincare/active-body-lotion",
-      "Body Butter": "/products/body-care-skincare/body-butter",
-      "Body Scrub": "/products/body-care-skincare/body-scrub",
+      "Intimate Hygiene": "/products/feminine-maternity-care/intimate-hygiene",
+      "Anti Stretch Mark": "/products/feminine-maternity-care/anti-stretch-mark",
+      "Nipple Cream": "/products/feminine-maternity-care/nipple-cream",
+      "Skin Care Oil": "/products/feminine-maternity-care/skin-care-oil",
+      "Body Butters & Others": "/products/feminine-maternity-care/maternity-body-butters",
+      "Belly Balm": "/products/feminine-maternity-care/belly-balm",
+      "Firming Lotion": "/products/feminine-maternity-care/firming-lotion",
+      "Antiacne Face Wash": "/products/feminine-maternity-care/maternity-antiacne-face-wash",
+      "Intimate Lightening Cream": "/products/feminine-maternity-care/intimate-lightening-cream",
+      "Feminine Wipes": "/products/feminine-maternity-care/feminine-wipes",
     },
   },
 };
@@ -547,10 +631,16 @@ export default function ProductsPage() {
             skinCareSection: {
               ...prev.skinCareSection,
               ...(data.skinCareSection || {}),
-              categories:
-                data.skinCareSection?.categories && data.skinCareSection.categories.length > 0
-                  ? data.skinCareSection.categories
-                  : prev.skinCareSection.categories,
+              categories: prev.skinCareSection.categories.map((defaultCat) => {
+                const cmsCat = Array.isArray(data.skinCareSection?.categories)
+                  ? data.skinCareSection.categories.find(
+                      (c: SkinCareCategory) => c.id === defaultCat.id
+                    )
+                  : undefined;
+                return cmsCat
+                  ? { ...cmsCat, items: defaultCat.items }
+                  : defaultCat;
+              }),
             },
             ctaSection: { ...prev.ctaSection, ...(data.ctaSection || {}) },
           }));
@@ -570,7 +660,9 @@ export default function ProductsPage() {
   };
 
   const personalCards = cms.personalCareSection?.cards || [];
-  const skinCategories = cms.skinCareSection?.categories || [];
+  const skinCategories = (cms.skinCareSection?.categories || []).filter(
+    (cat) => cat.id !== "body-care-skin"
+  );
 
   const filteredPersonalCare = personalCards.filter((card) => {
     const q = searchQuery.toLowerCase().trim();
@@ -599,17 +691,8 @@ export default function ProductsPage() {
       <CosmeticAmbientBackground />
 
       {/* --- 1. HERO SECTION (THEMED WITH HOMEPAGE DESIGN SYSTEM) --- */}
-      <section className="relative w-full pt-16 pb-12 sm:pt-20 sm:pb-16 text-center bg-white/65 border-b border-sky-200/40 px-4">
+      <section className="relative w-full pt-22 pb-10 sm:pt-24 sm:pb-12 text-center bg-white/65 border-b border-sky-200/40 px-4">
         <div className="max-w-4xl mx-auto space-y-4">
-          {/* Brand Micro-header */}
-          <div className="flex items-center justify-center gap-2.5">
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-              {cms.hero.kicker}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-          </div>
-
           {/* Master Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.12]">
             {cms.hero.headlinePart1}
@@ -656,15 +739,8 @@ export default function ProductsPage() {
       </section>
 
       {/* --- 2. PERSONAL CARE RANGE --- */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10 overflow-hidden">
-        <div className="text-center mb-10 sm:mb-12 space-y-2">
-          <div className="flex items-center justify-center gap-2.5">
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-              {cms.personalCareSection.eyebrow}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-          </div>
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 relative z-10 overflow-hidden">
+        <div className="text-center mb-7 sm:mb-9 space-y-2">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {cms.personalCareSection.title}
             <span className="font-heading font-semibold text-[#164666]">
@@ -714,15 +790,8 @@ export default function ProductsPage() {
       </section>
 
       {/* --- 3. SKIN CARE RANGE --- */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 relative z-10 overflow-hidden">
-        <div className="text-center mb-10 sm:mb-12 space-y-2">
-          <div className="flex items-center justify-center gap-2.5">
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-              {cms.skinCareSection.eyebrow}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-          </div>
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 relative z-10 overflow-hidden">
+        <div className="text-center mb-7 sm:mb-9 space-y-2">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {cms.skinCareSection.title}
             <span className="font-heading font-semibold text-[#164666]">
@@ -769,7 +838,7 @@ export default function ProductsPage() {
       </section>
 
       {/* --- 4. SIGNATURE BLUE CTA SECTION --- */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20 relative z-10">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 relative z-10">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#10364f] via-[#164666] to-[#0a2333] text-white p-8 sm:p-12 md:p-14 text-center shadow-2xl shadow-[#164666]/25 border border-sky-400/20">
           {/* Subtle Ambient Background Radiance */}
           <div
@@ -782,25 +851,6 @@ export default function ProductsPage() {
           />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pb-1">
-              {cms.ctaSection.badge
-                .split("•")
-                .map((item) => item.trim())
-                .filter(Boolean)
-                .map((item, idx) => {
-                  const Icon = idx === 0 ? ShieldCheck : idx === 1 ? FlaskConical : Package;
-                  return (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-white/[0.1] hover:bg-white/[0.16] text-sky-100 border border-white/15 transition-colors"
-                    >
-                      <Icon className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                      <span>{item}</span>
-                    </span>
-                  );
-                })}
-            </div>
-
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.45rem] font-heading font-medium text-white tracking-[-0.025em] leading-[1.18]">
               {cms.ctaSection.heading}
               <br />
@@ -818,7 +868,6 @@ export default function ProductsPage() {
                 onClick={() => handleOpenQuote("All Product Range General RFQ")}
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#164666] hover:bg-sky-50 text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-black/20 transition-transform hover:scale-102 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#164666]" />
                 <span>{cms.ctaSection.primaryButtonText}</span>
                 <ArrowRight className="w-4 h-4 text-[#164666]" />
               </button>

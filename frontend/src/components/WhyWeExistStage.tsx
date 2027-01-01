@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Leaf, FlaskConical, Heart, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
+import { Leaf, FlaskConical, Heart, CheckCircle2, ChevronRight, Sparkles, ShieldCheck, Award, Building2 } from "lucide-react";
 
 interface CorePillar {
   id: string;
@@ -20,6 +20,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
   Heart,
   CheckCircle2,
   Sparkles,
+  ShieldCheck,
+  Award,
+  Building2,
 };
 
 const defaultPillars: CorePillar[] = [
@@ -83,9 +86,10 @@ const defaultPillars: CorePillar[] = [
 
 interface WhyWeExistStageProps {
   pillars?: any[];
+  statsLabel?: string;
 }
 
-export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistStageProps = {}) {
+export default function WhyWeExistStage({ pillars: propsPillars, statsLabel }: WhyWeExistStageProps = {}) {
   const pillars: CorePillar[] = Array.isArray(propsPillars) && propsPillars.length > 0
     ? propsPillars.map((p, idx) => ({
         id: p.id || `0${idx + 1}`,
@@ -189,7 +193,7 @@ export default function WhyWeExistStage({ pillars: propsPillars }: WhyWeExistSta
                   {/* Bottom Technical Benchmarks Strip */}
                   <div className="pt-5 border-t border-slate-200/80">
                     <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 mb-2.5">
-                      Verified Technical Parameters
+                      {statsLabel || "Verified Technical Parameters"}
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       {pillar.stats.map((stat) => (

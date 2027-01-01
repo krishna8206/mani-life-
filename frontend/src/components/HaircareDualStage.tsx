@@ -26,6 +26,15 @@ interface HighlightItem {
   link?: string;
 }
 
+interface HaircareTrioData {
+  heading?: string;
+  highlight?: string;
+  stageDescriptions?: string[];
+  swatches?: string[];
+  ctaText?: string;
+  complianceText?: string;
+}
+
 interface HaircareDualStageProps {
   heroKicker: string;
   heroHeadline: string;
@@ -33,18 +42,31 @@ interface HaircareDualStageProps {
   heroPrimaryCta: string;
   heroSecondaryCta: string;
   heroHighlights: HighlightItem[];
+  trioData?: HaircareTrioData;
   onOpenQuote: (categoryOrProduct?: string) => void;
 }
 
 export default function HaircareDualStage({
-  heroKicker,
   heroHeadline,
   heroSubheadline,
   heroPrimaryCta,
   heroSecondaryCta,
   heroHighlights,
+  trioData,
   onOpenQuote,
 }: HaircareDualStageProps) {
+  const sec2Heading = trioData?.heading || "Blank Vessels Transformed Into";
+  const sec2Highlight = trioData?.highlight || "Your Signature Trio.";
+  const sec2Descriptions =
+    trioData?.stageDescriptions && trioData.stageDescriptions.length > 0
+      ? trioData.stageDescriptions
+      : SECTION2_DESCRIPTIONS;
+  const sec2Swatches =
+    trioData?.swatches && trioData.swatches.length >= 3
+      ? trioData.swatches
+      : ["200 mL Hair Mask", "150 mL Conditioner", "300 mL Shampoo"];
+  const sec2CtaText = trioData?.ctaText || "Launch Haircare Line";
+  const sec2ComplianceText = trioData?.complianceText || "ISO 22716 & WHO-GMP";
   const [firstFrameReady, setFirstFrameReady] = useState(false);
   const [sec2Stage, setSec2Stage] = useState(0);
 
@@ -147,7 +169,7 @@ export default function HaircareDualStage({
     []
   );
 
-  // Preload 128 transparent Haircare frames cleanly
+  // Preload 135 extracted video frames cleanly
   useEffect(() => {
     let cancelled = false;
     const frames = framesRef.current;
@@ -192,7 +214,7 @@ export default function HaircareDualStage({
     };
   }, [drawToCanvas]);
 
-  // Orchestrate Cross-Section Bottle Travel (Section 1 Blank Right -> Spin Down -> Section 2 Open Left)
+  // Orchestrate Cross-Section Travel (Section 1 Right -> Center Spin -> Section 2 Left)
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const wrapperEl = wrapperRef.current;
@@ -259,7 +281,6 @@ export default function HaircareDualStage({
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const p = self.progress;
-              // Complete full 128-frame opening by 84% scroll so users enjoy clean dwell on the 3-color trio
               const frameProg = Math.min(1, Math.max(0, p / 0.84));
               progressRef.current = frameProg;
               drawToCanvas(desktopCanvasRef.current, frameProg);
@@ -273,7 +294,7 @@ export default function HaircareDualStage({
           },
         });
 
-        // Smoothly tuck Section 1 bottom spec bar down & out immediately so it never intersects the traveling bottle
+        // Smoothly tuck Section 1 bottom spec bar down & out immediately
         if (sec1BottomBarRef.current) {
           masterTl.to(
             sec1BottomBarRef.current,
@@ -287,8 +308,7 @@ export default function HaircareDualStage({
           );
         }
 
-        // 0.00 -> 0.50: As Section 1 scrolls upward and Section 2 enters,
-        // the Shampoo bottle spins into center focus and travels diagonally down into Section 2's Left stage!
+        // Travel from Section 1 Right -> Center -> Section 2 Left
         if (bottleMoverRef.current) {
           masterTl
             .to(
@@ -315,7 +335,7 @@ export default function HaircareDualStage({
             );
         }
 
-        // Section 2 Editorial Copy glides cleanly onto Right side as the Shampoo lands in Section 2
+        // Section 2 Editorial Copy glides cleanly onto Right side
         if (sec2CopyRef.current) {
           masterTl.to(
             sec2CopyRef.current,
@@ -367,7 +387,7 @@ export default function HaircareDualStage({
   return (
     <div ref={wrapperRef} className="relative w-full overflow-clip">
       {/* ==================================================================== */}
-      {/* DESKTOP PERSISTENT BOTTLE TRAVEL STAGE (Section 1 Right -> Spin -> Section 2 Left) */}
+      {/* DESKTOP PERSISTENT BOTTLE TRAVEL STAGE (Section 1 Right -> Section 2 Left) */}
       {/* ==================================================================== */}
       <div
         ref={stickyCanvasLayerRef}
@@ -385,13 +405,13 @@ export default function HaircareDualStage({
           <canvas
             ref={desktopCanvasRef}
             className="w-full h-full block"
-            aria-label="Mani Lifestyle 3D haircare vessel spin and color expansion across sections"
+            aria-label="Mani Lifestyle 3D product animation across sections"
           />
         </div>
       </div>
 
       {/* ==================================================================== */}
-      {/* SECTION 1: OPENING LUXURY HERO (Blank Lavender Trio on Right)        */}
+      {/* SECTION 1: OPENING LUXURY HERO                                       */}
       {/* ==================================================================== */}
       <section
         id="home-hero"
@@ -409,13 +429,6 @@ export default function HaircareDualStage({
             ref={sec1CopyRef}
             className="w-full lg:w-[48%] max-w-[600px] flex flex-col items-start text-left"
           >
-            <div className="inline-flex items-center gap-3 mb-3.5">
-              <span className="w-8 h-[1px] bg-[#164666]/70 shrink-0" />
-              <span className="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.22em] font-semibold text-[#164666]">
-                {heroKicker}
-              </span>
-            </div>
-
             <h1 className="text-[1.85rem] sm:text-[2.35rem] lg:text-[2.35rem] xl:text-[2.85rem] 2xl:text-[3.05rem] font-heading font-semibold text-[#081d2d] leading-[1.14] tracking-[-0.024em] text-balance">
               {heroHeadline}
             </h1>
@@ -445,17 +458,17 @@ export default function HaircareDualStage({
             </div>
           </div>
 
-          {/* Mobile Section 1 Static Blank Vessels */}
+          {/* Mobile Section 1 Static Opening Frame */}
           <div className="lg:hidden w-full h-[320px] sm:h-[380px] flex items-center justify-center">
             <canvas
               ref={mobileCanvas1Ref}
               className="w-full h-full block"
-              aria-label="Mani Lifestyle unbranded lavender cosmetic vessels"
+              aria-label="Mani Lifestyle cosmetic vessels showcase"
             />
           </div>
         </div>
 
-        {/* Clean Bottom Architectural Spec Strip (Fades cleanly out as bottle begins spinning down) */}
+        {/* Clean Bottom Architectural Spec Strip */}
         <div
           ref={sec1BottomBarRef}
           className="relative z-20 w-full border-t border-slate-200/75 bg-white/75 backdrop-blur-md will-change-transform"
@@ -509,7 +522,7 @@ export default function HaircareDualStage({
       </section>
 
       {/* ==================================================================== */}
-      {/* SECTION 2: SHAMPOO LANDS & OPENS INTO 3-COLOR BRANDED HAIRCARE TRIO  */}
+      {/* SECTION 2: PRODUCT LANDS & REVEALS ON LEFT                           */}
       {/* ==================================================================== */}
       <section
         id="haircare-showcase-stage"
@@ -537,35 +550,28 @@ export default function HaircareDualStage({
               ref={sec2CopyRef}
               className="w-full lg:w-[46%] max-w-[580px] lg:ml-auto flex flex-col items-start text-left gap-4 will-change-transform"
             >
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#164666] leading-none">
-                  Haircare Collection &bull; Open Lineup
-                </span>
-              </div>
-
               <h2 className="text-[1.75rem] sm:text-3xl lg:text-[2.15rem] xl:text-[2.45rem] font-heading font-semibold text-[#081d2d] tracking-[-0.024em] leading-[1.16] text-balance">
-                Blank Vessels Transformed Into{" "}
-                <span className="text-[#164666]">Your Signature Trio.</span>
+                {sec2Heading}{" "}
+                <span className="text-[#164666]">{sec2Highlight}</span>
               </h2>
 
               <p className="text-sm sm:text-[15.5px] text-slate-600 leading-relaxed max-w-md min-h-[3.4rem]">
-                {SECTION2_DESCRIPTIONS[sec2Stage]}
+                {sec2Descriptions[sec2Stage] || sec2Descriptions[0]}
               </p>
 
               {/* Vessel Custom Colorway Swatches */}
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-1">
                 <span className="inline-flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#9cc5e8] border border-slate-300" />
-                  <span>200 mL Hair Mask</span>
+                  <span>{sec2Swatches[0]}</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#d89aa5] border border-slate-300" />
-                  <span>150 mL Conditioner</span>
+                  <span>{sec2Swatches[1]}</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#8c5bb8] border border-slate-300" />
-                  <span>300 mL Shampoo</span>
+                  <span>{sec2Swatches[2]}</span>
                 </span>
               </div>
 
@@ -575,13 +581,13 @@ export default function HaircareDualStage({
                   onClick={() => onOpenQuote("Haircare Private Label Line")}
                   className="group btn-pill-spring btn-shimmer-sweep px-7 py-3.5 rounded-full bg-gradient-to-b from-[#1a5880] to-[#0e344e] text-white text-xs sm:text-sm font-medium shadow-lg shadow-[#164666]/25 inline-flex items-center gap-2.5 cursor-pointer"
                 >
-                  <span className="relative z-10">Launch Haircare Line</span>
+                  <span className="relative z-10">{sec2CtaText}</span>
                   <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
                 </button>
 
                 <div className="inline-flex items-center gap-2 text-xs text-slate-600 font-medium pl-1 border-l border-slate-300/80">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 ml-3" />
-                  <span>ISO 22716 &amp; WHO-GMP</span>
+                  <span>{sec2ComplianceText}</span>
                 </div>
               </div>
             </div>
@@ -591,4 +597,3 @@ export default function HaircareDualStage({
     </div>
   );
 }
-

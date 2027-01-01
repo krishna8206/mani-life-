@@ -228,7 +228,9 @@ export default function ContactAdminPage() {
     async function fetchContactCms() {
       try {
         setLoading(true);
-        const res = await fetch('https://mani-life-1n34.vercel.app/api/contact-page');
+        const res = await fetch('https://mani-life-1n34.vercel.app/api/contact-page', {
+          cache: 'no-store',
+        });
         if (res.ok) {
           const data = await res.json();
           if (data && data.hero) {
@@ -475,23 +477,13 @@ export default function ContactAdminPage() {
             {activeTab === 'hero' && (
               <div className="bg-[#0b2136] p-6 rounded-2xl border border-[#163e5c] shadow-lg space-y-6">
                 <div className="border-b border-[#14334d] pb-3">
-                  <h3 className="text-sm font-semibold text-white">Section 1: Hero Banner</h3>
+                  <h3 className="text-sm font-semibold text-white">Section 1: Contact Us Header</h3>
                   <p className="text-xs text-slate-400">
-                    Controls the opening masthead statement, kicker, headline accents, subtitle, and hero background image.
+                    Controls the opening Contact Us heading, highlight, and subtitle on the left column.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Micro-Header Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.hero.kicker}
-                      onChange={(e) => setCms({ ...cms, hero: { ...cms.hero, kicker: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white focus:outline-hidden focus:ring-1 focus:ring-sky-400"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -521,16 +513,6 @@ export default function ContactAdminPage() {
                       className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white leading-relaxed focus:outline-hidden focus:ring-1 focus:ring-sky-400"
                     />
                   </div>
-
-                  <div className="md:col-span-2">
-                    <ImageUploadInput
-                      label="Hero Background Image"
-                      value={cms.hero.backgroundImage}
-                      onChange={(url) => setCms({ ...cms, hero: { ...cms.hero, backgroundImage: url } })}
-                      folder="mani-lifestyle/contact"
-                      placeholder="/images/contact-hero.webp"
-                    />
-                  </div>
                 </div>
               </div>
             )}
@@ -540,63 +522,6 @@ export default function ContactAdminPage() {
             {/* ======================================================== */}
             {activeTab === 'channels' && (
               <div className="space-y-6">
-                {/* Column Header Settings */}
-                <div className="bg-[#0b2136] p-6 rounded-2xl border border-[#163e5c] shadow-lg space-y-4">
-                  <div className="border-b border-[#14334d] pb-3">
-                    <h3 className="text-sm font-semibold text-white">Left Column: Direct Channels Header</h3>
-                    <p className="text-xs text-slate-400">
-                      Controls the title, eyebrow, and introductory description narrative above contact cards.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                    <div>
-                      <label className="block text-slate-300 font-medium mb-1">Eyebrow</label>
-                      <input
-                        type="text"
-                        value={cms.channels.eyebrow}
-                        onChange={(e) =>
-                          setCms({ ...cms, channels: { ...cms.channels, eyebrow: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-slate-300 font-medium mb-1">Title</label>
-                      <input
-                        type="text"
-                        value={cms.channels.title}
-                        onChange={(e) =>
-                          setCms({ ...cms, channels: { ...cms.channels, title: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-slate-300 font-medium mb-1">Highlight</label>
-                      <input
-                        type="text"
-                        value={cms.channels.highlight}
-                        onChange={(e) =>
-                          setCms({ ...cms, channels: { ...cms.channels, highlight: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                      />
-                    </div>
-                    <div className="md:col-span-3">
-                      <label className="block text-slate-300 font-medium mb-1">Description Narrative</label>
-                      <textarea
-                        rows={3}
-                        value={cms.channels.description}
-                        onChange={(e) =>
-                          setCms({ ...cms, channels: { ...cms.channels, description: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white leading-relaxed"
-                      />
-                    </div>
-                  </div>
-                </div>
-
                 {/* Repeatable Contact Cards (Add / Edit / Delete) */}
                 <div className="bg-[#0b2136] p-6 rounded-2xl border border-[#163e5c] shadow-lg space-y-4">
                   <div className="flex items-center justify-between border-b border-[#14334d] pb-3">
@@ -897,18 +822,7 @@ export default function ContactAdminPage() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                    <div>
-                      <label className="block text-slate-300 font-medium mb-1">Eyebrow</label>
-                      <input
-                        type="text"
-                        value={cms.enquiryForm.eyebrow}
-                        onChange={(e) =>
-                          setCms({ ...cms, enquiryForm: { ...cms.enquiryForm, eyebrow: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                      />
-                    </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div>
                       <label className="block text-slate-300 font-medium mb-1">Title</label>
                       <input
@@ -931,7 +845,7 @@ export default function ContactAdminPage() {
                         className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
                       />
                     </div>
-                    <div className="md:col-span-3">
+                    <div className="md:col-span-2">
                       <label className="block text-slate-300 font-medium mb-1">Description</label>
                       <textarea
                         rows={3}

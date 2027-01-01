@@ -35,6 +35,7 @@ interface ServiceItem {
   timeline: string;
   moq: string;
   image: string;
+  ctaText?: string;
 }
 
 interface ProcessStage {
@@ -216,6 +217,8 @@ const defaultCmsData = {
     highlight: 'ODM Services',
     description:
       'We turn your ideas that are tailored to your requirements and shape them from concept to a custom skin care product.',
+    stageTaglineLabel: 'MANUFACTURING LIFECYCLE',
+    deliverablesLabel: 'STAGE DELIVERABLES & MILESTONES:',
     stages: [
       {
         step: '01',
@@ -366,7 +369,7 @@ export default function ServicesAdminPage() {
   const fetchServicesData = async () => {
     setLoading(true);
     try {
-      const res = await fetch('https://mani-life-1n34.vercel.app/api/services-page');
+      const res = await fetch('https://mani-life-1n34.vercel.app/api/services-page', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (data && data.hero) {
@@ -757,18 +760,6 @@ export default function ServicesAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Micro-Header Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.hero.kicker}
-                      onChange={(e) =>
-                        setCms({ ...cms, hero: { ...cms.hero, kicker: e.target.value } })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1 (Regular)</label>
                     <input
@@ -859,6 +850,18 @@ export default function ServicesAdminPage() {
                       value={cms.hero.image || '/images/hero-serums.jpg'}
                       onChange={(url) => setCms({ ...cms, hero: { ...cms.hero, image: url } })}
                       folder="mani-lifestyle/services"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-slate-300 font-medium mb-1">Hero Image Alt Text</label>
+                    <input
+                      type="text"
+                      value={cms.hero.imageAlt || ''}
+                      onChange={(e) =>
+                        setCms({ ...cms, hero: { ...cms.hero, imageAlt: e.target.value } })
+                      }
+                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
                     />
                   </div>
                 </div>
@@ -956,22 +959,7 @@ export default function ServicesAdminPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Eyebrow Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.precisionJourney.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          precisionJourney: { ...cms.precisionJourney, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Title (Prefix)</label>
                     <input
@@ -1002,7 +990,7 @@ export default function ServicesAdminPage() {
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">Section Narrative Description</label>
                     <textarea
                       rows={3}
@@ -1051,9 +1039,6 @@ export default function ServicesAdminPage() {
                               0{sIdx + 1}
                             </span>
                             <span className="text-sm font-semibold text-white">{service.title || 'Untitled Model'}</span>
-                            <span className="text-[11px] font-mono text-slate-400 bg-[#0b2136] px-2 py-0.5 rounded border border-[#163e5c]">
-                              /{service.slug}
-                            </span>
                           </div>
 
                           <button
@@ -1078,16 +1063,6 @@ export default function ServicesAdminPage() {
                           </div>
 
                           <div>
-                            <label className="block text-slate-400 font-medium mb-1">URL Slug</label>
-                            <input
-                              type="text"
-                              value={service.slug}
-                              onChange={(e) => handleUpdateService(sIdx, 'slug', e.target.value)}
-                              className="w-full bg-[#0b2136] border border-[#163e5c] rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-sky-500"
-                            />
-                          </div>
-
-                          <div>
                             <label className="block text-slate-400 font-medium mb-1">Tagline</label>
                             <input
                               type="text"
@@ -1098,32 +1073,12 @@ export default function ServicesAdminPage() {
                           </div>
 
                           <div>
-                            <label className="block text-slate-400 font-medium mb-1">Production Timeline</label>
+                            <label className="block text-slate-400 font-medium mb-1">Action Button Text</label>
                             <input
                               type="text"
-                              value={service.timeline}
-                              onChange={(e) => handleUpdateService(sIdx, 'timeline', e.target.value)}
+                              value={service.ctaText ?? 'Request Feasibility Quote'}
+                              onChange={(e) => handleUpdateService(sIdx, 'ctaText', e.target.value)}
                               className="w-full bg-[#0b2136] border border-[#163e5c] rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-500"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-slate-400 font-medium mb-1">Minimum Order (MOQ)</label>
-                            <input
-                              type="text"
-                              value={service.moq}
-                              onChange={(e) => handleUpdateService(sIdx, 'moq', e.target.value)}
-                              className="w-full bg-[#0b2136] border border-[#163e5c] rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-500"
-                            />
-                          </div>
-
-                          <div className="md:col-span-3">
-                            <label className="block text-slate-400 font-medium mb-1">Short Card Summary</label>
-                            <textarea
-                              rows={2}
-                              value={service.shortDesc}
-                              onChange={(e) => handleUpdateService(sIdx, 'shortDesc', e.target.value)}
-                              className="w-full bg-[#0b2136] border border-[#163e5c] rounded-xl p-3 text-slate-100 leading-relaxed focus:outline-none focus:border-sky-500"
                             />
                           </div>
 
@@ -1193,102 +1148,6 @@ export default function ServicesAdminPage() {
                               </button>
                             </div>
                           </div>
-
-                          {/* Deliverables Tag List */}
-                          <div className="md:col-span-3 bg-[#0b2136] p-4 rounded-xl border border-[#163e5c] space-y-2.5">
-                            <label className="block text-slate-300 font-semibold text-[11px] uppercase tracking-wider">
-                              Stage Deliverables ({service.deliverables?.length || 0})
-                            </label>
-                            <div className="flex flex-wrap gap-2">
-                              {service.deliverables?.map((del, dIdx) => (
-                                <span
-                                  key={dIdx}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#06131f] border border-[#14334d] text-teal-200 text-xs"
-                                >
-                                  <span>{del}</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteServiceDeliverable(sIdx, dIdx)}
-                                    className="text-slate-400 hover:text-red-400 cursor-pointer"
-                                  >
-                                    <X className="w-3 h-3" />
-                                  </button>
-                                </span>
-                              ))}
-                            </div>
-                            <div className="flex items-center gap-2 pt-1">
-                              <input
-                                type="text"
-                                placeholder="Add milestone deliverable..."
-                                value={deliverableInputs[sIdx] || ''}
-                                onChange={(e) =>
-                                  setDeliverableInputs({ ...deliverableInputs, [sIdx]: e.target.value })
-                                }
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') {
-                                    e.preventDefault();
-                                    handleAddServiceDeliverable(sIdx);
-                                  }
-                                }}
-                                className="flex-1 bg-[#06131f] border border-[#14334d] rounded-xl px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => handleAddServiceDeliverable(sIdx)}
-                                className="px-3 py-1.5 bg-[#164666] hover:bg-[#1b557d] text-white rounded-xl text-xs font-semibold cursor-pointer shrink-0"
-                              >
-                                Add Deliverable
-                              </button>
-                            </div>
-                          </div>
-
-                          {/* Suitable For Tag List */}
-                          <div className="md:col-span-3 bg-[#0b2136] p-4 rounded-xl border border-[#163e5c] space-y-2.5">
-                            <label className="block text-slate-300 font-semibold text-[11px] uppercase tracking-wider">
-                              Suitable For Target Clients ({service.suitableFor?.length || 0})
-                            </label>
-                            <div className="flex flex-wrap gap-2">
-                              {service.suitableFor?.map((suit, stIdx) => (
-                                <span
-                                  key={stIdx}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#06131f] border border-[#14334d] text-amber-200 text-xs"
-                                >
-                                  <span>{suit}</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteServiceSuitable(sIdx, stIdx)}
-                                    className="text-slate-400 hover:text-red-400 cursor-pointer"
-                                  >
-                                    <X className="w-3 h-3" />
-                                  </button>
-                                </span>
-                              ))}
-                            </div>
-                            <div className="flex items-center gap-2 pt-1">
-                              <input
-                                type="text"
-                                placeholder="Add client segment (e.g. D2C brands, Salons)..."
-                                value={suitableInputs[sIdx] || ''}
-                                onChange={(e) =>
-                                  setSuitableInputs({ ...suitableInputs, [sIdx]: e.target.value })
-                                }
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') {
-                                    e.preventDefault();
-                                    handleAddServiceSuitable(sIdx);
-                                  }
-                                }}
-                                className="flex-1 bg-[#06131f] border border-[#14334d] rounded-xl px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => handleAddServiceSuitable(sIdx)}
-                                className="px-3 py-1.5 bg-[#164666] hover:bg-[#1b557d] text-white rounded-xl text-xs font-semibold cursor-pointer shrink-0"
-                              >
-                                Add Target
-                              </button>
-                            </div>
-                          </div>
                         </div>
                       </div>
                     ))}
@@ -1309,22 +1168,7 @@ export default function ServicesAdminPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Eyebrow Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.lifecycleStages.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          lifecycleStages: { ...cms.lifecycleStages, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Section Title</label>
                     <input
@@ -1355,7 +1199,37 @@ export default function ServicesAdminPage() {
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div>
+                    <label className="block text-slate-300 font-medium mb-1">Stage Tagline Suffix</label>
+                    <input
+                      type="text"
+                      value={cms.lifecycleStages.stageTaglineLabel ?? 'MANUFACTURING LIFECYCLE'}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          lifecycleStages: { ...cms.lifecycleStages, stageTaglineLabel: e.target.value },
+                        })
+                      }
+                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-slate-300 font-medium mb-1">Deliverables Heading</label>
+                    <input
+                      type="text"
+                      value={cms.lifecycleStages.deliverablesLabel ?? 'STAGE DELIVERABLES & MILESTONES:'}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          lifecycleStages: { ...cms.lifecycleStages, deliverablesLabel: e.target.value },
+                        })
+                      }
+                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">Section Description</label>
                     <textarea
                       rows={3}
@@ -1522,22 +1396,7 @@ export default function ServicesAdminPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Eyebrow Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.formulaModulation.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          formulaModulation: { ...cms.formulaModulation, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Title (Prefix)</label>
                     <input
@@ -1568,7 +1427,7 @@ export default function ServicesAdminPage() {
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">Section Narrative Description</label>
                     <textarea
                       rows={3}
@@ -1763,21 +1622,6 @@ export default function ServicesAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Banner Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.consultationCta.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          consultationCta: { ...cms.consultationCta, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Heading Title</label>
                     <input

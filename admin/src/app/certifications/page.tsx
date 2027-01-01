@@ -30,6 +30,7 @@ interface CertificationItem {
   badgeCode: string;
   image: string;
   verified: boolean;
+  themeKey?: string;
 }
 
 interface QualityStep {
@@ -166,15 +167,37 @@ export default function CertificationsAdminPage() {
   const fetchCertificationsData = async () => {
     setLoading(true);
     try {
-      const res = await fetch('https://mani-life-1n34.vercel.app/api/certifications');
+      const res = await fetch('https://mani-life-1n34.vercel.app/api/certifications', {
+        cache: 'no-store',
+      });
       if (res.ok) {
         const data = await res.json();
         if (data && data.hero) {
+          const isAyush = (str?: string) => Boolean(str && /ayush/i.test(str));
+          const filteredHighlights = (data.hero?.trustHighlights || defaultCmsData.hero.trustHighlights).filter(
+            (th: TrustHighlight) => !isAyush(th.title) && !isAyush(th.subtitle)
+          );
+          const rawItems =
+            data.certificationsSection?.items && data.certificationsSection.items.length > 0
+              ? data.certificationsSection.items
+              : defaultCmsData.certificationsSection.items;
+          const filteredItems = rawItems.filter(
+            (c: CertificationItem) => c.id !== 'ayush' && !isAyush(c.name) && !isAyush(c.badgeCode)
+          );
+
           setCms((prev) => ({
             ...prev,
             ...data,
-            hero: { ...prev.hero, ...(data.hero || {}) },
-            certificationsSection: { ...prev.certificationsSection, ...(data.certificationsSection || {}) },
+            hero: {
+              ...prev.hero,
+              ...(data.hero || {}),
+              trustHighlights: filteredHighlights,
+            },
+            certificationsSection: {
+              ...prev.certificationsSection,
+              ...(data.certificationsSection || {}),
+              items: filteredItems,
+            },
             standardsEditorial: { ...prev.standardsEditorial, ...(data.standardsEditorial || {}) },
             qualityPipeline: { ...prev.qualityPipeline, ...(data.qualityPipeline || {}) },
           }));
@@ -307,21 +330,11 @@ export default function CertificationsAdminPage() {
                 <div className="border-b border-[#14334d] pb-3">
                   <h3 className="text-sm font-semibold text-white">Section 1: Hero Banner & Quality Accreditations</h3>
                   <p className="text-xs text-slate-400">
-                    Controls opening masthead statement, primary & secondary CTAs, plant phone, and the 4 Trust Highlights.
+                    Controls opening masthead statement, primary & secondary CTAs, plant phone, and Trust Highlights.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Micro-Header Kicker</label>
-                    <input
-                      type="text"
-                      value={cms.hero.kicker}
-                      onChange={(e) => setCms({ ...cms, hero: { ...cms.hero, kicker: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white focus:outline-hidden focus:ring-1 focus:ring-sky-400"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1 (Regular)</label>
                     <input
@@ -387,7 +400,9 @@ export default function CertificationsAdminPage() {
                 <div className="pt-4 border-t border-[#14334d] space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-xs font-semibold text-slate-200">Trust Highlights Strip (4 Nodes)</h4>
+                      <h4 className="text-xs font-semibold text-slate-200">
+                        Trust Highlights Strip ({cms.hero.trustHighlights.length} Nodes)
+                      </h4>
                       <p className="text-[11px] text-slate-400">Pills displayed beneath the CTA buttons</p>
                     </div>
                     <button
@@ -449,6 +464,23 @@ export default function CertificationsAdminPage() {
                             className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
                           />
                         </div>
+                        <div>
+                          <label className="block text-[10px] text-slate-400 mb-0.5">Node Icon</label>
+                          <select
+                            value={node.icon || 'ShieldCheck'}
+                            onChange={(e) => {
+                              const updated = [...cms.hero.trustHighlights];
+                              updated[index] = { ...updated[index], icon: e.target.value };
+                              setCms({ ...cms, hero: { ...cms.hero, trustHighlights: updated } });
+                            }}
+                            className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                          >
+                            <option value="ShieldCheck">ShieldCheck</option>
+                            <option value="Award">Award</option>
+                            <option value="Globe2">Globe2</option>
+                            <option value="Leaf">Leaf</option>
+                          </select>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -469,21 +501,6 @@ export default function CertificationsAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.certificationsSection.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          certificationsSection: { ...cms.certificationsSection, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -681,7 +698,7 @@ export default function CertificationsAdminPage() {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center pt-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2">
                           <ImageUploadInput
                             label="Plaque Seal / Logo Photo"
                             value={item.image}
@@ -696,7 +713,33 @@ export default function CertificationsAdminPage() {
                             folder="mani-lifestyle/certifications"
                           />
 
-                          <div className="flex items-center gap-2 pt-5">
+                          <div>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Card Theme Color</label>
+                            <select
+                              value={item.themeKey || ''}
+                              onChange={(e) => {
+                                const updated = [...cms.certificationsSection.items];
+                                updated[idx] = {
+                                  ...updated[idx],
+                                  themeKey: e.target.value || undefined,
+                                };
+                                setCms({
+                                  ...cms,
+                                  certificationsSection: { ...cms.certificationsSection, items: updated },
+                                });
+                              }}
+                              className="w-full px-2.5 py-2 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                            >
+                              <option value="">Auto (By Position)</option>
+                              <option value="green">Green</option>
+                              <option value="blue">Blue</option>
+                              <option value="orange">Orange</option>
+                              <option value="purple">Purple</option>
+                              <option value="cyan">Cyan</option>
+                            </select>
+                          </div>
+
+                          <div className="flex items-center gap-2 pb-2">
                             <input
                               type="checkbox"
                               id={`verified-${idx}`}
@@ -739,22 +782,45 @@ export default function CertificationsAdminPage() {
                   {/* Left Column (GMP) */}
                   <div className="p-4 bg-[#06131f] rounded-2xl border border-[#14334d] space-y-3">
                     <h4 className="text-xs font-semibold text-sky-400">Left Editorial Column (GMP Standards)</h4>
-                    <div>
-                      <label className="block text-[10px] text-slate-400 mb-0.5">Column Heading</label>
-                      <input
-                        type="text"
-                        value={cms.standardsEditorial.leftBlock.title}
-                        onChange={(e) =>
-                          setCms({
-                            ...cms,
-                            standardsEditorial: {
-                              ...cms.standardsEditorial,
-                              leftBlock: { ...cms.standardsEditorial.leftBlock, title: e.target.value },
-                            },
-                          })
-                        }
-                        className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs font-semibold"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div className="sm:col-span-2">
+                        <label className="block text-[10px] text-slate-400 mb-0.5">Column Heading</label>
+                        <input
+                          type="text"
+                          value={cms.standardsEditorial.leftBlock.title}
+                          onChange={(e) =>
+                            setCms({
+                              ...cms,
+                              standardsEditorial: {
+                                ...cms.standardsEditorial,
+                                leftBlock: { ...cms.standardsEditorial.leftBlock, title: e.target.value },
+                              },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs font-semibold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] text-slate-400 mb-0.5">Column Icon</label>
+                        <select
+                          value={cms.standardsEditorial.leftBlock.icon || 'ShieldCheck'}
+                          onChange={(e) =>
+                            setCms({
+                              ...cms,
+                              standardsEditorial: {
+                                ...cms.standardsEditorial,
+                                leftBlock: { ...cms.standardsEditorial.leftBlock, icon: e.target.value },
+                              },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                        >
+                          <option value="ShieldCheck">ShieldCheck</option>
+                          <option value="Award">Award</option>
+                          <option value="Globe2">Globe2</option>
+                          <option value="Leaf">Leaf</option>
+                        </select>
+                      </div>
                     </div>
                     <div>
                       <label className="block text-[10px] text-slate-400 mb-0.5">Narrative Description</label>
@@ -778,22 +844,45 @@ export default function CertificationsAdminPage() {
                   {/* Right Column (ISO / Accreditation) */}
                   <div className="p-4 bg-[#06131f] rounded-2xl border border-[#14334d] space-y-3">
                     <h4 className="text-xs font-semibold text-sky-400">Right Editorial Column (Accreditation Systems)</h4>
-                    <div>
-                      <label className="block text-[10px] text-slate-400 mb-0.5">Column Heading</label>
-                      <input
-                        type="text"
-                        value={cms.standardsEditorial.rightBlock.title}
-                        onChange={(e) =>
-                          setCms({
-                            ...cms,
-                            standardsEditorial: {
-                              ...cms.standardsEditorial,
-                              rightBlock: { ...cms.standardsEditorial.rightBlock, title: e.target.value },
-                            },
-                          })
-                        }
-                        className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs font-semibold"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div className="sm:col-span-2">
+                        <label className="block text-[10px] text-slate-400 mb-0.5">Column Heading</label>
+                        <input
+                          type="text"
+                          value={cms.standardsEditorial.rightBlock.title}
+                          onChange={(e) =>
+                            setCms({
+                              ...cms,
+                              standardsEditorial: {
+                                ...cms.standardsEditorial,
+                                rightBlock: { ...cms.standardsEditorial.rightBlock, title: e.target.value },
+                              },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs font-semibold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] text-slate-400 mb-0.5">Column Icon</label>
+                        <select
+                          value={cms.standardsEditorial.rightBlock.icon || 'Award'}
+                          onChange={(e) =>
+                            setCms({
+                              ...cms,
+                              standardsEditorial: {
+                                ...cms.standardsEditorial,
+                                rightBlock: { ...cms.standardsEditorial.rightBlock, icon: e.target.value },
+                              },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                        >
+                          <option value="ShieldCheck">ShieldCheck</option>
+                          <option value="Award">Award</option>
+                          <option value="Globe2">Globe2</option>
+                          <option value="Leaf">Leaf</option>
+                        </select>
+                      </div>
                     </div>
                     <div>
                       <label className="block text-[10px] text-slate-400 mb-0.5">Narrative Description</label>
@@ -830,21 +919,6 @@ export default function CertificationsAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.qualityPipeline.eyebrow}
-                      onChange={(e) =>
-                        setCms({
-                          ...cms,
-                          qualityPipeline: { ...cms.qualityPipeline, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -901,6 +975,21 @@ export default function CertificationsAdminPage() {
                         })
                       }
                       folder="mani-lifestyle/certifications"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-slate-300 font-medium mb-1">Image Alt Text</label>
+                    <input
+                      type="text"
+                      value={cms.qualityPipeline.imageAlt || ''}
+                      onChange={(e) =>
+                        setCms({
+                          ...cms,
+                          qualityPipeline: { ...cms.qualityPipeline, imageAlt: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
                     />
                   </div>
                 </div>

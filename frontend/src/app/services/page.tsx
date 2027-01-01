@@ -112,6 +112,7 @@ interface ServicesCmsData {
       timeline: string;
       moq: string;
       image: string;
+      ctaText?: string;
     }>;
   };
   lifecycleStages: {
@@ -119,6 +120,8 @@ interface ServicesCmsData {
     title: string;
     highlight: string;
     description: string;
+    stageTaglineLabel?: string;
+    deliverablesLabel?: string;
     stages: Array<{
       step: string;
       title: string;
@@ -308,14 +311,6 @@ export default function ServicesPage() {
                 transition: "transform 850ms cubic-bezier(0.16, 1, 0.3, 1) 100ms, opacity 850ms ease-out 100ms",
               }}
             >
-              {/* Brand Micro-header with Em-dash prefix */}
-              <div className="flex items-center gap-2 pt-0.5">
-                <span className="text-[#3b6785] font-light select-none text-sm leading-none">——</span>
-                <span className="text-[10.5px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#3b6785]">
-                  {cms.hero.kicker}
-                </span>
-              </div>
-
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] xl:text-[3rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {cms.hero.headlinePart1} <br />
@@ -417,18 +412,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 2. THE FOUR PILLARS EDITORIAL SHOWCASE */}
-      <section className="py-20 lg:py-28 bg-[#f8fafc] border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 lg:space-y-28">
+      <section className="py-8 sm:py-10 lg:py-11 bg-[#f8fafc] border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 lg:space-y-8">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="flex items-center justify-center gap-2.5 mb-2">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {cms.precisionJourney.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.precisionJourney.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -452,19 +439,11 @@ export default function ServicesPage() {
       {/* 3. COMPLETE OEM & ODM SERVICES (ANIMATED LIFECYCLE SLIDER) */}
       <section
         id="oem-odm-process"
-        className="py-20 lg:py-28 bg-white border-b border-slate-200/80 scroll-mt-24"
+        className="py-8 sm:py-10 lg:py-11 bg-white border-b border-slate-200/80 scroll-mt-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="flex items-center justify-center gap-2.5 mb-2">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {cms.lifecycleStages.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.lifecycleStages.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -511,7 +490,8 @@ export default function ServicesPage() {
                       <div className="text-xs font-bold uppercase tracking-wider text-[#1b628b] flex items-center gap-2">
                         <span className="w-5 h-[1.5px] bg-[#1b628b]" />
                         <span>
-                          STEP {activeStage.step || `0${safeProcessIndex + 1}`} OF 0{stages.length} · MANUFACTURING LIFECYCLE
+                          STEP {activeStage.step || `0${safeProcessIndex + 1}`} OF 0{stages.length} ·{" "}
+                          {cms.lifecycleStages.stageTaglineLabel || "MANUFACTURING LIFECYCLE"}
                         </span>
                       </div>
 
@@ -528,7 +508,7 @@ export default function ServicesPage() {
                     {activeStage.highlights && activeStage.highlights.length > 0 && (
                       <div className="space-y-2 pt-1">
                         <div className="text-[11px] font-bold text-[#0f172a] uppercase tracking-wider">
-                          STAGE DELIVERABLES &amp; MILESTONES:
+                          {cms.lifecycleStages.deliverablesLabel || "STAGE DELIVERABLES & MILESTONES:"}
                         </div>
                         <div className="flex flex-wrap gap-2">
                           {activeStage.highlights.map((h, i) => (
@@ -599,18 +579,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 4. FORMULA MODULATION (RADIAL ORBITAL CYCLE & MOBILE TIMELINE) */}
-      <section className="pt-16 pb-20 lg:pt-20 lg:pb-24 bg-white relative overflow-hidden border-b border-slate-200/80">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-12">
+      <section className="py-8 sm:py-10 lg:py-11 bg-white relative overflow-hidden border-b border-slate-200/80">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-6">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center justify-center gap-3">
-              <span className="w-12 h-[1px] bg-slate-300" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-slate-500">
-                {cms.formulaModulation.eyebrow}
-              </span>
-              <span className="w-12 h-[1px] bg-slate-300" />
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
               {cms.formulaModulation.title} <br />
               <span className="font-heading font-semibold text-[#164666] inline-block mt-1">
@@ -869,20 +841,11 @@ export default function ServicesPage() {
       </section>
 
       {/* 5. DIRECT FACTORY CONSULTATION CTA BANNER */}
-      <section className="relative py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-8 sm:py-10 lg:py-11 bg-white border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[350px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow Line */}
-          <div className="flex items-center justify-center gap-2.5 mb-2.5">
-            <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-              {cms.consultationCta.eyebrow}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-          </div>
-
           {/* Heading */}
           <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {cms.consultationCta.heading}{" "}
@@ -895,7 +858,7 @@ export default function ServicesPage() {
           <div className="w-16 h-1 bg-[#1b628b] rounded-full mx-auto mt-3.5 mb-3.5" />
 
           {/* Description */}
-          <p className="text-sm sm:text-[15px] text-[#64748b] max-w-2xl mx-auto leading-relaxed font-normal mb-8">
+          <p className="text-sm sm:text-[15px] text-[#64748b] max-w-2xl mx-auto leading-relaxed font-normal mb-5">
             {cms.consultationCta.description}
           </p>
 

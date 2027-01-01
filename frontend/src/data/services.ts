@@ -10,6 +10,7 @@ export interface ServiceDetail {
   timeline: string;
   moq: string;
   image: string;
+  ctaText?: string;
 }
 
 export const servicesData: ServiceDetail[] = [
@@ -132,11 +133,11 @@ export const servicesData: ServiceDetail[] = [
   {
     slug: "end-to-end-brand-launch",
     title: "End-to-End Brand Launch",
-    tagline: "Turnkey formulation, packaging, compliance & pan-India dispatch under one roof",
+    tagline: "End-to-end formulation, packaging, compliance & pan-India dispatch under one roof",
     shortDesc: "From formulation to packaging and regulatory documentation, we handle everything required to take your cosmetic brand to market.",
     fullDesc: "Designed for founders and growing D2C beauty labels who want one accountable manufacturing partner from concept to retail shelf. We coordinate formulation selection or customization, primary vessel sourcing, regulatory INCI labeling, stability validation, automated filling, and pan-India logistics from our Ahmedabad WHO-GMP facility.",
     features: [
-      "Complete turnkey launch: Formulation, filling, labeling & cartoning",
+      "Complete end-to-end launch: Formulation, filling, labeling & cartoning",
       "500+ ready market-proven skincare, haircare & personal care bases",
       "Custom primary packaging sourcing (droppers, airless pumps, jars, tubes)",
       "CDSCO & cosmetic artwork compliance review before print",

@@ -3,6 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import AdminHeader from '@/components/AdminHeader';
 import ImageUploadInput from '@/components/ImageUploadInput';
+import RangeDetailEditor from '@/components/RangeDetailEditor';
+import {
+  defaultPersonalDetailPages,
+  PersonalCareDetailPage,
+  PersonalCareRangeItem,
+  PersonalCareSubDetail,
+} from '@/data/personalCareDefaults';
+import { buildDefaultSkinDetailPage } from '@/data/skinCareDefaults';
+import { LIVE_FORMULATIONS_SEED } from '@/data/liveFormulationsSeed';
 import {
   Save,
   Plus,
@@ -26,6 +35,7 @@ interface PersonalCareCard {
   archImage: string;
   icon: string;
   items: string[];
+  detailPage?: PersonalCareDetailPage;
 }
 
 interface SkinCareCategory {
@@ -36,6 +46,7 @@ interface SkinCareCategory {
   archImage: string;
   icon: string;
   items: string[];
+  detailPage?: PersonalCareDetailPage;
 }
 
 const defaultRangeCmsData = {
@@ -62,6 +73,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-hair-care.png',
         icon: 'ShampooIcon',
         items: ['Shampoo', 'Conditioner', 'Mist'],
+        detailPage: defaultPersonalDetailPages['hair-care'],
       },
       {
         id: 'body-care',
@@ -70,6 +82,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-body-care.png',
         icon: 'LotionIcon',
         items: ['Body Shower', 'Lotion', 'Slimming Cream', 'Bust Up Gel'],
+        detailPage: defaultPersonalDetailPages['body-care'],
       },
       {
         id: 'body-sunscreen',
@@ -78,6 +91,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-body-sunscreen.png',
         icon: 'SunscreenIcon',
         items: ['Brightening Sunscreen', 'Moisturizing Sunscreen'],
+        detailPage: defaultPersonalDetailPages['body-sunscreen'],
       },
       {
         id: 'scrub',
@@ -86,6 +100,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-scrub.png',
         icon: 'ScrubIcon',
         items: ['Body Refining Scrub', 'Body Exfoliating Gel'],
+        detailPage: defaultPersonalDetailPages['scrub'],
       },
       {
         id: 'essential-oil',
@@ -94,6 +109,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-essential-oil.png',
         icon: 'DropletIcon',
         items: ['Body Massage Oil', 'Aromatherapy Essence'],
+        detailPage: defaultPersonalDetailPages['essential-oil'],
       },
       {
         id: 'bath-salt',
@@ -102,6 +118,7 @@ const defaultRangeCmsData = {
         archImage: '/images/range/arch-uniform-bath-salt.png',
         icon: 'BathSaltIcon',
         items: ['Relaxing Bath Salt', 'Calming Bath Salt'],
+        detailPage: defaultPersonalDetailPages['bath-salt'],
       },
     ] as PersonalCareCard[],
   },
@@ -115,25 +132,43 @@ const defaultRangeCmsData = {
       {
         id: 'cleansers',
         title: 'Cleansers',
-        categorySlug: 'cleansers-toners',
+        categorySlug: 'cleansers',
         tag: 'Purifying & Barrier',
         archImage: '/images/skincare/arch-skincare-cleansers.png',
         icon: 'Droplets',
-        items: ['Face Wash', 'Micellar Water', 'Cream Cleanser', 'Gel Cleanser'],
+        items: [
+          'Foaming Face Wash',
+          'Cleanser Cream',
+          'Pimple Control Face Wash',
+          'Micellar Cleanser',
+          'Scrubs & Exfoliations',
+          'Facial Wipes',
+          'Makeup Remover',
+          'Waterless Face Cleanser',
+        ],
       },
       {
         id: 'toners-mists',
         title: 'Toners & Mists',
-        categorySlug: 'cleansers-toners',
+        categorySlug: 'toners-mists',
         tag: 'pH Balance & Hydration',
         archImage: '/images/skincare/arch-skincare-toners-mists.png',
         icon: 'Sparkles',
-        items: ['Hydrating Toner', 'Astringent Toner', 'Facial Mist'],
+        items: [
+          'Skin Tonics',
+          'Rose Water Toner',
+          'Various Herbal Ext. Toners',
+          'Alcohol & Oil Free Toners',
+          'Stronger Toners',
+          'Toner for Dry Skin',
+          'Toner for Blemished Skin',
+          'Toner for Mild Exfoliation',
+        ],
       },
       {
         id: 'exfoliators',
         title: 'Exfoliators',
-        categorySlug: 'cleansers-toners',
+        categorySlug: 'exfoliators',
         tag: 'Micro-Exfoliation',
         archImage: '/images/skincare/arch-skincare-exfoliators.png',
         icon: 'Layers',
@@ -155,21 +190,40 @@ const defaultRangeCmsData = {
         tag: 'Barrier Lipid Lock',
         archImage: '/images/skincare/arch-skincare-moisturizers.png',
         icon: 'Feather',
-        items: ['Gel Moisturizer', 'Night Cream', 'Day Cream', 'Brightening Cream'],
+        items: [
+          'Face Moisture',
+          'Serums & Essence',
+          'Night Cream',
+          'Face Oil',
+          'With Ceramides',
+          'Toner for Dry Skin',
+          'Instant Moisturizer',
+          'After Shave Moisturizers',
+        ],
       },
       {
         id: 'sunscreens',
         title: 'Sunscreens',
-        categorySlug: 'suncare-moisturizers',
+        categorySlug: 'sunscreens',
         tag: 'Broad Spectrum UV',
         archImage: '/images/skincare/arch-skincare-sunscreens.png',
         icon: 'Sun',
-        items: ['SPF 30/50 Sunscreen', 'Tinted Sunscreen', 'Gel-based Sunscreen'],
+        items: [
+          'Face Sunscreen',
+          'Body Sunscreen',
+          'Broad Spectrum Sunscreen',
+          'Hybrid Sunscreen',
+          'Sunscreen with Moisturiser',
+          'Mineral Sunscreen',
+          'Hair Product with Sunscreen',
+          'Organic & Inorganic UV Filters',
+          'Sunscreen with Antioxidants & Anti-Aging',
+        ],
       },
       {
         id: 'face-masks',
         title: 'Face Masks',
-        categorySlug: 'cleansers-toners',
+        categorySlug: 'face-masks',
         tag: 'Intensive Compounding',
         archImage: '/images/skincare/arch-skincare-face-masks.png',
         icon: 'Smile',
@@ -178,7 +232,7 @@ const defaultRangeCmsData = {
       {
         id: 'spot-treatments',
         title: 'Spot Treatments',
-        categorySlug: 'skincare-serums',
+        categorySlug: 'spot-treatments',
         tag: 'Targeted Blemishes',
         archImage: '/images/skincare/arch-skincare-spot-treatments.png',
         icon: 'Target',
@@ -187,38 +241,55 @@ const defaultRangeCmsData = {
       {
         id: 'eye-care',
         title: 'Eye Care',
-        categorySlug: 'skincare-serums',
+        categorySlug: 'eye-care',
         tag: 'Delicate Periorbital',
         archImage: '/images/skincare/arch-skincare-eye-care.png',
         icon: 'Eye',
-        items: ['Under Eye Cream', 'Eye Serum', 'Eye Gel'],
+        items: [
+          'Eye Mask',
+          'Puffiness',
+          'Eye Makeup Remover',
+          'Under Eye Cream & Serum',
+          'Dark Circles & Wrinkles Care',
+        ],
       },
       {
         id: 'lip-care',
         title: 'Lip Care',
-        categorySlug: 'body-bath-wellness',
+        categorySlug: 'lip-care',
         tag: 'Emollient Conditioning',
         archImage: '/images/skincare/arch-skincare-lip-care.png',
         icon: 'Heart',
-        items: ['Lip Balm', 'Lip Scrub', 'Lip Butter'],
+        items: ['Lip Balm', 'Lip Scrub', 'Lip Mask', 'Lip Gloss', 'Lip Oil'],
       },
       {
         id: 'makeup-removers',
         title: 'Makeup Removers',
-        categorySlug: 'cleansers-toners',
+        categorySlug: 'makeup-removers',
         tag: 'Gentle Micellar',
         archImage: '/images/skincare/arch-skincare-makeup-removers.png',
         icon: 'RefreshCw',
         items: ['Oil-Based Remover', 'Cleansing Balm', 'Makeup Removing Wipes'],
       },
       {
-        id: 'body-care-skin',
-        title: 'Body Care',
-        categorySlug: 'body-bath-wellness',
-        tag: 'Total Body Radiance',
+        id: 'feminine-maternity-care',
+        title: 'Feminine & Maternity Care',
+        categorySlug: 'feminine-maternity-care',
+        tag: 'Gentle Intimate & Maternity',
         archImage: '/images/skincare/arch-skincare-body-care.png',
         icon: 'ShieldCheck',
-        items: ['Body Lotion', 'Body Butter', 'Body Scrub'],
+        items: [
+          'Intimate Hygiene',
+          'Anti Stretch Mark',
+          'Nipple Cream',
+          'Skin Care Oil',
+          'Body Butters & Others',
+          'Belly Balm',
+          'Firming Lotion',
+          'Antiacne Face Wash',
+          'Intimate Lightening Cream',
+          'Feminine Wipes',
+        ],
       },
     ] as SkinCareCategory[],
   },
@@ -306,18 +377,52 @@ export default function ProductsPage() {
             personalCareSection: {
               ...prev.personalCareSection,
               ...(data.personalCareSection || {}),
-              cards:
+              cards: (
                 data.personalCareSection?.cards && data.personalCareSection.cards.length > 0
                   ? data.personalCareSection.cards
-                  : prev.personalCareSection.cards,
+                  : prev.personalCareSection.cards
+              ).map((card: PersonalCareCard) => {
+                const dp = card.detailPage || defaultPersonalDetailPages[card.id];
+                return {
+                  ...card,
+                  detailPage: dp
+                    ? {
+                        ...dp,
+                        productRange: {
+                          ...dp.productRange,
+                          items: (dp.productRange?.items || []).map((it) => ({
+                            ...it,
+                            detail: it.detail || LIVE_FORMULATIONS_SEED[it.slug],
+                          })),
+                        },
+                      }
+                    : undefined,
+                };
+              }),
             },
             skinCareSection: {
               ...prev.skinCareSection,
               ...(data.skinCareSection || {}),
-              categories:
+              categories: (
                 data.skinCareSection?.categories && data.skinCareSection.categories.length > 0
                   ? data.skinCareSection.categories
-                  : prev.skinCareSection.categories,
+                  : prev.skinCareSection.categories
+              ).map((cat: SkinCareCategory) => {
+                const dp = cat.detailPage || buildDefaultSkinDetailPage(cat);
+                return {
+                  ...cat,
+                  detailPage: {
+                    ...dp,
+                    productRange: {
+                      ...dp.productRange,
+                      items: (dp.productRange?.items || []).map((it) => ({
+                        ...it,
+                        detail: it.detail || LIVE_FORMULATIONS_SEED[it.slug],
+                      })),
+                    },
+                  },
+                };
+              }),
             },
             ctaSection: { ...prev.ctaSection, ...(data.ctaSection || {}) },
           }));
@@ -608,18 +713,6 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Micro-Header Kicker</label>
-                    <input
-                      type="text"
-                      value={rangeCms.hero.kicker}
-                      onChange={(e) =>
-                        setRangeCms({ ...rangeCms, hero: { ...rangeCms.hero, kicker: e.target.value } })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1 (Regular)</label>
                     <input
@@ -695,22 +788,7 @@ export default function ProductsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={rangeCms.personalCareSection.eyebrow}
-                      onChange={(e) =>
-                        setRangeCms({
-                          ...rangeCms,
-                          personalCareSection: { ...rangeCms.personalCareSection, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Heading Prefix</label>
                     <input
@@ -741,7 +819,7 @@ export default function ProductsPage() {
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">Section Description</label>
                     <textarea
                       rows={2}
@@ -893,6 +971,731 @@ export default function ProductsPage() {
                               </button>
                             </div>
                           </div>
+
+                          {/* Collapsible Detail Page & Sub-Category Detail Editors */}
+                          {(() => {
+                            const dp: PersonalCareDetailPage = card.detailPage ||
+                              defaultPersonalDetailPages[card.id] || {
+                                hero: { title: card.title, subtitle: '', bgImage: card.archImage },
+                                manufacturerSection: {
+                                  title: `Top ${card.title} Manufacturers in India`,
+                                  subtitle: 'Custom Formulations Tailored for Your Brand',
+                                  image: card.archImage,
+                                  paragraphs: [],
+                                  highlights: [],
+                                },
+                                productRange: {
+                                  title: `${card.title} Product Range`,
+                                  description: '',
+                                  items: [],
+                                },
+                              };
+
+                            const setDetailPage = (nextDp: PersonalCareDetailPage) =>
+                              handleUpdatePersonalCard(cIdx, 'detailPage', nextDp);
+
+                            return (
+                              <details className="sm:col-span-2 bg-[#0b2136] rounded-xl border border-[#163e5c] p-3 text-xs">
+                                <summary className="cursor-pointer font-semibold text-sky-300 select-none">
+                                  Detail Page Content (Hero, Manufacturer Overview &amp; Sub-Categories)
+                                </summary>
+                                <div className="mt-4 space-y-4">
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Detail Hero Title</label>
+                                      <input
+                                        type="text"
+                                        value={dp.hero.title}
+                                        onChange={(e) =>
+                                          setDetailPage({ ...dp, hero: { ...dp.hero, title: e.target.value } })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Detail Hero Subtitle</label>
+                                      <input
+                                        type="text"
+                                        value={dp.hero.subtitle}
+                                        onChange={(e) =>
+                                          setDetailPage({ ...dp, hero: { ...dp.hero, subtitle: e.target.value } })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                    <div className="sm:col-span-2">
+                                      <label className="block text-[10px] text-slate-400 mb-1">Manufacturer Section Heading</label>
+                                      <input
+                                        type="text"
+                                        value={dp.manufacturerSection.title}
+                                        onChange={(e) =>
+                                          setDetailPage({
+                                            ...dp,
+                                            manufacturerSection: { ...dp.manufacturerSection, title: e.target.value },
+                                          })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <ImageUploadInput
+                                      label="Manufacturer Overview Photo"
+                                      value={dp.manufacturerSection.image}
+                                      onChange={(url) =>
+                                        setDetailPage({
+                                          ...dp,
+                                          manufacturerSection: { ...dp.manufacturerSection, image: url },
+                                        })
+                                      }
+                                      folder="mani-lifestyle/products"
+                                    />
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[10px] text-slate-400 mb-1">
+                                      Manufacturer Paragraphs (one per line)
+                                    </label>
+                                    <textarea
+                                      rows={3}
+                                      value={(dp.manufacturerSection.paragraphs || []).map((p) => p.text).join('\n')}
+                                      onChange={(e) =>
+                                        setDetailPage({
+                                          ...dp,
+                                          manufacturerSection: {
+                                            ...dp.manufacturerSection,
+                                            paragraphs: e.target.value
+                                              .split('\n')
+                                              .filter(Boolean)
+                                              .map((text) => ({ text })),
+                                          },
+                                        })
+                                      }
+                                      className="w-full bg-[#06131f] border border-[#14334d] rounded-lg p-2.5 text-white"
+                                    />
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[10px] text-slate-400 mb-1">
+                                      Manufacturer Highlights (one per line)
+                                    </label>
+                                    <textarea
+                                      rows={3}
+                                      value={(dp.manufacturerSection.highlights || []).join('\n')}
+                                      onChange={(e) =>
+                                        setDetailPage({
+                                          ...dp,
+                                          manufacturerSection: {
+                                            ...dp.manufacturerSection,
+                                            highlights: e.target.value.split('\n').filter(Boolean),
+                                          },
+                                        })
+                                      }
+                                      className="w-full bg-[#06131f] border border-[#14334d] rounded-lg p-2.5 text-white"
+                                    />
+                                  </div>
+
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Quick-Jump Strip Label</label>
+                                      <input
+                                        type="text"
+                                        value={dp.manufacturerSection.quickJumpLabel || ''}
+                                        onChange={(e) =>
+                                          setDetailPage({
+                                            ...dp,
+                                            manufacturerSection: {
+                                              ...dp.manufacturerSection,
+                                              quickJumpLabel: e.target.value,
+                                            },
+                                          })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Quote CTA Button Text</label>
+                                      <input
+                                        type="text"
+                                        value={dp.manufacturerSection.primaryCtaText || ''}
+                                        onChange={(e) =>
+                                          setDetailPage({
+                                            ...dp,
+                                            manufacturerSection: {
+                                              ...dp.manufacturerSection,
+                                              primaryCtaText: e.target.value,
+                                            },
+                                          })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Phone CTA Button Text</label>
+                                      <input
+                                        type="text"
+                                        value={dp.manufacturerSection.phoneCtaText || ''}
+                                        onChange={(e) =>
+                                          setDetailPage({
+                                            ...dp,
+                                            manufacturerSection: {
+                                              ...dp.manufacturerSection,
+                                              phoneCtaText: e.target.value,
+                                            },
+                                          })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-[10px] text-slate-400 mb-1">Direct Phone (tel: link)</label>
+                                      <input
+                                        type="text"
+                                        value={dp.manufacturerSection.phone || ''}
+                                        onChange={(e) =>
+                                          setDetailPage({
+                                            ...dp,
+                                            manufacturerSection: {
+                                              ...dp.manufacturerSection,
+                                              phone: e.target.value,
+                                            },
+                                          })
+                                        }
+                                        className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <div className="border-t border-[#14334d] pt-3 space-y-2.5">
+                                    <span className="font-semibold text-sky-300 text-[11px] uppercase tracking-wider block">
+                                      Product Range Section &amp; Bottom CTA
+                                    </span>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                      <div>
+                                        <label className="block text-[10px] text-slate-400 mb-1">Product Range Heading</label>
+                                        <input
+                                          type="text"
+                                          value={dp.productRange.title || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              productRange: { ...dp.productRange, title: e.target.value },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="block text-[10px] text-slate-400 mb-1">Product Range Subtitle</label>
+                                        <input
+                                          type="text"
+                                          value={dp.productRange.customDescription ?? dp.productRange.description ?? ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              productRange: {
+                                                ...dp.productRange,
+                                                description: e.target.value,
+                                                customDescription: e.target.value,
+                                              },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                      <div className="sm:col-span-2">
+                                        <label className="block text-[10px] text-slate-400 mb-1">Bottom Inquiry Note</label>
+                                        <input
+                                          type="text"
+                                          value={dp.productRange.inquiryNote || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              productRange: { ...dp.productRange, inquiryNote: e.target.value },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="block text-[10px] text-slate-400 mb-1">Bottom CTA Title</label>
+                                        <input
+                                          type="text"
+                                          value={dp.bottomCta?.title || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              bottomCta: {
+                                                ...(dp.bottomCta || {
+                                                  title: '',
+                                                  highlight: '',
+                                                  description: '',
+                                                  buttonText: '',
+                                                }),
+                                                title: e.target.value,
+                                              },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="block text-[10px] text-slate-400 mb-1">Bottom CTA Highlight</label>
+                                        <input
+                                          type="text"
+                                          value={dp.bottomCta?.highlight || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              bottomCta: {
+                                                ...(dp.bottomCta || {
+                                                  title: '',
+                                                  highlight: '',
+                                                  description: '',
+                                                  buttonText: '',
+                                                }),
+                                                highlight: e.target.value,
+                                              },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                      <div className="sm:col-span-2">
+                                        <label className="block text-[10px] text-slate-400 mb-1">Bottom CTA Description</label>
+                                        <textarea
+                                          rows={2}
+                                          value={dp.bottomCta?.description || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              bottomCta: {
+                                                ...(dp.bottomCta || {
+                                                  title: '',
+                                                  highlight: '',
+                                                  description: '',
+                                                  buttonText: '',
+                                                }),
+                                                description: e.target.value,
+                                              },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg p-2 text-white"
+                                        />
+                                      </div>
+                                      <div className="sm:col-span-2">
+                                        <label className="block text-[10px] text-slate-400 mb-1">Bottom CTA Button Text</label>
+                                        <input
+                                          type="text"
+                                          value={dp.bottomCta?.buttonText || ''}
+                                          onChange={(e) =>
+                                            setDetailPage({
+                                              ...dp,
+                                              bottomCta: {
+                                                ...(dp.bottomCta || {
+                                                  title: '',
+                                                  highlight: '',
+                                                  description: '',
+                                                  buttonText: '',
+                                                }),
+                                                buttonText: e.target.value,
+                                              },
+                                            })
+                                          }
+                                          className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                        />
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Sub-Category Items & Detail Pages */}
+                                  <div className="border-t border-[#14334d] pt-3 space-y-3">
+                                    <div className="flex items-center justify-between">
+                                      <span className="font-semibold text-sky-300 text-[11px] uppercase tracking-wider">
+                                        Sub-Category Formulations ({dp.productRange.items?.length || 0})
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          const newSub: PersonalCareRangeItem = {
+                                            id: `sub-${Date.now()}`,
+                                            name: 'New Formulation',
+                                            slug: `new-formulation-${Date.now().toString().slice(-4)}`,
+                                            format: 'Custom Formula',
+                                            target: 'All Skin & Hair Types',
+                                            moq: '500 Units',
+                                            image: card.archImage,
+                                            detail: {
+                                              headline: 'New Formulation Manufacturers in India',
+                                              tagline: 'Custom private label formulation.',
+                                              image: card.archImage,
+                                              format: 'Custom Formula',
+                                              pH: '5.5 ± 0.3',
+                                              overviewParagraphs: [],
+                                              keyActives: [],
+                                              skinTypes: [],
+                                              packagingOptions: [],
+                                              whyChoosePoints: [],
+                                              expandHeadline: 'Expand Your Line with Confidence',
+                                              expandParagraphs: [],
+                                            },
+                                          };
+                                          setDetailPage({
+                                            ...dp,
+                                            productRange: {
+                                              ...dp.productRange,
+                                              items: [...(dp.productRange.items || []), newSub],
+                                            },
+                                          });
+                                        }}
+                                        className="px-2.5 py-1 bg-[#06131f] hover:bg-sky-950 text-sky-300 border border-[#14334d] rounded-lg text-[11px] cursor-pointer"
+                                      >
+                                        + Add Sub-Category
+                                      </button>
+                                    </div>
+
+                                    {(dp.productRange.items || []).map((sub, sIdx) => {
+                                      const updateSub = (patch: Partial<PersonalCareRangeItem>) => {
+                                        const nextItems = [...dp.productRange.items];
+                                        nextItems[sIdx] = { ...nextItems[sIdx], ...patch };
+                                        setDetailPage({
+                                          ...dp,
+                                          productRange: { ...dp.productRange, items: nextItems },
+                                        });
+                                      };
+                                      const subDetail: PersonalCareSubDetail = sub.detail || {
+                                        headline: `${sub.name} Manufacturers in India`,
+                                        tagline: '',
+                                        image: sub.image || card.archImage,
+                                        format: sub.format,
+                                        pH: '5.5 ± 0.3',
+                                        overviewParagraphs: [],
+                                        keyActives: [],
+                                        skinTypes: [],
+                                        packagingOptions: [],
+                                        whyChoosePoints: [],
+                                        expandHeadline: `Expand Your ${sub.name} Line with Confidence`,
+                                        expandParagraphs: [],
+                                      };
+                                      const updateSubDetail = (patch: Partial<PersonalCareSubDetail>) =>
+                                        updateSub({ detail: { ...subDetail, ...patch } });
+
+                                      return (
+                                        <div
+                                          key={sub.id || sIdx}
+                                          className="bg-[#06131f] p-3 rounded-xl border border-[#14334d] space-y-2.5"
+                                        >
+                                          <div className="flex items-center justify-between">
+                                            <span className="font-semibold text-white text-xs">
+                                              {sub.name} <span className="text-slate-400 font-mono">/{sub.slug}</span>
+                                            </span>
+                                            <button
+                                              type="button"
+                                              onClick={() => {
+                                                const nextItems = dp.productRange.items.filter((_, i) => i !== sIdx);
+                                                setDetailPage({
+                                                  ...dp,
+                                                  productRange: { ...dp.productRange, items: nextItems },
+                                                });
+                                              }}
+                                              className="text-slate-500 hover:text-red-400 cursor-pointer"
+                                            >
+                                              <Trash2 className="w-3.5 h-3.5" />
+                                            </button>
+                                          </div>
+
+                                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            <input
+                                              type="text"
+                                              placeholder="Name"
+                                              value={sub.name}
+                                              onChange={(e) => updateSub({ name: e.target.value })}
+                                              className="bg-[#0b2136] border border-[#163e5c] rounded-lg px-2.5 py-1.5 text-white"
+                                            />
+                                            <input
+                                              type="text"
+                                              placeholder="Slug"
+                                              value={sub.slug}
+                                              onChange={(e) => updateSub({ slug: e.target.value })}
+                                              className="bg-[#0b2136] border border-[#163e5c] rounded-lg px-2.5 py-1.5 text-sky-300 font-mono"
+                                            />
+                                            <input
+                                              type="text"
+                                              placeholder="Format"
+                                              value={sub.format}
+                                              onChange={(e) => updateSub({ format: e.target.value })}
+                                              className="bg-[#0b2136] border border-[#163e5c] rounded-lg px-2.5 py-1.5 text-white"
+                                            />
+                                            <input
+                                              type="text"
+                                              placeholder="MOQ (e.g. 500 Units)"
+                                              value={sub.moq}
+                                              onChange={(e) => updateSub({ moq: e.target.value })}
+                                              className="bg-[#0b2136] border border-[#163e5c] rounded-lg px-2.5 py-1.5 text-white"
+                                            />
+                                            <input
+                                              type="text"
+                                              placeholder="Target Audience"
+                                              value={sub.target}
+                                              onChange={(e) => updateSub({ target: e.target.value })}
+                                              className="sm:col-span-2 bg-[#0b2136] border border-[#163e5c] rounded-lg px-2.5 py-1.5 text-white"
+                                            />
+                                          </div>
+
+                                          <details className="bg-[#0b2136] rounded-lg border border-[#163e5c] p-2.5">
+                                            <summary className="cursor-pointer text-[11px] font-semibold text-teal-300 select-none">
+                                              Sub-Category Detail Page (/products/.../{sub.slug})
+                                            </summary>
+                                            <div className="mt-2.5 space-y-2.5">
+                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Title Line 1</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.titleLine1 || ''}
+                                                    onChange={(e) => updateSubDetail({ titleLine1: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Title Line 2 (Highlight)</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.titleLine2 || ''}
+                                                    onChange={(e) => updateSubDetail({ titleLine2: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                              </div>
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Tagline (Uppercase Sub-header)</label>
+                                                <input
+                                                  type="text"
+                                                  value={subDetail.tagline}
+                                                  onChange={(e) => updateSubDetail({ tagline: e.target.value })}
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                />
+                                              </div>
+                                              <ImageUploadInput
+                                                label="Sub-Category Detail Image"
+                                                value={subDetail.image}
+                                                onChange={(url) => updateSubDetail({ image: url })}
+                                                folder="mani-lifestyle/products"
+                                              />
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Detail Image Alt Text</label>
+                                                <input
+                                                  type="text"
+                                                  value={subDetail.imageAlt || ''}
+                                                  onChange={(e) => updateSubDetail({ imageAlt: e.target.value })}
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                />
+                                              </div>
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Overview Paragraphs (one per line)</label>
+                                                <textarea
+                                                  rows={3}
+                                                  value={(subDetail.overviewParagraphs || []).join('\n')}
+                                                  onChange={(e) =>
+                                                    updateSubDetail({
+                                                      overviewParagraphs: e.target.value.split('\n').filter(Boolean),
+                                                    })
+                                                  }
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg p-2 text-white"
+                                                />
+                                              </div>
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Key Active Ingredients (comma-separated)</label>
+                                                <input
+                                                  type="text"
+                                                  value={(subDetail.keyActives || []).join(', ')}
+                                                  onChange={(e) =>
+                                                    updateSubDetail({
+                                                      keyActives: e.target.value
+                                                        .split(',')
+                                                        .map((x) => x.trim())
+                                                        .filter(Boolean),
+                                                    })
+                                                  }
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                />
+                                              </div>
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Suitable Skin / Hair Types (comma-separated)</label>
+                                                <input
+                                                  type="text"
+                                                  value={(subDetail.skinTypes || []).join(', ')}
+                                                  onChange={(e) =>
+                                                    updateSubDetail({
+                                                      skinTypes: e.target.value
+                                                        .split(',')
+                                                        .map((x) => x.trim())
+                                                        .filter(Boolean),
+                                                    })
+                                                  }
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                />
+                                              </div>
+                                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Quote CTA Text</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.primaryCtaText || ''}
+                                                    onChange={(e) => updateSubDetail({ primaryCtaText: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Phone CTA Text</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.phoneCtaText || ''}
+                                                    onChange={(e) => updateSubDetail({ phoneCtaText: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Direct Phone (tel:)</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.phone || ''}
+                                                    onChange={(e) => updateSubDetail({ phone: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                              </div>
+
+                                              {/* Why Choose Points (Title + Description) */}
+                                              <div className="pt-2 border-t border-[#14334d] space-y-2">
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Why Choose Section Heading</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.whyChooseHeading || ''}
+                                                    onChange={(e) => updateSubDetail({ whyChooseHeading: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                                <div className="flex items-center justify-between">
+                                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+                                                    Why Choose Points ({(subDetail.whyChoosePoints || []).length})
+                                                  </span>
+                                                  <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                      updateSubDetail({
+                                                        whyChoosePoints: [
+                                                          ...(subDetail.whyChoosePoints || []),
+                                                          { title: 'New Benefit', description: 'Benefit description.' },
+                                                        ],
+                                                      })
+                                                    }
+                                                    className="text-[10px] text-sky-300 hover:underline cursor-pointer"
+                                                  >
+                                                    + Add Point
+                                                  </button>
+                                                </div>
+                                                {(subDetail.whyChoosePoints || []).map((pt, ptIdx) => {
+                                                  const pointObj =
+                                                    typeof pt === 'string'
+                                                      ? { title: pt, description: '' }
+                                                      : pt;
+                                                  return (
+                                                    <div key={ptIdx} className="bg-[#06131f] p-2 rounded-lg border border-[#14334d] space-y-1.5">
+                                                      <div className="flex items-center gap-2">
+                                                        <input
+                                                          type="text"
+                                                          placeholder="Point Title"
+                                                          value={pointObj.title}
+                                                          onChange={(e) => {
+                                                            const nextPts = [...(subDetail.whyChoosePoints || [])];
+                                                            nextPts[ptIdx] = { ...pointObj, title: e.target.value };
+                                                            updateSubDetail({ whyChoosePoints: nextPts });
+                                                          }}
+                                                          className="flex-1 bg-[#0b2136] border border-[#163e5c] rounded px-2 py-1 text-white font-semibold"
+                                                        />
+                                                        <button
+                                                          type="button"
+                                                          onClick={() =>
+                                                            updateSubDetail({
+                                                              whyChoosePoints: (subDetail.whyChoosePoints || []).filter((_, i) => i !== ptIdx),
+                                                            })
+                                                          }
+                                                          className="text-slate-500 hover:text-red-400 cursor-pointer"
+                                                        >
+                                                          <Trash2 className="w-3 h-3" />
+                                                        </button>
+                                                      </div>
+                                                      <textarea
+                                                        rows={2}
+                                                        placeholder="Point Description"
+                                                        value={pointObj.description}
+                                                        onChange={(e) => {
+                                                          const nextPts = [...(subDetail.whyChoosePoints || [])];
+                                                          nextPts[ptIdx] = { ...pointObj, description: e.target.value };
+                                                          updateSubDetail({ whyChoosePoints: nextPts });
+                                                        }}
+                                                        className="w-full bg-[#0b2136] border border-[#163e5c] rounded p-1.5 text-white"
+                                                      />
+                                                    </div>
+                                                  );
+                                                })}
+                                              </div>
+
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Expand Section Headline</label>
+                                                <input
+                                                  type="text"
+                                                  value={subDetail.expandHeadline}
+                                                  onChange={(e) => updateSubDetail({ expandHeadline: e.target.value })}
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                />
+                                              </div>
+                                              <div>
+                                                <label className="block text-[10px] text-slate-400 mb-0.5">Expand Section Paragraphs (one per line)</label>
+                                                <textarea
+                                                  rows={2}
+                                                  value={(subDetail.expandParagraphs || []).join('\n')}
+                                                  onChange={(e) =>
+                                                    updateSubDetail({
+                                                      expandParagraphs: e.target.value.split('\n').filter(Boolean),
+                                                    })
+                                                  }
+                                                  className="w-full bg-[#06131f] border border-[#14334d] rounded-lg p-2 text-white"
+                                                />
+                                              </div>
+                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Inquire Button Text</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.inquireBtnText || ''}
+                                                    onChange={(e) => updateSubDetail({ inquireBtnText: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                                <div>
+                                                  <label className="block text-[10px] text-slate-400 mb-0.5">Back Button Text</label>
+                                                  <input
+                                                    type="text"
+                                                    value={subDetail.backBtnText || ''}
+                                                    onChange={(e) => updateSubDetail({ backBtnText: e.target.value })}
+                                                    className="w-full bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-white"
+                                                  />
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </details>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </details>
+                            );
+                          })()}
                         </div>
                       </div>
                     ))}
@@ -913,22 +1716,7 @@ export default function ProductsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={rangeCms.skinCareSection.eyebrow}
-                      onChange={(e) =>
-                        setRangeCms({
-                          ...rangeCms,
-                          skinCareSection: { ...rangeCms.skinCareSection, eyebrow: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Heading Prefix</label>
                     <input
@@ -959,7 +1747,7 @@ export default function ProductsPage() {
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">Section Description</label>
                     <textarea
                       rows={2}
@@ -1132,6 +1920,12 @@ export default function ProductsPage() {
                               </button>
                             </div>
                           </div>
+
+                          <RangeDetailEditor
+                            detailPage={cat.detailPage || buildDefaultSkinDetailPage(cat)}
+                            fallbackImage={cat.archImage}
+                            onChange={(nextDp) => handleUpdateSkinCard(sIdx, 'detailPage', nextDp)}
+                          />
                         </div>
                       </div>
                     ))}
@@ -1153,21 +1947,6 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Top Pill Badge Text</label>
-                    <input
-                      type="text"
-                      value={rangeCms.ctaSection.badge}
-                      onChange={(e) =>
-                        setRangeCms({
-                          ...rangeCms,
-                          ctaSection: { ...rangeCms.ctaSection, badge: e.target.value },
-                        })
-                      }
-                      className="w-full bg-[#06131f] border border-[#14334d] rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Heading Prefix</label>
                     <input

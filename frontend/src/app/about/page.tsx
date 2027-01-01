@@ -96,6 +96,7 @@ const defaultAboutState = {
     highlight: "Exist",
     description:
       "In a world full of over-promised beauty products, we stand for purity, transparency, and real results. Our mission is to empower brands with products that are:",
+    statsLabel: "Verified Technical Parameters",
     pillars: [
       {
         id: "01",
@@ -221,43 +222,43 @@ const defaultAboutState = {
         title: "Serums & Clinical Actives",
         subtitle: "Vitamin C, Niacinamide, & barrier elixirs",
         icon: "FlaskConical",
-        href: "/products/face-serums",
+        href: "/products/skincare-serums",
       },
       {
         title: "Scrubs & Exfoliators",
         subtitle: "AHA/BHA chemical peels & micro-polishes",
         icon: "Sparkles",
-        href: "/products/creams-moisturizers",
+        href: "/products/exfoliators",
       },
       {
         title: "Salon Professional Facial Kits",
         subtitle: "Multi-stage aesthetic treatment regimens",
         icon: "Layers",
-        href: "/products/clay-sheet-masks",
+        href: "/products/salon-treatments",
       },
       {
         title: "Hair Oils & Scalp Serums",
         subtitle: "Rosemary, Redensyl, & botanical infusions",
         icon: "Beaker",
-        href: "/products/hair-care-shampoos",
+        href: "/products/haircare-treatments",
       },
       {
         title: "Sunscreens & Treatment Masks",
         subtitle: "SPF 50 fluid gels & hydrogel clay masks",
         icon: "Sun",
-        href: "/products/clay-sheet-masks",
+        href: "/products/sunscreens",
       },
       {
         title: "Pre & Post Wax Care",
         subtitle: "Soothing aloe lotions & antiseptic cleansers",
         icon: "Sparkle",
-        href: "/products/essential-oils",
+        href: "/products/body-care",
       },
       {
         title: "Herbal & Fruit Waxes",
         subtitle: "Low-temp peelable stripless waxes & roll-ons",
         icon: "Leaf",
-        href: "/products/essential-oils",
+        href: "/products/salon-treatments",
       },
     ],
   },
@@ -389,7 +390,7 @@ export default function AboutPage() {
       <CleanroomScrollProgress />
 
       {/* 1. HERO SECTION WITH ARCHITECTURAL ROMAN ARCH CLEANROOM MONOLITH */}
-      <section className="relative w-full pt-14 pb-16 sm:pt-18 sm:pb-20 lg:pt-20 lg:pb-24 bg-gradient-to-b from-[#eef6fa] via-[#f4f9fd] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative w-full pt-22 pb-10 sm:pt-24 lg:pt-24 lg:pb-12 bg-gradient-to-b from-[#eef6fa] via-[#f4f9fd] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-sky-200/35 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/2 right-[-10%] w-[600px] h-[450px] bg-teal-100/40 rounded-full blur-3xl pointer-events-none" />
@@ -405,14 +406,6 @@ export default function AboutPage() {
                 transition: "transform 850ms cubic-bezier(0.16, 1, 0.3, 1) 100ms, opacity 850ms ease-out 100ms",
               }}
             >
-              {/* Brand Micro-header: Editorial Left-Rule */}
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[10.5px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#164666]">
-                  {data.hero.kicker}
-                </span>
-              </div>
-
               {/* Signature Master Headline */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.95rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {data.hero.headlinePart1}{" "}
@@ -432,7 +425,6 @@ export default function AboutPage() {
                   onClick={() => setIsQuoteOpen(true)}
                   className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-sky-200" />
                   <span>{data.hero.primaryCtaText}</span>
                   <ArrowRight className="w-4 h-4 text-white" />
                 </button>
@@ -484,21 +476,12 @@ export default function AboutPage() {
       </section>
 
       {/* 2. INTRO (Who We Are - Crafting Excellence in Cosmetics) */}
-      <section className="relative py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-white border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[350px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            {/* Editorial Eyebrow */}
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.whoWeAre.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whoWeAre.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -513,18 +496,22 @@ export default function AboutPage() {
               {data.whoWeAre.description}
             </p>
 
-            {/* Cleanroom Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+            {/* Cleanroom & Laboratory Accreditations Strip (Non-Capsule Architectural Bar) */}
+            <div className="mt-7 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90 rounded-2xl border border-slate-200/90 bg-[#f8fafc]/90 shadow-2xs overflow-hidden">
               {data.whoWeAre.badges.map((badge, bIdx) => {
                 const IconComp = (badge.icon && iconMap[badge.icon]) || CheckCircle2;
                 return (
-                  <span
+                  <div
                     key={badge.id || bIdx}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#164666] bg-sky-50 border border-sky-200/80 px-3 py-1 rounded-full shadow-2xs"
+                    className="flex items-center justify-center gap-2.5 px-4 py-3.5 transition-colors hover:bg-white"
                   >
-                    <IconComp className="w-3.5 h-3.5 text-teal-600" />
-                    <span>{badge.title}</span>
-                  </span>
+                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 text-[#164666] flex items-center justify-center shrink-0 shadow-2xs">
+                      <IconComp className="w-3.5 h-3.5 text-teal-600" />
+                    </div>
+                    <span className="text-[13px] font-semibold text-[#091e2f] tracking-[-0.01em]">
+                      {badge.title}
+                    </span>
+                  </div>
                 );
               })}
             </div>
@@ -533,21 +520,13 @@ export default function AboutPage() {
       </section>
 
       {/* 3. WHY WE EXIST (The 4 Core Value Pillars) */}
-      <section className="relative py-18 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.whyWeExist.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whyWeExist.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -564,26 +543,21 @@ export default function AboutPage() {
           </div>
 
           {/* Interactive Architectural Louvre Stage */}
-          <WhyWeExistStage pillars={data.whyWeExist.pillars} />
+          <WhyWeExistStage
+            pillars={data.whyWeExist.pillars}
+            statsLabel={data.whyWeExist.statsLabel}
+          />
         </div>
       </section>
 
       {/* 4. WHAT WE DO (End-to-End Capabilities) */}
-      <section className="relative py-18 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-white border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.whatWeDo.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.whatWeDo.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -605,21 +579,13 @@ export default function AboutPage() {
       </section>
 
       {/* 5. OUR PRODUCT EXPERTISE (8 Verticals Grid) */}
-      <section className="relative py-18 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.productExpertise.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.productExpertise.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -641,21 +607,13 @@ export default function AboutPage() {
       </section>
 
       {/* 6. OUR VISION (3 Foundational Principles) */}
-      <section className="relative py-20 sm:py-24 bg-gradient-to-b from-[#f8fafc] via-[#f1f6fa] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-gradient-to-b from-[#f8fafc] via-[#f1f6fa] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[450px] bg-sky-200/25 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.vision.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.vision.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -677,21 +635,13 @@ export default function AboutPage() {
       </section>
 
       {/* 7. OUR INFRASTRUCTURE (Balanced Editorial Showcase) */}
-      <section className="relative py-18 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-[#f8fafc] to-white border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-gradient-to-b from-white via-[#f8fafc] to-white border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[450px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {data.infrastructure.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {data.infrastructure.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -711,7 +661,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left Image Showcase */}
             <div className="lg:col-span-5 flex flex-col">
-              <div className="relative w-full h-full min-h-[380px] rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-lg group">
+              <div className="relative w-full h-full min-h-[330px] rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-lg group">
                 {isCmsLoaded ? (
                   <Image
                     src={data.infrastructure.image || "/images/quality.png"}
@@ -721,7 +671,7 @@ export default function AboutPage() {
                     priority
                   />
                 ) : (
-                  <div className="w-full h-full min-h-[380px] bg-slate-200/70 animate-pulse" />
+                  <div className="w-full h-full min-h-[330px] bg-slate-200/70 animate-pulse" />
                 )}
               </div>
             </div>
@@ -758,20 +708,11 @@ export default function AboutPage() {
       </section>
 
       {/* 8. DIRECT FACTORY CONSULTATION CTA BANNER */}
-      <section className="relative py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-white border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[350px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Eyebrow Line */}
-          <div className="flex items-center justify-center gap-2.5 mb-2.5">
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-              {data.consultationCta.eyebrow}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-          </div>
-
           {/* Heading */}
           <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {data.consultationCta.title}
@@ -781,7 +722,7 @@ export default function AboutPage() {
           <div className="w-12 h-px bg-slate-300 mx-auto mt-4 mb-4" />
 
           {/* Description */}
-          <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal mb-8">
+          <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal mb-5">
             {data.consultationCta.description}
           </p>
 

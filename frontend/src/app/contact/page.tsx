@@ -261,8 +261,8 @@ export default function ContactPage() {
     return (
       <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] relative overflow-hidden font-sans">
         <CosmeticAmbientBackground />
-        <section className="pt-20 pb-16 sm:pt-24 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start animate-pulse">
+        <section className="pt-22 pb-10 sm:pt-24 sm:pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start animate-pulse">
             <div className="lg:col-span-5 space-y-4">
               <div className="h-4 w-56 rounded bg-slate-200" />
               <div className="h-10 w-64 rounded bg-slate-200" />
@@ -286,21 +286,15 @@ export default function ContactPage() {
       {/* ======================================================== */}
       {/* 1. UNIFIED CONTACT US & ENQUIRY FORM SECTION (2 COLUMNS) */}
       {/* ======================================================== */}
-      <section className="pt-20 pb-16 sm:pt-24 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section className="pt-22 pb-10 sm:pt-24 sm:pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* ──────────────────────────────────────────────────────── */}
           {/* LEFT COLUMN: Single Unified Contact Us Header & Details  */}
           {/* ──────────────────────────────────────────────────────── */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5">
             {/* Single Unified Page Header */}
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.13em] font-semibold text-[#164666] sm:whitespace-nowrap">
-                  {cms.hero.kicker}
-                </span>
-              </div>
               <h1 className="text-3xl sm:text-5xl lg:text-[2.95rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
                 {cms.hero.headlinePart1}{" "}
                 <span className="font-heading font-semibold text-[#164666]">
@@ -469,15 +463,9 @@ export default function ContactPage() {
           {/* ──────────────────────────────────────────────────────── */}
           {/* RIGHT COLUMN: Enquiry Form                               */}
           {/* ──────────────────────────────────────────────────────── */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 md:p-12 border border-slate-200/90 shadow-xl relative overflow-hidden">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-slate-200/90 shadow-xl relative overflow-hidden">
             {/* Header matching Site's Signature Style */}
-            <div className="space-y-2 mb-8">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-                <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                  {cms.enquiryForm.eyebrow}
-                </span>
-              </div>
+            <div className="space-y-2 mb-5">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
                 {cms.enquiryForm.title}{" "}
                 <span className="font-heading font-semibold text-[#164666]">
@@ -652,16 +640,9 @@ export default function ContactPage() {
       {/* ======================================================== */}
       {/* 3. INTERACTIVE MAP SECTION: Gopal Charan Industrial Hub  */}
       {/* ======================================================== */}
-      <section className="py-14 sm:py-18 bg-white/70 backdrop-blur-md border-t border-slate-200 relative z-10">
+      <section className="py-9 sm:py-11 bg-white/70 backdrop-blur-md border-t border-slate-200 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
-            <div className="flex items-center justify-center gap-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {cms.facilityMap.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-6 space-y-2">
             <h3 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {cms.facilityMap.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">

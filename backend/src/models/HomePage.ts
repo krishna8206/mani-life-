@@ -15,6 +15,21 @@ export interface IHomePage extends Document {
       link: string;
     }>;
   };
+  haircareTrioSection?: {
+    heading: string;
+    highlight: string;
+    stageDescriptions: string[];
+    swatches: string[];
+    ctaText: string;
+    complianceText: string;
+  };
+  bodyBathSection?: {
+    heading: string;
+    highlight: string;
+    stageDescriptions: string[];
+    ctaText: string;
+    complianceText: string;
+  };
   spatialStage: {
     eyebrow: string;
     title: string;
@@ -30,6 +45,10 @@ export interface IHomePage extends Document {
       name: string;
       category: string;
       tag: string;
+      desc?: string;
+      specLine?: string;
+      revealNote?: string;
+      href?: string;
       active: boolean;
     }>;
   };
@@ -78,6 +97,16 @@ export interface IHomePage extends Document {
       desc: string;
       image: string;
       link: string;
+      tags?: string[];
+      tagline?: string;
+      fullDesc?: string;
+      features?: string[];
+      deliverables?: string[];
+      suitableFor?: string[];
+      timeline?: string;
+      moq?: string;
+      ipOwnership?: string;
+      facility?: string;
     }>;
   };
   processSection: {
@@ -86,10 +115,13 @@ export interface IHomePage extends Document {
       title: string;
       desc: string;
     };
+    ctaText?: string;
     items: Array<{
       step: number;
       label: string;
       title: string;
+      summary?: string;
+      deliverables?: string[];
     }>;
   };
   categoriesSection: {
@@ -107,6 +139,47 @@ export interface IHomePage extends Document {
       moq: string;
       slug: string;
       image: string;
+      detailPage?: {
+        hero?: {
+          title?: string;
+          subtitle?: string;
+          bgImage?: string;
+        };
+        manufacturerSection?: {
+          title?: string;
+          subtitle?: string;
+          image?: string;
+          paragraphs?: Array<{ text: string }>;
+          highlights?: string[];
+        };
+        productRange?: {
+          title?: string;
+          description?: string;
+          items?: Array<{
+            id?: string;
+            name: string;
+            slug?: string;
+            tag?: string;
+            format?: string;
+            target?: string;
+            moq?: string;
+            detail?: {
+              headline?: string;
+              tagline?: string;
+              image?: string;
+              format?: string;
+              pH?: string;
+              overviewParagraphs?: string[];
+              keyActives?: string[];
+              skinTypes?: string[];
+              packagingOptions?: string[];
+              whyChoosePoints?: Array<{ title: string; description: string }>;
+              expandHeadline?: string;
+              expandParagraphs?: string[];
+            };
+          }>;
+        };
+      };
     }>;
   };
   faqsSection: {
@@ -127,6 +200,11 @@ export interface IHomePage extends Document {
     buttonText: string;
     phone: string;
     whatsappText: string;
+    bottleEyebrow?: string;
+    bottleTitle?: string;
+    bottleSubtitle?: string;
+    campusLabel?: string;
+    gmpBadge?: string;
   };
 }
 
@@ -134,7 +212,7 @@ const HomePageSchema = new Schema<IHomePage>(
   {
     hero: {
       kicker: { type: String, default: 'Certified Cosmetics Manufacturer • Ahmedabad, India' },
-      headline: { type: String, default: 'Bring Your Beauty Brand to Life.' },
+      headline: { type: String, default: 'Private Label Skincare & Haircare Manufacturer in Ahmedabad' },
       subheadline: {
         type: String,
         default:
@@ -174,6 +252,10 @@ const HomePageSchema = new Schema<IHomePage>(
           name: String,
           category: String,
           tag: String,
+          desc: String,
+          specLine: String,
+          revealNote: String,
+          href: String,
           active: Boolean,
         },
       ],
@@ -236,6 +318,16 @@ const HomePageSchema = new Schema<IHomePage>(
           desc: String,
           image: String,
           link: String,
+          tags: [String],
+          tagline: String,
+          fullDesc: String,
+          features: [String],
+          deliverables: [String],
+          suitableFor: [String],
+          timeline: String,
+          moq: String,
+          ipOwnership: String,
+          facility: String,
         },
       ],
     },
@@ -249,13 +341,47 @@ const HomePageSchema = new Schema<IHomePage>(
             'From vision to finished formula — we create custom skincare products that embody your brand identity. Your ideas, tailored to perfection and transformed into market-ready products.',
         },
       },
+      ctaText: { type: String, default: 'Request Custom Quote' },
       items: [
         {
           step: Number,
           label: String,
           title: String,
+          summary: String,
+          deliverables: [String],
         },
       ],
+    },
+    haircareTrioSection: {
+      heading: { type: String, default: 'Blank Vessels Transformed Into' },
+      highlight: { type: String, default: 'Your Signature Trio.' },
+      stageDescriptions: {
+        type: [String],
+        default: [
+          'Your 300 mL matte-pearl shampoo vessel rotates seamlessly in 3D, locking rotary silk-screen logo placement.',
+          'Custom pigment finishes expand open into your complete 3-SKU signature lineup — Ice Blue Hair Mask, Rose Conditioner & Amethyst Shampoo.',
+        ],
+      },
+      swatches: {
+        type: [String],
+        default: ['200 mL Hair Mask', '150 mL Conditioner', '300 mL Shampoo'],
+      },
+      ctaText: { type: String, default: 'Launch Haircare Line' },
+      complianceText: { type: String, default: 'ISO 22716 & WHO-GMP' },
+    },
+    bodyBathSection: {
+      heading: { type: String, default: 'From Cleanroom Stock to' },
+      highlight: { type: String, default: 'Your Signature Line.' },
+      stageDescriptions: {
+        type: [String],
+        default: [
+          'Unbranded frosted slate-blue cleanroom vessels ready for your custom formulation.',
+          'Bespoke terracotta, amber & rose finishes with precision screen-printed branding.',
+          'Complete 4-SKU Body & Bath collection ready to launch from 500 units MOQ.',
+        ],
+      },
+      ctaText: { type: String, default: 'Launch Body & Bath Line' },
+      complianceText: { type: String, default: 'ISO 22716 & WHO-GMP' },
     },
     categoriesSection: {
       header: {
@@ -277,6 +403,49 @@ const HomePageSchema = new Schema<IHomePage>(
           moq: String,
           slug: String,
           image: String,
+          detailPage: {
+            hero: {
+              title: String,
+              subtitle: String,
+              bgImage: String,
+            },
+            manufacturerSection: {
+              title: String,
+              subtitle: String,
+              image: String,
+              paragraphs: [{ text: String }],
+              highlights: [String],
+            },
+            productRange: {
+              title: String,
+              description: String,
+              items: [
+                {
+                  id: String,
+                  name: String,
+                  slug: String,
+                  tag: String,
+                  format: String,
+                  target: String,
+                  moq: String,
+                  detail: {
+                    headline: String,
+                    tagline: String,
+                    image: String,
+                    format: String,
+                    pH: String,
+                    overviewParagraphs: [String],
+                    keyActives: [String],
+                    skinTypes: [String],
+                    packagingOptions: [String],
+                    whyChoosePoints: [{ title: String, description: String }],
+                    expandHeadline: String,
+                    expandParagraphs: [String],
+                  },
+                },
+              ],
+            },
+          },
         },
       ],
     },
@@ -311,6 +480,11 @@ const HomePageSchema = new Schema<IHomePage>(
         type: String,
         default: 'Hello Mani Lifestyle, I am interested in visiting your Ahmedabad cosmetic plant.',
       },
+      bottleEyebrow: { type: String, default: 'MANILIFE® FORMULARY' },
+      bottleTitle: { type: String, default: 'Contact Us' },
+      bottleSubtitle: { type: String, default: 'Direct Formulation & Cleanroom Manufacturing Campus' },
+      campusLabel: { type: String, default: 'Ahmedabad Cleanroom Campus' },
+      gmpBadge: { type: String, default: 'ISO 22716 GMP' },
     },
   },
   {

@@ -48,13 +48,13 @@ const defaultExpertiseArchItems: ProductArchItem[] = [
     title: "Scrubs & Exfoliators",
     subtitle: "AHA/BHA chemical peels & micro-polishes",
     icon: Sparkles,
-    href: "/products/body-bath-wellness",
+    href: "/products/exfoliators",
   },
   {
     title: "Salon Professional Facial Kits",
     subtitle: "Multi-stage aesthetic treatment regimens",
     icon: Layers,
-    href: "/products/masks-lip-eye",
+    href: "/products/salon-treatments",
   },
   {
     title: "Hair Oils & Scalp Serums",
@@ -66,21 +66,43 @@ const defaultExpertiseArchItems: ProductArchItem[] = [
     title: "Sunscreens & Treatment Masks",
     subtitle: "SPF 50 fluid gels & hydrogel clay masks",
     icon: Sun,
-    href: "/products/suncare-moisturizers",
+    href: "/products/sunscreens",
   },
   {
     title: "Pre & Post Wax Care",
     subtitle: "Soothing aloe lotions & antiseptic cleansers",
     icon: Sparkle,
-    href: "/products/body-bath-wellness",
+    href: "/products/body-care",
   },
   {
     title: "Herbal & Fruit Waxes",
     subtitle: "Low-temp peelable stripless waxes & roll-ons",
     icon: Leaf,
-    href: "/products/body-bath-wellness",
+    href: "/products/salon-treatments",
   },
 ];
+
+const NICHE_ROUTE_BY_TITLE: Record<string, string> = Object.fromEntries(
+  defaultExpertiseArchItems.map((item) => [item.title.toLowerCase(), item.href])
+);
+
+const STALE_HREFS = new Set([
+  "/products/face-serums",
+  "/products/creams-moisturizers",
+  "/products/clay-sheet-masks",
+  "/products/hair-care-shampoos",
+  "/products/essential-oils",
+  "/products/body-bath-wellness",
+  "/products/masks-lip-eye",
+]);
+
+function resolveNicheHref(title?: string, rawHref?: string): string {
+  const mapped = title ? NICHE_ROUTE_BY_TITLE[title.trim().toLowerCase()] : undefined;
+  if (mapped && (!rawHref || STALE_HREFS.has(rawHref))) {
+    return mapped;
+  }
+  return rawHref || mapped || "/products";
+}
 
 function InteractiveArchCard({
   item,
@@ -188,8 +210,15 @@ function InteractiveArchCard({
   );
 }
 
+interface NicheInput {
+  title?: string;
+  subtitle?: string;
+  icon?: string | React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  href?: string;
+}
+
 interface RomanArchProductExpertiseProps {
-  niches?: any[];
+  niches?: NicheInput[];
 }
 
 export default function RomanArchProductExpertise({ niches: propsNiches }: RomanArchProductExpertiseProps = {}) {
@@ -198,7 +227,7 @@ export default function RomanArchProductExpertise({ niches: propsNiches }: Roman
         title: n.title || 'Product Category',
         subtitle: n.subtitle || '',
         icon: typeof n.icon === 'string' ? (iconMap[n.icon] || Droplets) : (n.icon || Droplets),
-        href: n.href || '/products',
+        href: resolveNicheHref(n.title, n.href),
       }))
     : defaultExpertiseArchItems;
 

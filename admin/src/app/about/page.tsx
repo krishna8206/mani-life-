@@ -131,6 +131,7 @@ const defaultCmsData = {
     highlight: 'Exist',
     description:
       'In a world full of over-promised beauty products, we stand for purity, transparency, and real results. Our mission is to empower brands with products that are:',
+    statsLabel: 'Verified Technical Parameters',
     pillars: [
       {
         id: '01',
@@ -395,7 +396,7 @@ export default function AboutAdminPage() {
   const fetchAboutData = async () => {
     setLoading(true);
     try {
-      const res = await fetch('https://mani-life-1n34.vercel.app/api/about');
+      const res = await fetch('https://mani-life-1n34.vercel.app/api/about', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (data && data.hero) {
@@ -549,16 +550,6 @@ export default function AboutAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Campus Kicker / Micro-Header</label>
-                    <input
-                      type="text"
-                      value={cms.hero.kicker}
-                      onChange={(e) => setCms({ ...cms, hero: { ...cms.hero, kicker: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white focus:outline-hidden focus:ring-1 focus:ring-sky-400"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1 (Regular)</label>
                     <input
@@ -600,11 +591,21 @@ export default function AboutAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">Secondary CTA Button Text (Phone/WhatsApp)</label>
+                    <label className="block text-slate-300 font-medium mb-1">Secondary CTA Button Text</label>
                     <input
                       type="text"
                       value={cms.hero.secondaryCtaText}
                       onChange={(e) => setCms({ ...cms, hero: { ...cms.hero, secondaryCtaText: e.target.value } })}
+                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white focus:outline-hidden focus:ring-1 focus:ring-sky-400"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-slate-300 font-medium mb-1">Phone Number (tel: link)</label>
+                    <input
+                      type="text"
+                      value={cms.hero.phone || ''}
+                      onChange={(e) => setCms({ ...cms, hero: { ...cms.hero, phone: e.target.value } })}
                       className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white focus:outline-hidden focus:ring-1 focus:ring-sky-400"
                     />
                   </div>
@@ -706,16 +707,6 @@ export default function AboutAdminPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.whoWeAre.eyebrow}
-                      onChange={(e) => setCms({ ...cms, whoWeAre: { ...cms.whoWeAre, eyebrow: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
-                  <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
                       type="text"
@@ -798,6 +789,32 @@ export default function AboutAdminPage() {
                             className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
                           />
                         </div>
+                        <div>
+                          <label className="block text-[10px] text-slate-400 mb-0.5">Badge Icon</label>
+                          <select
+                            value={badge.icon || 'CheckCircle2'}
+                            onChange={(e) => {
+                              const updated = [...cms.whoWeAre.badges];
+                              updated[index] = { ...updated[index], icon: e.target.value };
+                              setCms({ ...cms, whoWeAre: { ...cms.whoWeAre, badges: updated } });
+                            }}
+                            className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                          >
+                            <option value="CheckCircle2">CheckCircle2</option>
+                            <option value="ShieldCheck">ShieldCheck</option>
+                            <option value="FlaskConical">FlaskConical</option>
+                            <option value="Award">Award</option>
+                            <option value="Sparkles">Sparkles</option>
+                            <option value="Leaf">Leaf</option>
+                            <option value="Building2">Building2</option>
+                            <option value="FileCheck2">FileCheck2</option>
+                            <option value="Droplets">Droplets</option>
+                            <option value="Layers">Layers</option>
+                            <option value="Heart">Heart</option>
+                            <option value="Lightbulb">Lightbulb</option>
+                            <option value="Check">Check</option>
+                          </select>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -818,16 +835,6 @@ export default function AboutAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.whyWeExist.eyebrow}
-                      onChange={(e) => setCms({ ...cms, whyWeExist: { ...cms.whyWeExist, eyebrow: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -854,6 +861,16 @@ export default function AboutAdminPage() {
                       rows={2}
                       value={cms.whyWeExist.description}
                       onChange={(e) => setCms({ ...cms, whyWeExist: { ...cms.whyWeExist, description: e.target.value } })}
+                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-slate-300 font-medium mb-1">Stats Heading Label</label>
+                    <input
+                      type="text"
+                      value={cms.whyWeExist.statsLabel ?? 'Verified Technical Parameters'}
+                      onChange={(e) => setCms({ ...cms, whyWeExist: { ...cms.whyWeExist, statsLabel: e.target.value } })}
                       className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
                     />
                   </div>
@@ -915,7 +932,7 @@ export default function AboutAdminPage() {
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Number Display</label>
                             <input
@@ -967,6 +984,27 @@ export default function AboutAdminPage() {
                               }}
                               className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
                             />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Pillar Icon</label>
+                            <select
+                              value={pillar.icon || 'Leaf'}
+                              onChange={(e) => {
+                                const updated = [...cms.whyWeExist.pillars];
+                                updated[pIdx] = { ...updated[pIdx], icon: e.target.value };
+                                setCms({ ...cms, whyWeExist: { ...cms.whyWeExist, pillars: updated } });
+                              }}
+                              className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                            >
+                              <option value="Leaf">Leaf</option>
+                              <option value="FlaskConical">FlaskConical</option>
+                              <option value="Heart">Heart</option>
+                              <option value="CheckCircle2">CheckCircle2</option>
+                              <option value="Sparkles">Sparkles</option>
+                              <option value="ShieldCheck">ShieldCheck</option>
+                              <option value="Award">Award</option>
+                              <option value="Building2">Building2</option>
+                            </select>
                           </div>
                         </div>
 
@@ -1072,16 +1110,6 @@ export default function AboutAdminPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.whatWeDo.eyebrow}
-                      onChange={(e) => setCms({ ...cms, whatWeDo: { ...cms.whatWeDo, eyebrow: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
-                  <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
                       type="text"
@@ -1168,13 +1196,49 @@ export default function AboutAdminPage() {
 
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div>
-                            <label className="block text-[10px] text-slate-400 mb-0.5">Stage Label</label>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Number Display</label>
                             <input
                               type="text"
-                              value={cap.stageLabel}
+                              value={cap.num}
                               onChange={(e) => {
                                 const updated = [...cms.whatWeDo.capabilities];
-                                updated[cIdx] = { ...updated[cIdx], stageLabel: e.target.value };
+                                updated[cIdx] = { ...updated[cIdx], num: e.target.value };
+                                setCms({ ...cms, whatWeDo: { ...cms.whatWeDo, capabilities: updated } });
+                              }}
+                              className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Capability Icon</label>
+                            <select
+                              value={cap.icon || 'Lightbulb'}
+                              onChange={(e) => {
+                                const updated = [...cms.whatWeDo.capabilities];
+                                updated[cIdx] = { ...updated[cIdx], icon: e.target.value };
+                                setCms({ ...cms, whatWeDo: { ...cms.whatWeDo, capabilities: updated } });
+                              }}
+                              className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                            >
+                              <option value="Lightbulb">Lightbulb</option>
+                              <option value="Tags">Tags</option>
+                              <option value="Box">Box</option>
+                              <option value="FileCheck2">FileCheck2</option>
+                              <option value="FlaskConical">FlaskConical</option>
+                              <option value="Sparkles">Sparkles</option>
+                              <option value="ShieldCheck">ShieldCheck</option>
+                              <option value="Layers">Layers</option>
+                              <option value="CheckCircle2">CheckCircle2</option>
+                              <option value="Award">Award</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Stage Tagline</label>
+                            <input
+                              type="text"
+                              value={cap.tagline || ''}
+                              onChange={(e) => {
+                                const updated = [...cms.whatWeDo.capabilities];
+                                updated[cIdx] = { ...updated[cIdx], tagline: e.target.value };
                                 setCms({ ...cms, whatWeDo: { ...cms.whatWeDo, capabilities: updated } });
                               }}
                               className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
@@ -1254,18 +1318,6 @@ export default function AboutAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.productExpertise.eyebrow}
-                      onChange={(e) =>
-                        setCms({ ...cms, productExpertise: { ...cms.productExpertise, eyebrow: e.target.value } })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -1391,6 +1443,28 @@ export default function AboutAdminPage() {
                             className="w-full px-2.5 py-1 bg-[#0b2136] border border-[#163e5c] rounded text-sky-400 font-mono text-[11px]"
                           />
                         </div>
+
+                        <div>
+                          <label className="block text-[10px] text-slate-400 mb-0.5">Arch Icon</label>
+                          <select
+                            value={niche.icon || 'Droplets'}
+                            onChange={(e) => {
+                              const updated = [...cms.productExpertise.niches];
+                              updated[nIdx] = { ...updated[nIdx], icon: e.target.value };
+                              setCms({ ...cms, productExpertise: { ...cms.productExpertise, niches: updated } });
+                            }}
+                            className="w-full px-2.5 py-1 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                          >
+                            <option value="Droplets">Droplets</option>
+                            <option value="FlaskConical">FlaskConical</option>
+                            <option value="Sparkles">Sparkles</option>
+                            <option value="Layers">Layers</option>
+                            <option value="Beaker">Beaker</option>
+                            <option value="Sun">Sun</option>
+                            <option value="Sparkle">Sparkle</option>
+                            <option value="Leaf">Leaf</option>
+                          </select>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1411,16 +1485,6 @@ export default function AboutAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.vision.eyebrow}
-                      onChange={(e) => setCms({ ...cms, vision: { ...cms.vision, eyebrow: e.target.value } })}
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -1555,6 +1619,29 @@ export default function AboutAdminPage() {
                             className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
                           />
                         </div>
+
+                        <div>
+                          <label className="block text-[10px] text-slate-400 mb-0.5">Principle Icon</label>
+                          <select
+                            value={pr.icon || 'Award'}
+                            onChange={(e) => {
+                              const updated = [...cms.vision.principles];
+                              updated[pIdx] = { ...updated[pIdx], icon: e.target.value };
+                              setCms({ ...cms, vision: { ...cms.vision, principles: updated } });
+                            }}
+                            className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                          >
+                            <option value="Handshake">Handshake</option>
+                            <option value="Award">Award</option>
+                            <option value="Palette">Palette</option>
+                            <option value="ShieldCheck">ShieldCheck</option>
+                            <option value="Sparkles">Sparkles</option>
+                            <option value="FlaskConical">FlaskConical</option>
+                            <option value="Leaf">Leaf</option>
+                            <option value="CheckCircle2">CheckCircle2</option>
+                            <option value="Heart">Heart</option>
+                          </select>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1575,18 +1662,6 @@ export default function AboutAdminPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Section Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.infrastructure.eyebrow}
-                      onChange={(e) =>
-                        setCms({ ...cms, infrastructure: { ...cms.infrastructure, eyebrow: e.target.value } })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Headline Part 1</label>
                     <input
@@ -1629,6 +1704,18 @@ export default function AboutAdminPage() {
                       value={cms.infrastructure.image}
                       onChange={(url) => setCms({ ...cms, infrastructure: { ...cms.infrastructure, image: url } })}
                       folder="mani-lifestyle/about"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-slate-300 font-medium mb-1">Image Alt Text</label>
+                    <input
+                      type="text"
+                      value={cms.infrastructure.imageAlt || ''}
+                      onChange={(e) =>
+                        setCms({ ...cms, infrastructure: { ...cms.infrastructure, imageAlt: e.target.value } })
+                      }
+                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
                     />
                   </div>
                 </div>
@@ -1679,7 +1766,7 @@ export default function AboutAdminPage() {
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                           <div>
                             <label className="block text-[10px] text-slate-400 mb-0.5">Feature Title</label>
                             <input
@@ -1692,6 +1779,29 @@ export default function AboutAdminPage() {
                               }}
                               className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs font-semibold"
                             />
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] text-slate-400 mb-0.5">Feature Icon</label>
+                            <select
+                              value={feat.icon || 'ShieldCheck'}
+                              onChange={(e) => {
+                                const updated = [...cms.infrastructure.features];
+                                updated[fIdx] = { ...updated[fIdx], icon: e.target.value };
+                                setCms({ ...cms, infrastructure: { ...cms.infrastructure, features: updated } });
+                              }}
+                              className="w-full px-2.5 py-1.5 bg-[#0b2136] border border-[#163e5c] rounded text-white text-xs"
+                            >
+                              <option value="ShieldCheck">ShieldCheck</option>
+                              <option value="FlaskConical">FlaskConical</option>
+                              <option value="FileCheck2">FileCheck2</option>
+                              <option value="Sparkles">Sparkles</option>
+                              <option value="Building2">Building2</option>
+                              <option value="CheckCircle2">CheckCircle2</option>
+                              <option value="Award">Award</option>
+                              <option value="Layers">Layers</option>
+                              <option value="Droplets">Droplets</option>
+                            </select>
                           </div>
 
                           <div className="sm:col-span-2">
@@ -1727,36 +1837,12 @@ export default function AboutAdminPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="md:col-span-2">
-                    <label className="block text-slate-300 font-medium mb-1">Banner Eyebrow</label>
-                    <input
-                      type="text"
-                      value={cms.consultationCta.eyebrow}
-                      onChange={(e) =>
-                        setCms({ ...cms, consultationCta: { ...cms.consultationCta, eyebrow: e.target.value } })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
-                  <div>
                     <label className="block text-slate-300 font-medium mb-1">Heading Title</label>
                     <input
                       type="text"
                       value={cms.consultationCta.title}
                       onChange={(e) =>
                         setCms({ ...cms, consultationCta: { ...cms.consultationCta, title: e.target.value } })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Headline Highlight Text</label>
-                    <input
-                      type="text"
-                      value={cms.consultationCta.highlight}
-                      onChange={(e) =>
-                        setCms({ ...cms, consultationCta: { ...cms.consultationCta, highlight: e.target.value } })
                       }
                       className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
                     />
@@ -1798,19 +1884,7 @@ export default function AboutAdminPage() {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-slate-300 font-medium mb-1">Direct Phone Number</label>
-                    <input
-                      type="text"
-                      value={cms.consultationCta.phone}
-                      onChange={(e) =>
-                        setCms({ ...cms, consultationCta: { ...cms.consultationCta, phone: e.target.value } })
-                      }
-                      className="w-full px-3 py-2 bg-[#06131f] border border-[#14334d] rounded-lg text-white"
-                    />
-                  </div>
-
-                  <div>
+                  <div className="md:col-span-2">
                     <label className="block text-slate-300 font-medium mb-1">WhatsApp Redirect Link</label>
                     <input
                       type="text"

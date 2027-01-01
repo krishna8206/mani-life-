@@ -11,6 +11,16 @@ interface SpatialFormularyStageShowcaseProps {
     eyebrow?: string;
     title?: string;
     desc?: string;
+    trustNodes?: Array<{ id?: string; title: string; desc: string }>;
+    heroProducts?: Array<{
+      id?: string;
+      name: string;
+      desc?: string;
+      specLine?: string;
+      revealNote?: string;
+      href?: string;
+      active?: boolean;
+    }>;
   };
 }
 
@@ -50,7 +60,7 @@ const HERO_BOTTLES: HeroBottleCard[] = [
     desc: "Advanced follicular nourishment for stronger, denser, and shinier hair.",
     specLine: "Pure Rosemary • 3% Redensyl Complex",
     revealNote: "Non-Greasy • Root-Targeted Dropper",
-    href: "/products/hair-serums",
+    href: "/products/haircare-treatments/hair-serums",
     bodySrc: "/images/v5-hair-serum-body.png",
     capSrc: "/images/hero-hair-serum-cap.png",
     bodySize: { w: 82, h: 156 },
@@ -64,7 +74,7 @@ const HERO_BOTTLES: HeroBottleCard[] = [
     desc: "Sulfate-free cleansing science engineered for Indian hair & scalp needs.",
     specLine: "100% Sulfate-Free • pH 5.5 Balanced",
     revealNote: "Amino Surfactants • Salon Pump",
-    href: "/products/shampoos",
+    href: "/products/hair-care/shampoo",
     bodySrc: "/images/v5-shampoo-body.png",
     capSrc: "/images/v5-shampoo-pump.png",
     bodySize: { w: 72, h: 160 },
@@ -80,25 +90,47 @@ export default function SpatialFormularyStageShowcase({
 }: SpatialFormularyStageShowcaseProps) {
   const [activeCard, setActiveCard] = useState<string | null>(null);
 
+  const defaultSpecs = [
+    { title: "500+", desc: "Validated Formulas" },
+    { title: "WHO-GMP", desc: "Pilot Cleanroom" },
+    { title: "500 Units", desc: "Starting MOQ" },
+  ];
+  const isLegacySpecs =
+    data?.trustNodes?.[0]?.title === "Formulation Expertise";
+  const specStrip =
+    data?.trustNodes && data.trustNodes.length >= 3 && !isLegacySpecs
+      ? data.trustNodes.slice(0, 3)
+      : defaultSpecs;
+
+  const isLegacyProducts =
+    data?.heroProducts?.[0]?.name === "Clinical Face Serum";
+  const resolvedBottles = HERO_BOTTLES.map((base, idx) => {
+    const cmsProd =
+      !isLegacyProducts && data?.heroProducts?.[idx]
+        ? data.heroProducts[idx]
+        : undefined;
+    if (!cmsProd) return base;
+    return {
+      ...base,
+      title: cmsProd.name || base.title,
+      desc: cmsProd.desc || base.desc,
+      specLine: cmsProd.specLine || base.specLine,
+      revealNote: cmsProd.revealNote || base.revealNote,
+      href: cmsProd.href || base.href,
+    };
+  });
+
   return (
     <section
       id="hero-categories"
-      className="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-[#f4f9fd] via-[#f9fcfe] to-[#ffffff] border-b border-slate-200/80 overflow-hidden"
+      className="relative py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#f4f9fd] via-[#f9fcfe] to-[#ffffff] border-b border-slate-200/80 overflow-hidden"
     >
       {/* Soft Studio Glow */}
       <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[820px] h-[340px] bg-sky-100/45 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header + Inline Architectural Spec Bar */}
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-12 sm:mb-14">
-          <div className="flex items-center justify-center gap-3">
-            <span className="w-10 h-[1px] bg-[#164666]/45" />
-            <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] font-semibold text-[#164666]">
-              {data?.eyebrow || "Core Specializations • Third-Party Manufacturing"}
-            </span>
-            <span className="w-10 h-[1px] bg-[#164666]/45" />
-          </div>
-
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-8 sm:mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
             {data?.title || (
               <>
@@ -115,34 +147,24 @@ export default function SpatialFormularyStageShowcase({
 
           {/* Clean Inline Hairline Spec Strip (Zero Stacked Boxes) */}
           <div className="pt-3 max-w-xl mx-auto grid grid-cols-3 divide-x divide-slate-200/90 border-y border-slate-200/80 py-3">
-            <div>
-              <div className="text-sm sm:text-base font-heading font-semibold text-[#091e2f]">
-                500+
+            {specStrip.map((spec, idx) => (
+              <div key={idx}>
+                <div
+                  className={`text-sm sm:text-base font-heading font-semibold ${
+                    idx === 1 ? "text-[#164666]" : "text-[#091e2f]"
+                  }`}
+                >
+                  {spec.title}
+                </div>
+                <div className="text-[10.5px] text-slate-500">{spec.desc}</div>
               </div>
-              <div className="text-[10.5px] text-slate-500">
-                Validated Formulas
-              </div>
-            </div>
-            <div>
-              <div className="text-sm sm:text-base font-heading font-semibold text-[#164666]">
-                WHO-GMP
-              </div>
-              <div className="text-[10.5px] text-slate-500">
-                Pilot Cleanroom
-              </div>
-            </div>
-            <div>
-              <div className="text-sm sm:text-base font-heading font-semibold text-[#091e2f]">
-                500 Units
-              </div>
-              <div className="text-[10.5px] text-slate-500">Starting MOQ</div>
-            </div>
+            ))}
           </div>
         </div>
 
         {/* 3 Perfectly Aligned Equal-Height Interactive Bottle Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {HERO_BOTTLES.map((item) => {
+          {resolvedBottles.map((item) => {
             const isUncapped = activeCard === item.num;
             return (
               <div

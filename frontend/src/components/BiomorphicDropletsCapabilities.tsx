@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Lightbulb, Tags, Box, FileCheck2 } from "lucide-react";
+import { Lightbulb, Tags, Box, FileCheck2, FlaskConical, Sparkles, ShieldCheck, Layers, CheckCircle2, Award } from "lucide-react";
 
 interface CapabilityDroplet {
   num: string;
@@ -21,6 +21,12 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
   Tags,
   Box,
   FileCheck2,
+  FlaskConical,
+  Sparkles,
+  ShieldCheck,
+  Layers,
+  CheckCircle2,
+  Award,
 };
 
 const defaultDroplets: CapabilityDroplet[] = [

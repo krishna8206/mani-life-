@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { Handshake, Award, Palette } from "lucide-react";
+import { Handshake, Award, Palette, ShieldCheck, Sparkles, FlaskConical, Leaf, CheckCircle2, Heart } from "lucide-react";
 
 interface VisionItem {
   category: string;
@@ -15,6 +15,12 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
   Handshake,
   Award,
   Palette,
+  ShieldCheck,
+  Sparkles,
+  FlaskConical,
+  Leaf,
+  CheckCircle2,
+  Heart,
 };
 
 const defaultVisionPrinciples: VisionItem[] = [

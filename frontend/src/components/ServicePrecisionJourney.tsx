@@ -187,7 +187,7 @@ export default function ServicePrecisionJourney({
       {/* ========================================================================= */}
       {/* 4 EDITORIAL SHOWCASE ROWS WITH STAGGERED ENTRANCES & BUTTERY PARALLAX      */}
       {/* ========================================================================= */}
-      <div className="space-y-16 sm:space-y-24 lg:space-y-36 relative">
+      <div className="space-y-10 sm:space-y-12 lg:space-y-14 relative">
         {displayServices.map((service, index) => {
           const isEven = index % 2 === 1;
           const isVisible = visibleRows[index];
@@ -208,7 +208,7 @@ export default function ServicePrecisionJourney({
               ref={(el) => {
                 rowRefs.current[index] = el;
               }}
-              className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center group select-none"
+              className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center group select-none"
             >
               {/* Central Journey Node Anchor (Desktop) — Locks onto the Track Line */}
               <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center pointer-events-none">
@@ -335,7 +335,7 @@ export default function ServicePrecisionJourney({
                     onClick={() => setIsQuoteOpen(true)}
                     className="btn-shimmer-sweep px-5 sm:px-6 py-3 bg-[#164666] hover:bg-[#0f344d] text-white font-medium text-xs rounded-lg transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_rgba(22,70,102,0.28)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-2 group/btn"
                   >
-                    <span>Request Feasibility Quote</span>
+                    <span>{service.ctaText || "Request Feasibility Quote"}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                   </button>
                 </div>

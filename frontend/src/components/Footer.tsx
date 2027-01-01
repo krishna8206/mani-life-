@@ -134,9 +134,9 @@ export default function Footer() {
               <ul className="space-y-2.5 text-xs sm:text-[13px]">
                 {[
                   { label: "Private Label", href: "/services/private-label" },
-                  { label: "Custom Formulations", href: "/services/custom-formulation" },
                   { label: "Contract Manufacturing", href: "/services/contract-manufacturing" },
-                  { label: "Brand Launch Service", href: "/services/low-moq-startup" },
+                  { label: "Custom Formulations", href: "/services/custom-formulation" },
+                  { label: "End-to-End Brand Launch", href: "/services/end-to-end-brand-launch" },
                 ].map((service) => (
                   <li key={service.label}>
                     <Link

@@ -52,10 +52,7 @@ export function TactileCategoryCard({
       typeof window !== "undefined" &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    if (priority) {
-      setIsVisible(true);
-      return;
-    }
+    if (priority) return;
 
     const el = cardRef.current;
     if (!el) return;
@@ -137,7 +134,7 @@ export function TactileCategoryCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative flex items-center justify-center group select-none w-full max-w-[350px] sm:max-w-[396px] min-h-[280px] h-auto sm:h-[348px] mx-auto transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+      className={`relative flex items-center justify-center group select-none w-full max-w-[350px] sm:max-w-[412px] min-h-[280px] h-auto sm:min-h-[348px] mx-auto transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
         isVisible
           ? "opacity-100 translate-y-0 scale-100"
           : "opacity-0 translate-y-6 scale-[0.98]"
@@ -160,7 +157,7 @@ export function TactileCategoryCard({
       )}
 
       {/* --- 2. LUXURY FROSTED CRYSTAL GLASS CONTENT BOX (Zero Live-Blur Compositing Overhead) --- */}
-      <div className="relative -ml-[6%] sm:-ml-6 z-10 rounded-[1.25rem] sm:rounded-[1.85rem] p-3.5 sm:p-5 flex flex-col justify-center transition-[background,border-color,box-shadow] duration-300 ease-out border border-white/90 group-hover:border-white overflow-hidden shrink-0 w-[58%] sm:w-[205px] min-h-[248px] sm:h-[308px] bg-gradient-to-br from-white/92 via-white/84 to-[#eef6fb]/88 group-hover:from-white/97 group-hover:via-white/92 group-hover:to-[#f3faff]/94 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.98),inset_0_-1px_2px_rgba(22,70,102,0.04),0_18px_36px_-10px_rgba(15,43,62,0.12)] group-hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_22px_44px_-12px_rgba(22,70,102,0.2)]">
+      <div className="relative -ml-[6%] sm:-ml-6 z-10 rounded-[1.25rem] sm:rounded-[1.85rem] p-3.5 sm:p-4.5 flex flex-col justify-center transition-[background,border-color,box-shadow] duration-300 ease-out border border-white/90 group-hover:border-white overflow-hidden shrink-0 w-[58%] sm:w-[222px] min-h-[248px] sm:min-h-[308px] h-auto bg-gradient-to-br from-white/92 via-white/84 to-[#eef6fb]/88 group-hover:from-white/97 group-hover:via-white/92 group-hover:to-[#f3faff]/94 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.98),inset_0_-1px_2px_rgba(22,70,102,0.04),0_18px_36px_-10px_rgba(15,43,62,0.12)] group-hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_22px_44px_-12px_rgba(22,70,102,0.2)]">
         {/* Prismatic Glass Light Sheen Sweep Overlay on Hover */}
         <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-hidden rounded-[1.5rem] sm:rounded-[1.85rem]">
           <div
@@ -183,10 +180,10 @@ export function TactileCategoryCard({
                   <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#164666] transition-colors duration-300 group-hover:text-[#1b628b]" />
                 </div>
 
-                <h3 className="font-heading text-[16px] sm:text-[17.5px] font-medium text-[#091e2f] tracking-[-0.02em] leading-snug line-clamp-1 group-hover:text-[#164666] transition-colors duration-200 inline-flex items-center gap-1 max-w-full">
-                  <span className="truncate">{title}</span>
+                <h3 className="font-heading text-[15px] sm:text-[16px] font-medium text-[#091e2f] tracking-[-0.02em] leading-snug group-hover:text-[#164666] transition-colors duration-200 inline-flex items-start gap-1 max-w-full">
+                  <span>{title}</span>
                   {categoryHref && (
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#164666]/75 shrink-0 transition-transform group-hover/cat:translate-x-0.5 group-hover/cat:-translate-y-0.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 text-[#164666]/75 shrink-0 transition-transform group-hover/cat:translate-x-0.5 group-hover/cat:-translate-y-0.5" />
                   )}
                 </h3>
               </>
@@ -202,41 +199,57 @@ export function TactileCategoryCard({
 
           {/* Subtitle / Tag (if provided) */}
           {tag && (
-            <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-[#1b628b] mt-0.5 truncate">
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-[#1b628b] mt-0.5 leading-snug">
               {tag}
             </p>
           )}
 
-          {/* Bullet Items with Leaf */}
+          {/* Bullet Items with Leaf (capped at 4 for clean card alignment) */}
           <ul className="mt-1.5 sm:mt-2.5 space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-[#1e293b] font-medium flex flex-col justify-start">
-            {items.map((item, idx) => {
+            {items.slice(0, 4).map((item, idx) => {
               const itemHref = itemLinks?.[item];
               return (
                 <li
                   key={idx}
-                  className="flex items-center gap-1.5 leading-tight transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="flex items-start gap-1.5 leading-snug transition-transform duration-200 group-hover:translate-x-0.5"
                 >
                   {itemHref ? (
                     <Link
                       href={itemHref}
-                      className="inline-flex items-center gap-1.5 min-w-0 max-w-full text-[#1e293b] hover:text-[#164666] transition-colors group/item"
+                      className="inline-flex items-start gap-1.5 min-w-0 max-w-full text-[#1e293b] hover:text-[#164666] transition-colors group/item"
                     >
-                      <LeafBullet />
-                      <span className="truncate group-hover/item:underline underline-offset-2">
+                      <span className="mt-[2px] shrink-0">
+                        <LeafBullet />
+                      </span>
+                      <span className="group-hover/item:underline underline-offset-2 leading-snug">
                         {item}
                       </span>
-                      <ArrowUpRight className="w-3 h-3 text-[#164666] opacity-0 -translate-x-0.5 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-[opacity,transform] duration-200 shrink-0" />
+                      <ArrowUpRight className="w-3 h-3 mt-[2px] text-[#164666] opacity-0 -translate-x-0.5 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-[opacity,transform] duration-200 shrink-0" />
                     </Link>
                   ) : (
                     <>
-                      <LeafBullet />
-                      <span className="truncate">{item}</span>
+                      <span className="mt-[2px] shrink-0">
+                        <LeafBullet />
+                      </span>
+                      <span className="leading-snug">{item}</span>
                     </>
                   )}
                 </li>
               );
             })}
           </ul>
+
+          {items.length > 4 && (
+            <Link
+              href={categoryHref || "/products"}
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#164666] hover:text-[#091e2f] transition-colors group/more"
+            >
+              <span className="group-hover/more:underline underline-offset-2">
+                More +
+              </span>
+              <ArrowUpRight className="w-3 h-3 transition-transform group-hover/more:translate-x-0.5 group-hover/more:-translate-y-0.5" />
+            </Link>
+          )}
         </div>
       </div>
     </div>

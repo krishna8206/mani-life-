@@ -23,20 +23,20 @@ export const navigationLinks: NavItem[] = [
     href: "/services",
     children: [
       {
-        label: "Custom Formulation (ODM)",
-        href: "/services/custom-formulation",
-      },
-      {
-        label: "Private Label Manufacturing (OEM)",
+        label: "Private Label",
         href: "/services/private-label",
       },
       {
-        label: "Contract & Third-Party Manufacturing",
+        label: "Contract Manufacturing",
         href: "/services/contract-manufacturing",
       },
       {
-        label: "Packaging Design & Sourcing",
-        href: "/services/packaging-solutions",
+        label: "Custom Formulations",
+        href: "/services/custom-formulation",
+      },
+      {
+        label: "End-to-End Brand Launch",
+        href: "/services/end-to-end-brand-launch",
       },
       {
         label: "Overview of Solutions",

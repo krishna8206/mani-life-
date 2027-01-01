@@ -22,7 +22,6 @@ export interface QualityTracePipelineProps {
 }
 
 export function QualityTracePipeline({
-  eyebrow = "Uncompromising Standards",
   title = "Our Commitment to",
   highlight = "Quality",
   description = "At Mani Lifestyle, quality is not just a goal; it is the foundation of everything we do. From the meticulous sourcing of raw materials to the final packaging, each stage of production is subjected to stringent quality control checks.",
@@ -88,16 +87,16 @@ export function QualityTracePipeline({
   }, []);
 
   return (
-    <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+    <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
       {/* --- LEFT: ATELIER LABORATORY IMAGE WITH OPTICAL SCROLL PARALLAX --- */}
-      <div className="lg:col-span-5 flex">
+      <div className="lg:col-span-5">
         <div
-          className={`relative w-full h-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`relative w-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.97]"
           }`}
         >
           {/* Outer Luxury Shadow & Border Shell */}
-          <div className="relative h-[340px] sm:h-[400px] lg:h-full lg:min-h-[520px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-white shadow-2xl shadow-sky-950/15 group">
+          <div className="relative h-[300px] sm:h-[360px] lg:h-[430px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-white shadow-xl shadow-sky-950/10 group">
             {/* Parallax Inner Container */}
             <div
               className="relative w-full h-full scale-[1.08] transition-transform duration-100 ease-out will-change-transform"
@@ -122,18 +121,10 @@ export function QualityTracePipeline({
       {/* --- RIGHT: 3-STEP QUALITY ASSURANCE TIMELINE WITH ANIMATED TRACER --- */}
       <div className="lg:col-span-7">
         <div
-          className={`space-y-4 transition-all duration-700 ease-out ${
+          className={`space-y-3 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* Micro-Header */}
-          <div className="flex items-center gap-2.5">
-            <span className="w-8 h-[1.5px] bg-[#164666]" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#164666]">
-              {eyebrow}
-            </span>
-          </div>
-
           {/* Section Title */}
           <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
             {title}{" "}
@@ -142,16 +133,16 @@ export function QualityTracePipeline({
             </span>
           </h2>
 
-          <div className="w-12 h-px bg-slate-300 mt-3 mb-3" />
+          <div className="w-12 h-px bg-slate-300 mt-2 mb-2" />
 
           <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed max-w-xl font-normal">
             {description}
           </p>
 
           {/* 3 Step Interactive Process Pipeline */}
-          <div className="relative pt-3 space-y-4">
-            {/* Vertical Animated Luminous Connecting Tracer Line */}
-            <div className="absolute left-[23px] top-6 bottom-6 w-0.5 bg-slate-200 pointer-events-none">
+          <div className="relative pt-2 space-y-3">
+            {/* Vertical Animated Luminous Connecting Tracer Line (Centered on Step Pill) */}
+            <div className="absolute left-[31px] sm:left-[33px] top-6 bottom-6 w-0.5 bg-slate-200 pointer-events-none">
               <div
                 className="w-full bg-gradient-to-b from-[#164666] via-[#1b628b] to-sky-400 transition-all duration-700 ease-out rounded-full shadow-sm"
                 style={{
@@ -167,7 +158,7 @@ export function QualityTracePipeline({
               return (
                 <div
                   key={pillar.step}
-                  className={`group relative flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl border transition-all duration-500 cursor-pointer ${
+                  className={`group relative flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border transition-all duration-500 cursor-pointer ${
                     isCurrentOrPast
                       ? "bg-white border-[#b8ddf4] shadow-md shadow-sky-950/5 -translate-y-0.5"
                       : "bg-white/70 border-slate-200/80 hover:bg-white hover:border-[#1b628b]/40"
@@ -179,7 +170,7 @@ export function QualityTracePipeline({
                 >
                   {/* Step Pill */}
                   <div
-                    className={`relative z-10 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs font-serif shrink-0 mt-0.5 transition-all duration-500 shadow-xs ${
+                    className={`relative z-10 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs font-mono shrink-0 mt-0.5 transition-all duration-500 shadow-xs ${
                       isCurrentOrPast
                         ? "bg-[#164666] text-white border-2 border-white shadow-md shadow-[#164666]/30 scale-105"
                         : "bg-[#f0f7fb] text-[#164666] border border-[#d2e7f5] group-hover:bg-[#164666] group-hover:text-white"

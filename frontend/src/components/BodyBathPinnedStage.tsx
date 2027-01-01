@@ -18,13 +18,31 @@ function getFramePath(index: number): string {
   return `/frames/body-bath/frame_${num}.webp`;
 }
 
+interface BodyBathData {
+  heading?: string;
+  highlight?: string;
+  stageDescriptions?: string[];
+  ctaText?: string;
+  complianceText?: string;
+}
+
 interface BodyBathPinnedStageProps {
   onOpenQuote: (categoryName?: string) => void;
+  data?: BodyBathData;
 }
 
 export default function BodyBathPinnedStage({
   onOpenQuote,
+  data,
 }: BodyBathPinnedStageProps) {
+  const heading = data?.heading || "From Cleanroom Stock to";
+  const highlight = data?.highlight || "Your Signature Line.";
+  const descriptions =
+    data?.stageDescriptions && data.stageDescriptions.length > 0
+      ? data.stageDescriptions
+      : STAGE_DESCRIPTIONS;
+  const ctaText = data?.ctaText || "Launch Body & Bath Line";
+  const complianceText = data?.complianceText || "ISO 22716 & WHO-GMP";
   const [stageIdx, setStageIdx] = useState(0);
   const [firstFrameReady, setFirstFrameReady] = useState(false);
 
@@ -276,7 +294,7 @@ export default function BodyBathPinnedStage({
     <section
       id="body-bath-gsap-stage"
       ref={sectionRef}
-      className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-white border-b border-slate-200/80 overflow-hidden flex items-center py-20 lg:py-0"
+      className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-white border-b border-slate-200/80 overflow-hidden flex items-center py-12 lg:py-0"
     >
       <div className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -301,20 +319,13 @@ export default function BodyBathPinnedStage({
 
           {/* RIGHT: Clean Aligned Editorial Copy & CTA */}
           <div className="lg:col-span-5 flex flex-col items-start text-left gap-5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#164666] leading-none">
-                Body &amp; Bath • Blank to Branded
-              </span>
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.14]">
-              From Cleanroom Stock to{" "}
-              <span className="text-[#164666]">Your Signature Line.</span>
+              {heading}{" "}
+              <span className="text-[#164666]">{highlight}</span>
             </h2>
 
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md min-h-[3rem]">
-              {STAGE_DESCRIPTIONS[stageIdx]}
+              {descriptions[stageIdx] || descriptions[0]}
             </p>
 
             {/* Properly Aligned CTA + ISO Row (No Capsules, No Star Icon) */}
@@ -324,13 +335,13 @@ export default function BodyBathPinnedStage({
                 onClick={() => onOpenQuote("Body & Bath Quartet Line")}
                 className="px-7 py-3.5 rounded-full bg-[#164666] hover:bg-[#10364f] text-white text-xs sm:text-sm font-medium shadow-lg shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.99] inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>Launch Body &amp; Bath Line</span>
+                <span>{ctaText}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <div className="inline-flex items-center gap-2 text-xs text-slate-600 font-medium pl-1 border-l border-slate-200">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 ml-3" />
-                <span>ISO 22716 &amp; WHO-GMP</span>
+                <span>{complianceText}</span>
               </div>
             </div>
           </div>

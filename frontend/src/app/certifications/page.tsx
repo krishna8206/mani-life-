@@ -199,7 +199,7 @@ export default function CertificationsPage() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white font-sans antialiased">
       {/* 1. HERO SECTION: 12-Column Editorial + Interactive 3D Fanned Certificate Deck */}
-      <section className="relative w-full py-10 sm:py-12 lg:py-14 bg-gradient-to-b from-[#f0f7fb] via-[#f4f9fc] to-[#edf5fa] border-b border-slate-200 overflow-hidden">
+      <section className="relative w-full pt-22 pb-10 sm:pt-24 lg:pt-24 lg:pb-12 bg-gradient-to-b from-[#f0f7fb] via-[#f4f9fc] to-[#edf5fa] border-b border-slate-200 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/3 left-1/4 w-[700px] h-[450px] bg-sky-100/50 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[600px] h-[450px] bg-amber-100/25 rounded-full blur-[130px] pointer-events-none" />
@@ -208,14 +208,6 @@ export default function CertificationsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* LEFT COLUMN (Col 6): Editorial Authority & Compliance Actions */}
             <div className="lg:col-span-6 space-y-4">
-              {/* Editorial Left-Rule Eyebrow */}
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] font-semibold text-[#164666]">
-                  {cms.hero.kicker}
-                </span>
-              </div>
-
               {/* Authoritative Luxury Editorial Heading */}
               <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.12]">
                 {cms.hero.headlinePart1}
@@ -429,7 +421,7 @@ export default function CertificationsPage() {
       </section>
 
       {/* 2. CERTIFICATIONS DISPLAY SECTION WITH PREMIUM STAGGERED SCROLL REVEALS */}
-      <section className="relative py-18 sm:py-22 lg:py-26 bg-gradient-to-b from-[#e8f3fb] via-[#f2f7fc] to-[#e6f1f9] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-gradient-to-b from-[#e8f3fb] via-[#f2f7fc] to-[#e6f1f9] border-b border-slate-200/80 overflow-hidden">
         {/* Pro-Level Luminous Glowing Cloud Light Spheres */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-sky-200/60 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[400px] bg-white/90 rounded-full blur-[110px] pointer-events-none" />
@@ -438,14 +430,7 @@ export default function CertificationsPage() {
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50/80 border border-sky-200/80 mb-3 shadow-2xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#164666]" />
-              <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#164666]">
-                {cms.certificationsSection.eyebrow}
-              </span>
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-heading font-medium text-[#091e2f] tracking-[-0.025em] leading-[1.18]">
               {cms.certificationsSection.title}{" "}
               <span className="font-heading font-semibold text-[#164666]">
@@ -467,7 +452,7 @@ export default function CertificationsPage() {
               cms.certificationsSection.items.length <= 4
                 ? "lg:grid-cols-4 max-w-6xl"
                 : "lg:grid-cols-5 max-w-[1360px]"
-            } gap-3.5 sm:gap-4 lg:gap-4 xl:gap-4.5 mx-auto mb-14 sm:mb-16`}
+            } gap-3.5 sm:gap-4 lg:gap-4 xl:gap-4.5 mx-auto mb-8 sm:mb-10`}
           >
             {isCmsLoaded
               ? cms.certificationsSection.items.map((cert: any, idx) => (
@@ -522,7 +507,7 @@ export default function CertificationsPage() {
       </section>
 
       {/* 3. OUR COMMITMENT TO QUALITY WITH INTERACTIVE PROCESS TRACE & LAB PARALLAX */}
-      <section className="relative py-18 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section className="relative py-9 sm:py-10 lg:py-12 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 

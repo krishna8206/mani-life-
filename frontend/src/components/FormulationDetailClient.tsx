@@ -38,13 +38,82 @@ export default function FormulationDetailClient({
 
   React.useEffect(() => {
     let isMounted = true;
-    fetch(`${API_BASE_URL}/api/products/${formulation.slug}`, { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error('Product not in live db');
-        return res.json();
-      })
-      .then((live) => {
-        if (!isMounted || !live) return;
+    Promise.all([
+      fetch(`${API_BASE_URL}/api/product-range-page`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`${API_BASE_URL}/api/home`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`${API_BASE_URL}/api/products/${formulation.slug}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ])
+      .then(([rangeData, homeData, live]) => {
+        if (!isMounted) return;
+
+        // Check Product Range (Personal Care / Skin Care) sub-category detail override first
+        const rangeCards = [
+          ...(rangeData?.personalCareSection?.cards || []),
+          ...(rangeData?.skinCareSection?.categories || []),
+        ];
+        const rangeCard = rangeCards.find(
+          (c: any) =>
+            c.categorySlug === catSlug ||
+            c.id === catSlug ||
+            (catSlug === "body-bath-wellness" && c.id === "essential-oil")
+        );
+        const rangeSubItem = (rangeCard?.detailPage?.productRange?.items || []).find(
+          (it: any) => it.slug === formulation.slug
+        );
+
+        // Check Home 9. Products sub-category detail override next
+        const homeCat = (homeData?.categoriesSection?.items || []).find(
+          (c: any) =>
+            c.slug === catSlug ||
+            (catSlug === "skin-cream" && /skin cream/i.test(c.name || ""))
+        );
+        const homeSubItem = (homeCat?.detailPage?.productRange?.items || []).find(
+          (it: any) => it.slug === formulation.slug
+        );
+        const subItem = rangeSubItem?.detail ? rangeSubItem : homeSubItem;
+        const hd = subItem?.detail;
+        if (hd && (hd.headline || hd.overviewParagraphs?.length || hd.keyActives?.length)) {
+          setData((prev) => ({
+            ...prev,
+            name: subItem.name || prev.name,
+            headline: hd.headline || prev.headline,
+            titleLine1: hd.titleLine1 || prev.titleLine1,
+            titleLine2: hd.titleLine2 || prev.titleLine2,
+            tagline: hd.tagline || prev.tagline,
+            image: hd.image || prev.image,
+            imageAlt: hd.imageAlt || prev.imageAlt,
+            format: hd.format || prev.format,
+            pH: hd.pH || prev.pH,
+            overviewParagraphs: hd.overviewParagraphs?.length ? hd.overviewParagraphs : prev.overviewParagraphs,
+            keyActives: hd.keyActives?.length ? hd.keyActives : prev.keyActives,
+            skinTypes: hd.skinTypes?.length ? hd.skinTypes : prev.skinTypes,
+            packagingOptions: hd.packagingOptions?.length ? hd.packagingOptions : prev.packagingOptions,
+            whyChoosePoints: hd.whyChoosePoints?.length
+              ? hd.whyChoosePoints.map((pt: any) =>
+                  typeof pt === "string"
+                    ? { title: pt, description: "" }
+                    : { title: pt?.title || "", description: pt?.description || "" }
+                )
+              : prev.whyChoosePoints,
+            whyChooseHeading: hd.whyChooseHeading,
+            primaryCtaText: hd.primaryCtaText,
+            phoneCtaText: hd.phoneCtaText,
+            phone: hd.phone,
+            inquireBtnText: hd.inquireBtnText,
+            backBtnText: hd.backBtnText,
+            expandHeadline: hd.expandHeadline || prev.expandHeadline,
+            expandParagraphs: hd.expandParagraphs?.length ? hd.expandParagraphs : prev.expandParagraphs,
+          }));
+          return;
+        }
+
+        if (!live) return;
         setData((prev) => ({
           ...prev,
           name: live.name || prev.name,
@@ -131,33 +200,25 @@ export default function FormulationDetailClient({
       {/* ======================================================== */}
       {/* 1. MAIN FORMULATION SHOWCASE (Matching Image 1)         */}
       {/* ======================================================== */}
-      <section className="py-14 sm:py-18 lg:py-20 bg-white border-b border-slate-200/80">
+      <section className="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Product Studio Mockup Photo */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden bg-slate-50 border border-slate-200/90 shadow-xl group">
-                <div className="relative w-full overflow-hidden bg-gradient-to-br from-slate-100 via-slate-50 to-sky-50/40">
+              <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-md group">
+                <div className="relative w-full aspect-[4/4.3] overflow-hidden bg-white">
                   {isCmsLoaded ? (
                     <Image
                       src={data.image}
                       alt={data.imageAlt}
-                      width={1000}
-                      height={1000}
+                      fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                      className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                       priority
                     />
                   ) : (
-                    <div className="w-full aspect-square bg-slate-200/60 animate-pulse" />
+                    <div className="w-full h-full bg-slate-100 animate-pulse" />
                   )}
-                  {/* Floating Badges */}
-                  <div className="absolute top-4 left-4 max-w-[calc(100%-2rem)] truncate px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-semibold text-[#164666] border border-slate-200 shadow-xs">
-                    {data.cleanroomBadge || "Ahmedabad Cleanroom Compounding"}
-                  </div>
-                  <div className="absolute bottom-4 right-4 max-w-[calc(100%-2rem)] truncate px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-semibold text-emerald-700 border border-emerald-200 shadow-xs">
-                    {data.moqBadge || "Flexible Low MOQ"}
-                  </div>
                 </div>
               </div>
             </div>
@@ -165,14 +226,6 @@ export default function FormulationDetailClient({
             {/* Right Column: Detailed Manufacturing Narrative */}
             <div className="lg:col-span-7 space-y-5">
               <div>
-                {/* Brand Micro-header */}
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                    {data.eyebrow || "Certified Cosmetics Manufacturer • Ahmedabad, India"}
-                  </span>
-                </div>
-
                 <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-heading font-medium text-[#0f172a] leading-[1.16] tracking-[-0.025em]">
                   {data.titleLine1 || (data.headline ? data.headline.replace(/ Manufacturer.*/, "") : data.name)}{" "}
                   <span className="font-heading font-semibold text-[#1b628b]">
@@ -225,14 +278,14 @@ export default function FormulationDetailClient({
                   className="px-6 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center gap-2 shadow-md shadow-[#164666]/20 transition-all hover:scale-[1.02] cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Request Custom Formulation Quote</span>
+                  <span>{(data as any).primaryCtaText || "Request Custom Formulation Quote"}</span>
                 </button>
                 <a
-                  href="tel:+919724681096"
+                  href={`tel:${((data as any).phone || "+919724681096").replace(/[^0-9+]/g, "")}`}
                   className="px-5 py-3.5 bg-white hover:bg-slate-50 text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-[#c8d9e6] hover:border-[#164666] transition-all shadow-xs flex items-center gap-2"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#164666]" />
-                  <span>Call: +91 97246 81096</span>
+                  <span>{(data as any).phoneCtaText || "Call: +91 97246 81096"}</span>
                 </a>
               </div>
             </div>
@@ -243,22 +296,20 @@ export default function FormulationDetailClient({
       {/* ======================================================== */}
       {/* 2. WHY CHOOSE MANI LIFESTYLE (Matching Image 2)         */}
       {/* ======================================================== */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-sky-50/30 to-white border-b border-slate-200/80">
+      <section className="py-10 sm:py-12 lg:py-14 bg-gradient-to-b from-white via-sky-50/30 to-white border-b border-slate-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                Indian Manufacturing Excellence
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
             <h2 className="text-2xl sm:text-3xl lg:text-[2.3rem] font-heading font-medium text-[#0f172a] leading-[1.18] tracking-[-0.02em] uppercase">
-              WHY CHOOSE MANI LIFESTYLE AS YOUR{" "}
-              <span className="font-heading font-semibold text-[#1b628b]">
-                {data.name.toUpperCase()} MANUFACTURER?
-              </span>
+              {(data as any).whyChooseHeading ? (
+                (data as any).whyChooseHeading
+              ) : (
+                <>
+                  WHY CHOOSE MANI LIFESTYLE AS YOUR{" "}
+                  <span className="font-heading font-semibold text-[#1b628b]">
+                    {data.name.toUpperCase()} MANUFACTURER?
+                  </span>
+                </>
+              )}
             </h2>
 
             {/* Accent Underline */}
@@ -306,14 +357,14 @@ export default function FormulationDetailClient({
                 onClick={() => setIsQuoteOpen(true)}
                 className="px-6 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg shadow-md transition-all hover:scale-[1.02] cursor-pointer"
               >
-                Inquire Formulation & Samples
+                {(data as any).inquireBtnText || "Inquire Formulation & Samples"}
               </button>
               <Link
                 href={`/products/${catSlug}`}
                 className="px-5 py-3.5 bg-white hover:bg-slate-50 text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-[#c8d9e6] hover:border-[#164666] transition-all shadow-xs flex items-center gap-1.5"
               >
                 <ChevronLeft className="w-4 h-4 text-[#164666]" />
-                <span>Back to {data.categoryTitle} Range</span>
+                <span>{(data as any).backBtnText || `Back to ${data.categoryTitle} Range`}</span>
               </Link>
             </div>
           </div>
@@ -324,9 +375,9 @@ export default function FormulationDetailClient({
       {/* 4. EXPLORE OTHER FORMULATIONS IN THIS CATEGORY           */}
       {/* ======================================================== */}
       {relatedFormulations.length > 0 && (
-        <section className="py-16 bg-slate-50 border-b border-slate-200/80">
+        <section className="py-10 sm:py-12 bg-slate-50 border-b border-slate-200/80">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
               <div>
                 <span className="text-xs uppercase tracking-wider text-[#4a728e] font-semibold">
                   Recommended in {formulation.categoryTitle}

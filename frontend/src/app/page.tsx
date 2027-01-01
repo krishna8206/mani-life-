@@ -190,7 +190,7 @@ const fallbackCategories = [
     description: "Velvety ceramide barrier creams, ultra-sheer gel hydrators, brightening day soufflés, and restorative night balms.",
     tags: ["Ceramides 1,3,6", "Cica Extract", "Matrixyl Peptides", "Squalane"],
     moq: "Flexible Low MOQ",
-    slug: "suncare-moisturizers",
+    slug: "skin-cream",
     image: "/images/categories/cat-skin-cream.jpg",
   },
   {
@@ -425,29 +425,25 @@ export default function HomePage() {
         heroPrimaryCta={heroPrimaryCta}
         heroSecondaryCta={heroSecondaryCta}
         heroHighlights={heroHighlights}
+        trioData={cmsData?.haircareTrioSection}
         onOpenQuote={handleOpenQuote}
       />
 
       {/* 1.25. SINGLE UNIFIED GSAP PINNED STAGE — Body & Bath Color Transformation (v4) */}
-      <BodyBathPinnedStage onOpenQuote={handleOpenQuote} />
+      <BodyBathPinnedStage
+        onOpenQuote={handleOpenQuote}
+        data={cmsData?.bodyBathSection}
+      />
 
       {/* 1.5. HERO PRODUCT CATEGORIES (Spatial Formulary Architectural Stage) */}
       <SpatialFormularyStageShowcase onOpenQuote={handleOpenQuote} data={cmsData?.spatialStage} />
 
       {/* 2. REASONS TO TRUST MANI LIFESTYLE (The Mani Advantage) */}
-      <section id="capabilities" className="relative py-18 sm:py-20 lg:py-24 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section id="capabilities" className="relative py-12 sm:py-14 lg:py-16 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {trustHeader.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {trustHeader.title}
             </h2>
@@ -465,9 +461,8 @@ export default function HomePage() {
             {trustReasons.map((reason: any) => {
               const IconComp = iconMap[reason.icon] || Sparkles;
               return (
-                <Link
+                <div
                   key={reason.id || reason.num}
-                  href={reason.link || "/services"}
                   className="group relative bg-white rounded-2xl p-7 sm:p-8 border border-slate-200/90 hover:border-[#1b628b]/40 shadow-xs hover:shadow-lg hover:shadow-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col items-center text-center"
                 >
                   <div className="w-14 h-14 rounded-2xl bg-[#f0f7fb] border border-[#d9ecf7] text-[#164666] flex items-center justify-center group-hover:bg-[#164666] group-hover:border-[#164666] group-hover:text-white group-hover:scale-105 group-hover:shadow-md transition-all duration-300 mb-5">
@@ -481,7 +476,7 @@ export default function HomePage() {
                   <p className="text-[13px] sm:text-[13.5px] text-slate-500 leading-relaxed font-normal flex-1">
                     {reason.desc}
                   </p>
-                </Link>
+                </div>
               );
             })}
           </ScrollRevealStagger>
@@ -489,7 +484,7 @@ export default function HomePage() {
       </section>
 
       {/* 2.2 CERTIFIED FOR QUALITY AND RELIABILITY (1:1 Reference Target Design with Glowing Cloud Atmospheric Background) */}
-      <section id="certifications" className="relative py-18 sm:py-22 lg:py-26 bg-gradient-to-b from-[#e8f3fb] via-[#f2f7fc] to-[#e6f1f9] border-b border-slate-200/80 overflow-hidden">
+      <section id="certifications" className="relative py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#e8f3fb] via-[#f2f7fc] to-[#e6f1f9] border-b border-slate-200/80 overflow-hidden">
         {/* Pro-Level Luminous Glowing Cloud Light Spheres */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-sky-200/60 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[400px] bg-white/90 rounded-full blur-[110px] pointer-events-none" />
@@ -532,15 +527,7 @@ export default function HomePage() {
         </svg>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {certificationsHeader.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-9">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {certificationsHeader.title}
             </h2>
@@ -588,19 +575,11 @@ export default function HomePage() {
       </section>
 
       {/* 2.5 OUR SERVICES SECTION */}
-      <section id="services" className="relative pt-16 sm:pt-20 lg:pt-24 pb-20 sm:pb-24 lg:pb-28 bg-gradient-to-b from-[#fbfdfd] via-[#f7fafc] to-[#edf6fa] overflow-hidden">
+      <section id="services" className="relative py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#fbfdfd] via-[#f7fafc] to-[#edf6fa] overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="flex items-center justify-center gap-3 mb-2.5">
-              <span className="w-12 h-[1px] bg-slate-400" />
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {servicesHeader.eyebrow}
-              </span>
-              <span className="w-12 h-[1px] bg-slate-400" />
-            </div>
-
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-heading font-medium text-[#091e2f] leading-[1.16] tracking-[-0.025em] mb-3">
               {servicesHeader.title}
             </h2>
@@ -658,25 +637,18 @@ export default function HomePage() {
       <ProcessJourneyShowcase
         header={processHeader}
         steps={processSteps}
+        ctaText={cmsData?.processSection?.ctaText}
         onOpenQuote={handleOpenQuote}
       />
 
       {/* 3. PRODUCT CATEGORIES IN YOUR BRAND */}
-      <section id="categories" className="relative pt-6 sm:pt-8 lg:pt-10 pb-6 sm:pb-8 lg:pb-10 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section id="categories" className="relative py-10 sm:py-12 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         <div className="absolute top-10 right-0 w-96 h-96 bg-[#164666]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 left-0 w-96 h-96 bg-sky-200/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14">
           {/* Section Header */}
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {categoriesHeader.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {categoriesHeader.title}
             </h2>
@@ -879,7 +851,11 @@ export default function HomePage() {
                 {/* Category 04: Skin Cream (Details Left, Image Right) */}
                 {coreCategories[3] && (
                   <Link
-                    href={`/products/${coreCategories[3].slug || "suncare-moisturizers"}`}
+                    href={`/products/${
+                      coreCategories[3].slug && coreCategories[3].slug !== "suncare-moisturizers"
+                        ? coreCategories[3].slug
+                        : "skin-cream"
+                    }`}
                     className="group relative bg-[#fbf9f6] rounded-xl sm:rounded-2xl border border-slate-200/90 hover:border-[#164666] shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col sm:flex-row flex-1"
                   >
                     <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 order-2 sm:order-1">
@@ -1058,19 +1034,11 @@ export default function HomePage() {
       </section>
 
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
-      <section id="faqs" className="relative pt-6 sm:pt-8 lg:pt-10 pb-14 sm:pb-16 lg:pb-20 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section id="faqs" className="relative py-10 sm:py-12 lg:py-14 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-                {faqsHeader.eyebrow}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            </div>
-
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
               {faqsHeader.title}
             </h2>

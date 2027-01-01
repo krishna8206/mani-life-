@@ -420,9 +420,11 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
       const slug = pathname.replace('/api/categories/', '');
 
       if (method === 'GET') {
-        const category = await Category.findOne({
-          $or: [{ slug }, { aliases: slug }, { id: slug }],
-        });
+        const category =
+          (await Category.findOne({ slug })) ||
+          (await Category.findOne({
+            $or: [{ aliases: slug }, { id: slug }],
+          }));
 
         if (!category) {
           return sendJson(res, 404, { error: `Category '${slug}' not found in MongoDB` });

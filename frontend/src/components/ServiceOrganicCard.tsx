@@ -13,6 +13,7 @@ interface ServiceOrganicCardProps {
     desc: string;
     image?: string;
     link?: string;
+    tags?: string[];
   };
   preset: {
     cardRadius: string;
@@ -57,7 +58,10 @@ export function ServiceOrganicCard({
   const [sheenActive, setSheenActive] = useState(false);
 
   const detailHref = resolveServiceHref(service);
-  const tags = serviceFeatureTags[index % 4] || ["Certified Quality", "Custom Specs", "Prompt Delivery"];
+  const tags =
+    service.tags && service.tags.length > 0
+      ? service.tags
+      : serviceFeatureTags[index % 4] || ["Certified Quality", "Custom Specs", "Prompt Delivery"];
 
   // Ultra-smooth 3D cursor tracking tilt
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -230,17 +234,9 @@ export function ServiceOrganicCard({
         {/* ========================================================= */}
         <div
           style={{ transform: "translateZ(24px)" }}
-          className="px-4 sm:px-5 -mt-2.5 sm:-mt-3 pt-1 pb-1 flex-1 flex flex-col justify-between relative z-20"
+          className="px-4 sm:px-5 -mt-2.5 sm:-mt-3 pt-2 pb-1 flex-1 flex flex-col justify-between relative z-20"
         >
           <div>
-            {/* Service Step Eyebrow Indicator */}
-            <div className="flex items-center gap-1.5 mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#1b628b]" />
-              <span className="font-mono text-[9.5px] font-bold text-[#1b628b] tracking-[0.2em] uppercase">
-                0{index + 1} &bull; CORE CAPABILITY
-              </span>
-            </div>
-
             <h3 className="text-lg sm:text-[19px] lg:text-[20px] font-sans font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors leading-snug tracking-[-0.01em] mb-1">
               <Link href={detailHref}>{service.title}</Link>
             </h3>

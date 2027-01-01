@@ -23,6 +23,11 @@ interface HorizontalContactBottleStageProps {
     buttonText?: string;
     phone?: string;
     whatsappText?: string;
+    bottleEyebrow?: string;
+    bottleTitle?: string;
+    bottleSubtitle?: string;
+    campusLabel?: string;
+    gmpBadge?: string;
   };
 }
 
@@ -95,6 +100,12 @@ export default function HorizontalContactBottleStage({
   const whatsappText =
     ctaBanner?.whatsappText ||
     "Hello ManiLife, I am interested in custom cosmetic formulation and manufacturing.";
+  const bottleEyebrow = ctaBanner?.bottleEyebrow || "MANILIFE® FORMULARY";
+  const bottleTitle = ctaBanner?.bottleTitle || "Contact Us";
+  const bottleSubtitle =
+    ctaBanner?.bottleSubtitle || "Direct Formulation & Cleanroom Manufacturing Campus";
+  const campusLabel = ctaBanner?.campusLabel || "Ahmedabad Cleanroom Campus";
+  const gmpBadge = ctaBanner?.gmpBadge || "ISO 22716 GMP";
 
   return (
     <section className="relative w-full py-8 sm:py-10 lg:py-12 bg-gradient-to-b from-[#f8fafc] via-[#fbfaf8] to-[#f4f2ee] border-b border-slate-200/80 overflow-hidden select-none">
@@ -115,14 +126,6 @@ export default function HorizontalContactBottleStage({
         {/* SECTION HEADER                                                */}
         {/* ------------------------------------------------------------- */}
         <div className="text-center max-w-3xl mx-auto mb-2 sm:mb-3">
-          <div className="flex items-center justify-center gap-2.5 mb-3">
-            <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#4a728e]">
-              {ctaBanner?.eyebrow || "READY TO FORMULATE YOUR NEXT BESTSELLING LINE?"}
-            </span>
-            <span className="w-8 h-[1.5px] bg-[#4a728e]" />
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
             {ctaBanner?.heading || "Schedule a Direct Consultation With Our Senior Team."}
           </h2>
@@ -169,13 +172,13 @@ export default function HorizontalContactBottleStage({
             {/* Mobile-readable label summary (SVG text scales down on <640px) */}
             <div className="sm:hidden text-center mb-3 px-2 space-y-1">
               <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#164666]">
-                MANILIFE&reg; FORMULARY
+                {bottleEyebrow}
               </div>
               <div className="text-base font-sans font-semibold text-[#0f172a]">
-                Direct Formulation &amp; Cleanroom Campus
+                {bottleSubtitle}
               </div>
               <div className="text-[11px] text-slate-600 font-medium">
-                Ahmedabad Cleanroom Campus &bull; +91 97246 81096 &bull; ISO 22716 GMP
+                {campusLabel} &bull; {phone} &bull; {gmpBadge}
               </div>
             </div>
 
@@ -582,7 +585,7 @@ export default function HorizontalContactBottleStage({
                 letterSpacing="4.5px"
                 fill="#b85872"
               >
-                MANILIFE® FORMULARY
+                {bottleEyebrow}
               </text>
 
               {/* 3.2 MASTER HEADLINE: "Contact Us" WITH TEXTURE & SHIMMER */}
@@ -599,7 +602,7 @@ export default function HorizontalContactBottleStage({
                   fill="#ffffff"
                   opacity="0.95"
                 >
-                  Contact Us
+                  {bottleTitle}
                 </text>
 
                 {/* Layer 2: Deep micro-stipple foil texture base */}
@@ -613,7 +616,7 @@ export default function HorizontalContactBottleStage({
                   letterSpacing="1.2px"
                   fill="url(#foilMicroStipple)"
                 >
-                  Contact Us
+                  {bottleTitle}
                 </text>
 
                 {/* Layer 3: Dynamic Animated Foil Shimmer Sweep */}
@@ -628,7 +631,7 @@ export default function HorizontalContactBottleStage({
                   fill="url(#animatedFoilShimmer)"
                   style={{ mixBlendMode: "screen", opacity: isHovered ? 0.98 : 0.88 }}
                 >
-                  Contact Us
+                  {bottleTitle}
                 </text>
               </g>
 
@@ -650,7 +653,7 @@ export default function HorizontalContactBottleStage({
                 letterSpacing="1.2px"
                 fill="#42647e"
               >
-                Direct Formulation & Cleanroom Manufacturing Campus
+                {bottleSubtitle}
               </text>
 
               {/* 3.5 Contact Details & ISO GMP Specifications */}
@@ -664,7 +667,7 @@ export default function HorizontalContactBottleStage({
                 letterSpacing="1.5px"
                 fill="#164666"
               >
-                Ahmedabad Cleanroom Campus  •  +91 97246 81096  •  ISO 22716 GMP
+                {campusLabel}  •  {phone}  •  {gmpBadge}
               </text>
 
               {/* ========================================================= */}
@@ -719,7 +722,7 @@ export default function HorizontalContactBottleStage({
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#164666] to-[#0f344d] hover:from-[#113853] hover:to-[#0a2639] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-[#164666]/20 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <Send className="w-4 h-4 text-emerald-400" />
-              <span>Request Custom Quote & Formulation Samples</span>
+              <span>{ctaBanner?.buttonText || "Request Custom Quote & Formulation Samples"}</span>
             </button>
           )}
 

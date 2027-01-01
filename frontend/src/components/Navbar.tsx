@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   ArrowRight,
+  Download,
   Phone,
   MessageCircle,
 } from "lucide-react";
@@ -20,9 +21,16 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  // Auto-close mobile menu on route navigation without triggering cascading effect renders
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileMenuOpen(false);
+  }
 
   // Track window scroll for desktop transparent vs solid navbar
   useEffect(() => {
@@ -44,11 +52,6 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
-
-  // Auto-close mobile menu on route navigation
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   // Close mobile menu on Escape key press
   useEffect(() => {
@@ -106,7 +109,7 @@ export default function Navbar() {
               >
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-1 px-3 py-2 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.08em] rounded-lg transition-colors whitespace-nowrap ${
+                  className={`flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.08em] rounded-lg transition-colors whitespace-nowrap ${
                     pathname === item.href
                       ? "text-[#164666] bg-sky-50/80 font-bold"
                       : "text-[#1e293b] hover:text-[#164666] hover:bg-white/60"
@@ -151,7 +154,15 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Right Actions */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <a
+              href="/catalog/Mani-Lifestyle-Product-Catalog.pdf"
+              download="Mani-Lifestyle-Product-Catalog.pdf"
+              className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 text-xs font-semibold text-[#164666] bg-white/85 hover:bg-[#f0f7fb] border border-[#164666]/25 hover:border-[#164666]/50 rounded-lg shadow-2xs transition-all hover:scale-[1.02] active:scale-95 whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>Download Catalog</span>
+            </a>
             <button
               onClick={() => setIsQuoteOpen(true)}
               className="inline-flex items-center gap-2 px-3.5 xl:px-5 py-2 xl:py-2.5 text-xs font-semibold bg-[#164666] hover:bg-[#10364f] text-white shadow-md shadow-[#164666]/20 rounded-lg transition-all hover:scale-[1.02] active:scale-95 cursor-pointer whitespace-nowrap"
@@ -288,14 +299,25 @@ export default function Navbar() {
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            {/* Interactive Estimator Link */}
-            <Link
-              href="/quote-estimator"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full block text-center py-2 bg-white text-[#164666] text-xs font-bold rounded-xl border border-sky-200 shadow-2xs hover:bg-sky-50 transition-colors"
-            >
-              Interactive MOQ & Cost Estimator
-            </Link>
+            {/* Interactive Estimator & Download Catalog */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a
+                href="/catalog/Mani-Lifestyle-Product-Catalog.pdf"
+                download="Mani-Lifestyle-Product-Catalog.pdf"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 py-2 px-3 bg-white text-[#164666] text-xs font-bold rounded-xl border border-[#164666]/25 shadow-2xs hover:bg-sky-50 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-[#164666]" />
+                <span>Download Catalog</span>
+              </a>
+              <Link
+                href="/quote-estimator"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center py-2 px-3 bg-white text-[#164666] text-xs font-bold rounded-xl border border-sky-200 shadow-2xs hover:bg-sky-50 transition-colors"
+              >
+                MOQ & Cost Estimator
+              </Link>
+            </div>
 
             {/* Direct Call & WhatsApp Fast Actions */}
             <div className="grid grid-cols-2 gap-2">

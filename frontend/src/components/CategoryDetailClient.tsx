@@ -68,16 +68,89 @@ export default function CategoryDetailClient({
   const [showcase, setShowcase] = useState(fallbackShowcase);
   const [isCmsLoaded, setIsCmsLoaded] = useState(false);
 
-  // Live client-side hydration from MongoDB Atlas
+  // Live client-side hydration from MongoDB Atlas (checking Home Category detailPage first, then /api/categories)
   React.useEffect(() => {
     let isMounted = true;
-    fetch(`${API_BASE_URL}/api/categories/${categoryMeta.slug}`, { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load live category');
-        return res.json();
-      })
-      .then((data) => {
-        if (!isMounted || !data) return;
+    Promise.all([
+      fetch(`${API_BASE_URL}/api/product-range-page`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`${API_BASE_URL}/api/home`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`${API_BASE_URL}/api/categories/${categoryMeta.slug}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ])
+      .then(([rangeData, homeData, data]) => {
+        if (!isMounted) return;
+
+        const rangeCards = [
+          ...(rangeData?.personalCareSection?.cards || []),
+          ...(rangeData?.skinCareSection?.categories || []),
+        ];
+        const rangeCard = rangeCards.find(
+          (c: any) =>
+            c.categorySlug === categoryMeta.slug ||
+            c.id === categoryMeta.slug ||
+            (categoryMeta.slug === "body-bath-wellness" && c.id === "essential-oil")
+        );
+
+        const homeCat = (homeData?.categoriesSection?.items || []).find(
+          (c: any) =>
+            c.slug === categoryMeta.slug ||
+            (categoryMeta.slug === "skin-cream" &&
+              /skin cream/i.test(c.name || ""))
+        );
+        const dp = rangeCard?.detailPage || homeCat?.detailPage;
+        if (dp && (dp.hero?.title || dp.manufacturerSection?.title || dp.productRange?.items?.length)) {
+          setShowcase((prev) => ({
+            ...prev,
+            hero: {
+              title: dp.hero?.title || prev.hero.title,
+              subtitle: dp.hero?.subtitle || prev.hero.subtitle,
+              bgImage: dp.hero?.bgImage || prev.hero.bgImage,
+            },
+            manufacturerSection: {
+              ...prev.manufacturerSection,
+              title: dp.manufacturerSection?.title || prev.manufacturerSection.title,
+              subtitle: dp.manufacturerSection?.subtitle || prev.manufacturerSection.subtitle,
+              image: dp.manufacturerSection?.image || prev.manufacturerSection.image,
+              quickJumpLabel: dp.manufacturerSection?.quickJumpLabel,
+              primaryCtaText: dp.manufacturerSection?.primaryCtaText,
+              phoneCtaText: dp.manufacturerSection?.phoneCtaText,
+              phone: dp.manufacturerSection?.phone,
+              paragraphs:
+                dp.manufacturerSection?.paragraphs?.length > 0
+                  ? dp.manufacturerSection.paragraphs
+                  : prev.manufacturerSection.paragraphs,
+              highlights:
+                dp.manufacturerSection?.highlights?.length > 0
+                  ? dp.manufacturerSection.highlights
+                  : prev.manufacturerSection.highlights,
+            },
+            productRange: {
+              ...prev.productRange,
+              title: dp.productRange?.title || prev.productRange.title,
+              description: dp.productRange?.description || prev.productRange.description,
+              inquiryNote: dp.productRange?.inquiryNote,
+              items:
+                dp.productRange?.items?.length > 0
+                  ? dp.productRange.items
+                  : prev.productRange.items,
+            },
+            bottomCta: dp.bottomCta,
+          }));
+          return;
+        }
+
+        if (!data || (data.slug && data.slug !== categoryMeta.slug)) return;
+        if (
+          categoryMeta.slug === "suncare-moisturizers" &&
+          data.hero?.title === "Skin Cream"
+        ) {
+          return;
+        }
         setShowcase((prev) => ({
           ...prev,
           slug: data.slug || prev.slug,
@@ -106,22 +179,33 @@ export default function CategoryDetailClient({
             ...prev.productRange,
             title: data.productRange?.title || prev.productRange.title,
             description: data.productRange?.description || prev.productRange.description,
-            items:
-              data.products && data.products.length > 0
-                ? data.products
-                  .filter((p: any) => p.status !== 'DRAFT')
-                  .map((p: any, idx: number) => ({
-                    id: p.id || `P-${idx + 1}`,
-                    name: p.name,
-                    slug: ("slug" in p && typeof (p as any).slug === "string" ? (p as any).slug : p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')),
-                    tag: p.tag || 'All Formulations',
-                    format: p.format || p.texture || 'Custom Formula',
-                    target: p.target || '',
-                    moq: p.moq || '500 Units',
-                    image: p.image || null,
-                  }))
-                  .sort((a: any, b: any) => (a.id || '').localeCompare(b.id || '', undefined, { numeric: true }))
-                : prev.productRange.items,
+            items: (() => {
+              const cmsItems =
+                data.products && data.products.length > 0
+                  ? data.products
+                    .filter((p: any) => p.status !== 'DRAFT')
+                    .map((p: any, idx: number) => ({
+                      id: p.id || `P-${idx + 1}`,
+                      name: p.name,
+                      slug: ("slug" in p && typeof (p as any).slug === "string" ? (p as any).slug : p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')),
+                      tag: p.tag || 'All Formulations',
+                      format: p.format || p.texture || 'Custom Formula',
+                      target: p.target || '',
+                      moq: p.moq || '500 Units',
+                      image: p.image || null,
+                    }))
+                    .sort((a: any, b: any) => (a.id || '').localeCompare(b.id || '', undefined, { numeric: true }))
+                  : [];
+
+              if (cmsItems.length === 0) return prev.productRange.items;
+
+              // Preserve the exact curated Hair Oil and Skin Cream product ranges
+              if (categoryMeta.slug === "haircare-treatments" || categoryMeta.slug === "skin-cream") {
+                return prev.productRange.items;
+              }
+
+              return cmsItems;
+            })(),
           },
         }));
       })
@@ -146,7 +230,7 @@ export default function CategoryDetailClient({
   const allItems = [...showcase.productRange.items].sort((a, b) =>
     (a.id || '').localeCompare(b.id || '', undefined, { numeric: true })
   );
-  const isCompactRange = allItems.length <= 4;
+  const isCompactRange = allItems.length <= 4 && categoryMeta.slug !== "haircare-treatments";
   const colSize = Math.ceil(allItems.length / 3);
   const col1 = allItems.slice(0, colSize);
   const col2 = allItems.slice(colSize, colSize * 2);
@@ -168,19 +252,16 @@ export default function CategoryDetailClient({
           className="group relative p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-white via-white to-[#f2f8fc] border border-slate-200/90 hover:border-[#164666]/50 shadow-xs hover:shadow-lg hover:shadow-sky-900/5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 flex flex-col justify-between gap-3 cursor-pointer"
         >
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-[#164666] border border-sky-200/70">
-                {item.tag || showcase.hero.title}
-              </span>
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="text-lg sm:text-xl font-heading font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors">
+                {item.name}
+              </h3>
               {item.moq && (
-                <span className="text-[10.5px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70">
+                <span className="shrink-0 text-[10.5px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70">
                   {item.moq} MOQ
                 </span>
               )}
             </div>
-            <h3 className="text-lg sm:text-xl font-heading font-semibold text-[#091e2f] group-hover:text-[#164666] transition-colors">
-              {item.name}
-            </h3>
             {item.format && (
               <p className="text-xs sm:text-[13px] font-medium text-[#1b628b]">
                 {item.format}
@@ -223,7 +304,7 @@ export default function CategoryDetailClient({
               »
             </span>
           )}
-          <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors truncate">
+          <span className="text-sm sm:text-[15px] font-medium text-slate-700 group-hover:text-[#164666] transition-colors leading-snug">
             {item.name}
           </span>
         </div>
@@ -237,31 +318,17 @@ export default function CategoryDetailClient({
   return (
     <div className="min-h-screen bg-white text-[#0f172a]">
       {/* ======================================================== */}
-      {/* 1. HERO BANNER SECTION (Exact Match with Reference Mockup) */}
+      {/* 1. CLEAN EDITORIAL CATEGORY HEADER (Clears Fixed Navbar) */}
       {/* ======================================================== */}
-      <section className="relative w-full h-[340px] sm:h-[400px] lg:h-[440px] flex items-center justify-center overflow-hidden bg-slate-900">
-        <div className="absolute inset-0">
-          {isCmsLoaded && (
-            <Image
-              src={showcase.hero.bgImage}
-              alt={showcase.hero.title}
-              fill
-              className="object-cover object-center scale-102"
-              priority
-              quality={95}
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/45 backdrop-blur-[0.5px]" />
-        </div>
+      <section className="relative w-full pt-24 pb-8 sm:pt-28 sm:pb-10 bg-gradient-to-b from-[#edf6fc] via-[#f6fafd] to-[#ffffff] border-b border-slate-200/80 overflow-hidden">
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[300px] bg-sky-100/50 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3 sm:space-y-4">
-          {/* Master Category Title */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-heading font-medium text-white leading-[1.12] tracking-[-0.025em] drop-shadow-xl">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-heading font-medium text-[#091e2f] leading-[1.14] tracking-[-0.025em]">
             {showcase.hero.title}
           </h1>
 
-          {/* Subtitle - Unified Matching White */}
-          <p className="text-base sm:text-lg lg:text-xl text-white/90 font-light leading-relaxed max-w-xl mx-auto drop-shadow-md">
+          <p className="text-xs sm:text-sm lg:text-[15px] text-slate-600 font-normal leading-relaxed max-w-xl mx-auto">
             {showcase.hero.subtitle}
           </p>
         </div>
@@ -270,32 +337,25 @@ export default function CategoryDetailClient({
       {/* ======================================================== */}
       {/* 2. TOP MANUFACTURERS SECTION                            */}
       {/* ======================================================== */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-slate-200/80">
+      <section className="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Product Showcase Photo */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden bg-slate-50 border border-slate-200/90 shadow-lg group">
-                <div className="relative w-full overflow-hidden bg-slate-100">
+              <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-md group">
+                <div className="relative w-full aspect-[4/4.3] overflow-hidden bg-white">
                   {isCmsLoaded ? (
                     <Image
                       src={showcase.manufacturerSection.image}
                       alt={showcase.manufacturerSection.imageAlt}
-                      width={1000}
-                      height={1000}
+                      fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                      className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                       priority
                     />
                   ) : (
-                    <div className="w-full aspect-square bg-slate-200/70 animate-pulse" />
+                    <div className="w-full h-full bg-slate-100 animate-pulse" />
                   )}
-                  <div className="absolute top-3.5 left-3.5 max-w-[calc(100%-1.75rem)] truncate px-3 py-1 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-semibold text-[#164666] border border-slate-200 shadow-xs">
-                    {(showcase.manufacturerSection as any).plantBadge || "Ahmedabad Manufacturing Plant"}
-                  </div>
-                  <div className="absolute bottom-3.5 right-3.5 max-w-[calc(100%-1.75rem)] truncate px-3 py-1 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-semibold text-emerald-700 border border-emerald-200 shadow-xs">
-                    {(showcase.manufacturerSection as any).moqBadge || "Flexible Low MOQ"}
-                  </div>
                 </div>
               </div>
             </div>
@@ -303,19 +363,19 @@ export default function CategoryDetailClient({
             {/* Right Column: Manufacturer Information */}
             <div className="lg:col-span-7 space-y-4">
               <div>
-                {/* Brand Micro-header */}
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                    Certified Cosmetics Manufacturer • Ahmedabad, India
-                  </span>
-                </div>
-
                 <h2 className="text-2xl sm:text-3xl lg:text-[2.45rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
-                  Top {showcase.hero.title.replace(/ & .*/, "")} Manufacturers{" "}
-                  <span className="font-heading font-semibold text-[#164666]">
-                    in India.
-                  </span>
+                  {showcase.manufacturerSection.title &&
+                  !/^TOP\s+/i.test(showcase.manufacturerSection.title) &&
+                  !/MANUFACTURER/i.test(showcase.manufacturerSection.title) ? (
+                    showcase.manufacturerSection.title
+                  ) : (
+                    <>
+                      Top {showcase.hero.title.replace(/ & .*/, "")} Manufacturers{" "}
+                      <span className="font-heading font-semibold text-[#164666]">
+                        in India.
+                      </span>
+                    </>
+                  )}
                 </h2>
               </div>
 
@@ -346,7 +406,8 @@ export default function CategoryDetailClient({
               {allItems.length > 0 && (
                 <div className="pt-3 border-t border-slate-100">
                   <div className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#4a728e] mb-2.5">
-                    Recommended {showcase.hero.title} Formulations
+                    {(showcase.manufacturerSection as any).quickJumpLabel ||
+                      `Recommended ${showcase.hero.title} Formulations`}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {allItems.slice(0, 6).map((item, idx) => {
@@ -378,14 +439,20 @@ export default function CategoryDetailClient({
                   className="px-6 py-3.5 bg-[#164666] hover:bg-[#10364f] text-white font-medium text-xs sm:text-sm rounded-lg flex items-center gap-2 shadow-md shadow-[#164666]/20 transition-all hover:scale-[1.02] cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Request Custom Formulation Quote</span>
+                  <span>
+                    {(showcase.manufacturerSection as any).primaryCtaText ||
+                      "Request Custom Formulation Quote"}
+                  </span>
                 </button>
                 <a
-                  href="tel:+919724681096"
+                  href={`tel:${((showcase.manufacturerSection as any).phone || "+919724681096").replace(/[^0-9+]/g, "")}`}
                   className="px-5 py-3.5 bg-white hover:bg-slate-50 text-[#0f172a] font-medium text-xs sm:text-sm rounded-lg border border-[#c8d9e6] hover:border-[#164666] transition-all shadow-xs flex items-center gap-2"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#164666]" />
-                  <span>Call: +91 97246 81096</span>
+                  <span>
+                    {(showcase.manufacturerSection as any).phoneCtaText ||
+                      "Call: +91 97246 81096"}
+                  </span>
                 </a>
               </div>
             </div>
@@ -396,30 +463,29 @@ export default function CategoryDetailClient({
       {/* ======================================================== */}
       {/* 3. PRODUCT RANGE / RECOMMENDATIONS SECTION              */}
       {/* ======================================================== */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-slate-200/80">
+      <section className="py-10 sm:py-12 lg:py-14 bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header (Matching Website's Signature Style) */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <div className="flex items-center justify-center gap-2.5 mb-2.5">
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#4a728e]">
-                {isCompactRange
-                  ? `Recommended ${showcase.hero.title} Lines • Flexible Low MOQ`
-                  : "Proven Cosmetic Formulations • Flexible Low MOQ"}
-              </span>
-              <span className="w-8 h-[1.5px] bg-[#4a728e] shrink-0" />
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-heading font-medium text-[#091e2f] leading-[1.18] tracking-[-0.025em]">
-              {isCompactRange ? "Recommended " : ""}
-              {showcase.hero.title}{" "}
-              <span className="font-heading font-semibold text-[#164666]">
-                {isCompactRange ? "Formulations." : "Product Range."}
-              </span>
+              {showcase.productRange.title &&
+              !/PRODUCT RANGE$/i.test(showcase.productRange.title) &&
+              !/RANGE$/i.test(showcase.productRange.title) ? (
+                showcase.productRange.title
+              ) : (
+                <>
+                  {isCompactRange ? "Recommended " : ""}
+                  {showcase.hero.title}{" "}
+                  <span className="font-heading font-semibold text-[#164666]">
+                    {isCompactRange ? "Formulations." : "Product Range."}
+                  </span>
+                </>
+              )}
             </h2>
 
             <p className="text-xs sm:text-sm lg:text-[15px] text-[#475569] leading-relaxed font-normal mt-3 max-w-2xl mx-auto">
-              Select any formulation below to request laboratory bench samples, COA documentation, and pilot batch quotes.
+              {(showcase.productRange as any).customDescription ||
+                "Select any formulation below to request laboratory bench samples, COA documentation, and pilot batch quotes."}
             </p>
           </div>
 
@@ -445,7 +511,8 @@ export default function CategoryDetailClient({
           {/* Clean Editorial Bottom Note (Unboxed) */}
           <div className="mt-14 pt-8 border-t border-slate-100 text-center text-xs text-[#64748b]">
             <p>
-              Looking for a custom active concentration, herbal blend, or packaging concept not listed above?{" "}
+              {(showcase.productRange as any).inquiryNote ||
+                "Looking for a custom active concentration, herbal blend, or packaging concept not listed above?"}{" "}
               <button
                 onClick={() => handleOpenQuote("Custom Formulation Development")}
                 className="text-[#164666] font-semibold underline underline-offset-4 hover:text-[#10364f] cursor-pointer"
@@ -460,25 +527,20 @@ export default function CategoryDetailClient({
       {/* ======================================================== */}
       {/* 4. CALL TO ACTION SECTION                               */}
       {/* ======================================================== */}
-      <section className="py-16 sm:py-20 bg-gradient-to-b from-white to-[#f0f7fb] border-t border-slate-200/80">
+      <section className="py-10 sm:py-12 bg-gradient-to-b from-white to-[#f0f7fb] border-t border-slate-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#164666] via-[#10364f] to-[#164666] text-white text-center shadow-xl shadow-[#164666]/15 space-y-5">
-            {/* Brand Micro-header */}
-            <div className="flex items-center justify-center gap-2.5">
-              <span className="w-8 h-[1.5px] bg-sky-300/80 shrink-0" />
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-sky-200">
-                Ahmedabad Formulation Laboratory & Cleanroom Facility
-              </span>
-              <span className="w-8 h-[1.5px] bg-sky-300/80 shrink-0" />
-            </div>
-
+          <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#164666] via-[#10364f] to-[#164666] text-white text-center shadow-xl shadow-[#164666]/15 space-y-4">
             <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-heading font-medium text-white leading-[1.18] tracking-[-0.025em]">
-              Ready to Build Your Dream<br />
-              <span className="font-heading font-medium text-sky-200">Personal Care Brand Together?</span>
+              {(showcase as any).bottomCta?.title || "Ready to Build Your Dream"}
+              <br />
+              <span className="font-heading font-medium text-sky-200">
+                {(showcase as any).bottomCta?.highlight || "Personal Care Brand Together?"}
+              </span>
             </h2>
 
             <p className="text-xs sm:text-sm lg:text-[15px] text-sky-100 max-w-xl mx-auto leading-relaxed font-normal">
-              Mani Lifestyle is a certified cosmetics manufacturing company based in Ahmedabad, India. We specialize in developing custom and white-label skincare and haircare products for startups, salons, and brands across India.
+              {(showcase as any).bottomCta?.description ||
+                "Mani Lifestyle is a certified cosmetics manufacturing company based in Ahmedabad, India. We specialize in developing custom and white-label skincare and haircare products for startups, salons, and brands across India."}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -486,14 +548,17 @@ export default function CategoryDetailClient({
                 onClick={() => handleOpenQuote()}
                 className="px-6 py-3.5 bg-white text-[#164666] hover:bg-sky-50 font-medium text-xs sm:text-sm rounded-lg shadow-md transition-all hover:scale-[1.02] cursor-pointer"
               >
-                Request Custom Formulation Quote
+                {(showcase as any).bottomCta?.buttonText || "Request Custom Formulation Quote"}
               </button>
               <a
-                href="tel:+919724681096"
+                href={`tel:${((showcase.manufacturerSection as any).phone || "+919724681096").replace(/[^0-9+]/g, "")}`}
                 className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm rounded-lg border border-white/20 transition-all hover:scale-[1.02] flex items-center gap-2"
               >
                 <Phone className="w-3.5 h-3.5 text-sky-200" />
-                <span>Call: +91 97246 81096</span>
+                <span>
+                  {(showcase.manufacturerSection as any).phoneCtaText ||
+                    "Call: +91 97246 81096"}
+                </span>
               </a>
             </div>
           </div>

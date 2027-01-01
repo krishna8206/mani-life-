@@ -125,8 +125,8 @@ export const productCategories: CategoryMeta[] = [
   },
   {
     slug: "suncare-moisturizers",
-    title: "Skin Creams & Moisturizers",
-    shortTitle: "Skin Cream",
+    title: "Moisturizers & Skin Creams",
+    shortTitle: "Moisturizers",
     tagline: "High-performance barrier repair creams, gel hydrators & daily defense moisturizers",
     division: "Skin Care Range",
     description: "From velvety ceramide lipid barrier creams and ultra-sheer water burst hydrators to targeted anti-aging night balms and SPF 50 sun creams. Formulated with skin-identical lipids, brightening actives, and soothing botanicals to lock in moisture.",
@@ -143,6 +143,34 @@ export const productCategories: CategoryMeta[] = [
       targetProfiles: ["Compromised Skin Barrier & Eczema Prone", "Dull & Uneven Skin Tone", "Oily & Dehydrated Combination Skin", "Aging & Collagen Depleted Skin", "Hyperpigmentation & Dark Spots"],
       availableFormats: ["Lamellar Barrier Cream", "Water-Burst Gel Moisturizer", "Restorative Night Balm", "Brightening Soufflé", "BB Glow Tinted Daily Cream"],
       packagingTypes: ["50g Heavy-Base Frosted Glass Jars", "50ml Airless Pump Containers", "Precision Slanted Nozzle Tubes", "Dual-Chamber Dispenser Bottles"]
+    },
+    stats: [
+      { label: "Texture Library", value: "40+ Creams" },
+      { label: "Climate Stability", value: "Tested 45°C / 75% RH" },
+      { label: "Startup MOQ", value: "500 Units" },
+      { label: "Batch Turnaround", value: "21 Days" },
+    ],
+  },
+  {
+    slug: "skin-cream",
+    title: "Skin Cream",
+    shortTitle: "Skin Cream",
+    tagline: "Barrier Repair & Deep Hydration",
+    division: "Skin Care Range",
+    description: "Velvety ceramide barrier creams, ultra-sheer gel hydrators, brightening day soufflés, and restorative night balms formulated with skin-identical lipids and clinical peptides.",
+    heroColor: "from-[#164666] to-[#0f172a]",
+    image: "/images/categories/cat-skin-cream.jpg",
+    manufacturingOverview: {
+      leadSummary: "Mani Lifestyle is a trusted third-party skin cream manufacturer in India, developing custom private label ceramide barrier creams, brightening day creams, and therapeutic night balms for startups, dermatologists, and retail brands.",
+      capabilities: [
+        "Lamellar liquid crystal ceramide emulsion technology",
+        "Lightweight gel-creams for hot and humid Indian climates",
+        "Dermatologically tested actives (Ceramides 1,3,6, Cica, Matrixyl Peptides, Squalane)",
+        "Paraben-free & mineral oil-free clinical formulations"
+      ],
+      targetProfiles: ["Compromised Skin Barrier & Dry Skin", "Dull & Uneven Skin Tone", "Oily & Dehydrated Combination Skin", "Aging & Fine Lines"],
+      availableFormats: ["Lamellar Barrier Cream", "Water-Burst Gel Hydrator", "Restorative Night Balm", "Brightening Day Soufflé"],
+      packagingTypes: ["50g Heavy-Base Frosted Glass Jars", "50ml Airless Pump Containers", "Precision Slanted Nozzle Tubes"]
     },
     stats: [
       { label: "Texture Library", value: "40+ Creams" },
@@ -245,7 +273,7 @@ export const productCategories: CategoryMeta[] = [
     heroColor: "from-[#164666] to-[#10364f]",
     image: "/images/range/arch-uniform-hair-care.png",
     manufacturingOverview: {
-      leadSummary: "Mani Lifestyle manufactures salon-grade private label hair care formulations in Ahmedabad, offering turnkey development across gentle shampoos, detangling conditioners, and fine-mist leave-in sprays.",
+      leadSummary: "Mani Lifestyle manufactures salon-grade private label hair care formulations in Ahmedabad, offering end-to-end development across gentle shampoos, detangling conditioners, and fine-mist leave-in sprays.",
       capabilities: [
         "Sulfate-free amino-acid and glucoside shampoo surfactant systems",
         "Cuticle-sealing acidic pH 4.2-4.8 botanical conditioners",

@@ -12,7 +12,6 @@ import {
   Sparkles, 
   FlaskConical, 
   Layers,
-  HelpCircle, 
   Mail, 
   Inbox, 
   ExternalLink,
@@ -63,12 +62,6 @@ const navItems = [
     icon: Layers,
     badge: '6 Verticals',
     badgeColor: 'bg-sky-950/80 text-sky-300 border border-sky-800/80',
-  },
-  {
-    name: 'FAQs',
-    href: '/faqs',
-    icon: HelpCircle,
-    badge: null,
   },
   {
     name: 'Contact Us',

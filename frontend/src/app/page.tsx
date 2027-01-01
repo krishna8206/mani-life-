@@ -425,7 +425,6 @@ export default function HomePage() {
         heroPrimaryCta={heroPrimaryCta}
         heroSecondaryCta={heroSecondaryCta}
         heroHighlights={heroHighlights}
-        trioData={cmsData?.haircareTrioSection}
         onOpenQuote={handleOpenQuote}
       />
 

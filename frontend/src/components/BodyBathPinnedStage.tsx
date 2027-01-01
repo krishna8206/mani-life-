@@ -31,58 +31,82 @@ export default function BodyBathPinnedStage({
   const sectionRef = useRef<HTMLElement>(null);
   const canvasBoxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const bitmapsRef = useRef<(ImageBitmap | null)[]>(
+    new Array(FRAME_COUNT).fill(null)
+  );
   const framesRef = useRef<(HTMLImageElement | null)[]>(
     new Array(FRAME_COUNT).fill(null)
   );
+  const lastDrawnIdxRef = useRef<number>(-1);
   const progressRef = useRef(0);
   const lastStageRef = useRef(0);
 
-  const drawFrame = useCallback((normProgress: number) => {
+  const drawFrame = useCallback((normProgress: number, forceRedraw = false) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const frames = framesRef.current;
     const targetIdx = Math.min(
       FRAME_COUNT - 1,
       Math.max(0, Math.round(normProgress * (FRAME_COUNT - 1)))
     );
 
-    let img = frames[targetIdx];
-    if (!img || !img.complete || img.naturalWidth === 0) {
+    const isReady = (idx: number) => {
+      if (bitmapsRef.current[idx]) return true;
+      const im = framesRef.current[idx];
+      return Boolean(im && im.complete && im.naturalWidth > 0);
+    };
+
+    let sourceIdx = targetIdx;
+    let source: CanvasImageSource | null = bitmapsRef.current[targetIdx] || framesRef.current[targetIdx];
+
+    if (!isReady(targetIdx)) {
+      source = null;
       for (let offset = 1; offset < FRAME_COUNT; offset++) {
-        const left = frames[targetIdx - offset];
-        if (left && left.complete && left.naturalWidth > 0) {
-          img = left;
+        if (targetIdx - offset >= 0 && isReady(targetIdx - offset)) {
+          sourceIdx = targetIdx - offset;
+          source = bitmapsRef.current[sourceIdx] || framesRef.current[sourceIdx];
           break;
         }
-        const right = frames[targetIdx + offset];
-        if (right && right.complete && right.naturalWidth > 0) {
-          img = right;
+        if (targetIdx + offset < FRAME_COUNT && isReady(targetIdx + offset)) {
+          sourceIdx = targetIdx + offset;
+          source = bitmapsRef.current[sourceIdx] || framesRef.current[sourceIdx];
           break;
         }
       }
     }
 
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    if (!source) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const cw = canvas.clientWidth;
     const ch = canvas.clientHeight;
     if (cw === 0 || ch === 0) return;
 
     const targetW = Math.round(cw * dpr);
     const targetH = Math.round(ch * dpr);
-    if (canvas.width !== targetW || canvas.height !== targetH) {
+    const resized = canvas.width !== targetW || canvas.height !== targetH;
+    if (resized) {
       canvas.width = targetW;
       canvas.height = targetH;
     }
 
+    if (!forceRedraw && !resized && lastDrawnIdxRef.current === sourceIdx) {
+      return;
+    }
+    lastDrawnIdxRef.current = sourceIdx;
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "medium";
     ctx.clearRect(0, 0, cw, ch);
 
-    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const natW = source instanceof ImageBitmap ? source.width : (source as HTMLImageElement).naturalWidth;
+    const natH = source instanceof ImageBitmap ? source.height : (source as HTMLImageElement).naturalHeight;
+    if (natW === 0 || natH === 0) return;
+
+    const imgRatio = natW / natH;
     const boxRatio = cw / ch;
     let drawW = cw;
     let drawH = ch;
@@ -99,48 +123,102 @@ export default function BodyBathPinnedStage({
       offsetX = (cw - drawW) / 2;
     }
 
-    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    ctx.drawImage(source, offsetX, offsetY, drawW, drawH);
   }, []);
 
-  // Preload all 116 Body & Bath frames (keyframes first)
+  // Preload & off-thread ImageBitmap decode only once section approaches viewport
   useEffect(() => {
     let cancelled = false;
+    let startedPreload = false;
     const frames = framesRef.current;
+    const bitmaps = bitmapsRef.current;
 
-    const loadSingle = (idx: number) => {
-      if (cancelled || frames[idx]) return;
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = getFramePath(idx);
-      img.onload = () => {
-        if (cancelled) return;
-        frames[idx] = img;
-        if (idx === 0) {
-          setFirstFrameReady(true);
-          drawFrame(progressRef.current);
-        } else {
-          const curIdx = Math.round(progressRef.current * (FRAME_COUNT - 1));
-          if (Math.abs(curIdx - idx) <= 2) {
-            drawFrame(progressRef.current);
-          }
+    const startPreload = () => {
+      if (startedPreload || cancelled) return;
+      startedPreload = true;
+
+      const queued = new Set<number>();
+      const queue: number[] = [];
+      const enqueue = (idx: number) => {
+        if (idx >= 0 && idx < FRAME_COUNT && !queued.has(idx)) {
+          queued.add(idx);
+          queue.push(idx);
         }
       };
+      enqueue(0);
+      enqueue(Math.floor(FRAME_COUNT / 2));
+      enqueue(FRAME_COUNT - 1);
+      for (let k = 3; k < FRAME_COUNT; k += 3) enqueue(k);
+      for (let i = 1; i < FRAME_COUNT; i++) enqueue(i);
+
+      let cursor = 0;
+      const loadNext = () => {
+        if (cancelled || cursor >= queue.length) return;
+        const idx = queue[cursor++];
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = getFramePath(idx);
+        img.onload = () => {
+          if (cancelled) return;
+          frames[idx] = img;
+          const finishBitmap = (bmp: ImageBitmap | null) => {
+            if (cancelled) {
+              bmp?.close();
+              return;
+            }
+            if (bmp) bitmaps[idx] = bmp;
+            if (idx === 0) {
+              setFirstFrameReady(true);
+              drawFrame(progressRef.current, true);
+            } else {
+              const curIdx = Math.round(progressRef.current * (FRAME_COUNT - 1));
+              if (Math.abs(curIdx - idx) <= 2) {
+                drawFrame(progressRef.current, true);
+              }
+            }
+          };
+          if (typeof createImageBitmap === "function") {
+            createImageBitmap(img).then(finishBitmap).catch(() => finishBitmap(null));
+          } else {
+            finishBitmap(null);
+          }
+          loadNext();
+        };
+        img.onerror = () => {
+          if (!cancelled) loadNext();
+        };
+      };
+
+      for (let w = 0; w < 5; w++) {
+        loadNext();
+      }
     };
 
-    loadSingle(0);
-    loadSingle(Math.floor(FRAME_COUNT / 2));
-    loadSingle(FRAME_COUNT - 1);
+    const el = sectionRef.current;
+    if (!el) return;
 
-    for (let i = 1; i < FRAME_COUNT - 1; i++) {
-      loadSingle(i);
-    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startPreload();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "1400px 0px" }
+    );
+    io.observe(el);
 
     return () => {
       cancelled = true;
+      io.disconnect();
+      for (let i = 0; i < bitmaps.length; i++) {
+        bitmaps[i]?.close();
+        bitmaps[i] = null;
+      }
     };
   }, [drawFrame]);
 
-  // True GSAP ScrollTrigger Pin + Scrub
+  // True GSAP ScrollTrigger Pin + 1:1 Scrub synced to Lenis
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -155,7 +233,7 @@ export default function BodyBathPinnedStage({
           end: "+=1500",
           pin: true,
           pinSpacing: true,
-          scrub: 0.55,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -183,7 +261,7 @@ export default function BodyBathPinnedStage({
     }, sectionRef);
 
     const handleResize = () => {
-      drawFrame(progressRef.current);
+      drawFrame(progressRef.current, true);
       ScrollTrigger.refresh();
     };
     window.addEventListener("resize", handleResize);

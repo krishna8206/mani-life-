@@ -14,10 +14,10 @@ export default function SmoothScrollProvider({
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.3,
       autoResize: true,
     });
 
@@ -35,14 +35,18 @@ export default function SmoothScrollProvider({
     gsap.ticker.add(rafTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Keep Lenis & ScrollTrigger synced when CMS data, images, or FAQs resize the page
-    let resizeRaf = 0;
+    // Debounce ScrollTrigger.refresh() and only run when document height truly changes
+    let resizeTimer = 0;
+    let lastHeight = document.body.scrollHeight;
     const ro = new ResizeObserver(() => {
-      if (resizeRaf) cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(() => {
-        lenis.resize();
+      const nextHeight = document.body.scrollHeight;
+      if (Math.abs(nextHeight - lastHeight) < 8) return;
+      lastHeight = nextHeight;
+      lenis.resize();
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
         ScrollTrigger.refresh();
-      });
+      }, 180);
     });
     ro.observe(document.body);
 
@@ -53,7 +57,7 @@ export default function SmoothScrollProvider({
 
     return () => {
       window.clearTimeout(timerId);
-      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       ro.disconnect();
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       gsap.ticker.remove(rafTick);

@@ -30,7 +30,7 @@ import SpatialFormularyStageShowcase from "@/components/SpatialFormularyStageSho
 import ServiceOrganicCard from "@/components/ServiceOrganicCard";
 import HorizontalContactBottleStage from "@/components/HorizontalContactBottleStage";
 import BodyBathPinnedStage from "@/components/BodyBathPinnedStage";
-import HaircareDualStage from "@/components/HaircareDualStage";
+import HeroBotanicalDualStage from "@/components/HeroBotanicalDualStage";
 import ProcessJourneyShowcase from "@/components/ProcessJourneyShowcase";
 import { ScrollReveal, ScrollRevealStagger } from "@/components/ScrollReveal";
 
@@ -417,8 +417,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#164666] selection:text-white">
-      {/* 1 & 1.15. TWO-SECTION CONTINUOUS HAIRCARE BOTTLE JOURNEY */}
-      <HaircareDualStage
+      {/* 1 & 1.15. TWO-SECTION REBUILT BOTANICAL HAIRCARE HERO JOURNEY */}
+      <HeroBotanicalDualStage
         heroKicker={heroKicker}
         heroHeadline={heroHeadline}
         heroSubheadline={heroSubheadline}

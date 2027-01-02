@@ -11,15 +11,23 @@ import {
   Award, 
   Sparkles, 
   FlaskConical, 
-  Layers,
   Mail, 
   Inbox, 
   ExternalLink,
   ChevronRight,
-  LogOut
+  LogOut,
+  type LucideIcon
 } from 'lucide-react';
 
-const navItems = [
+interface NavItem {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  badge?: string | null;
+  badgeColor?: string;
+}
+
+const navItems: NavItem[] = [
   {
     name: 'Dashboard',
     href: '/',
@@ -55,13 +63,6 @@ const navItems = [
     href: '/products',
     icon: FlaskConical,
     badge: null,
-  },
-  {
-    name: 'Categories CMS',
-    href: '/categories',
-    icon: Layers,
-    badge: '6 Verticals',
-    badgeColor: 'bg-sky-950/80 text-sky-300 border border-sky-800/80',
   },
   {
     name: 'Contact Us',
@@ -106,7 +107,7 @@ export default function AdminSidebar() {
       </div>
 
       {/* Main Navigation: 1:1 Website Header Order */}
-      <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
         <div className="text-[10px] uppercase font-semibold text-slate-400 px-3 pb-2.5 tracking-wider">
           Website Pages
         </div>
@@ -151,11 +152,11 @@ export default function AdminSidebar() {
         })}
       </nav>
 
-      {/* Clean User Session & Quick Live Site Shortcut with Generous Bottom Padding */}
-      <div className="p-3.5 border-t border-[#14334d] bg-[#061421] pb-8">
-        <div className="flex items-center justify-between px-1.5 py-1">
+      {/* Clean User Session & Quick Live Site Shortcut */}
+      <div className="px-4 py-4 border-t border-[#14334d] bg-[#061421]">
+        <div className="flex items-center justify-between px-1">
           <a
-            href="http://localhost:3000"
+            href={process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}
             target="_blank"
             rel="noopener noreferrer"
             title="Open Public Website"

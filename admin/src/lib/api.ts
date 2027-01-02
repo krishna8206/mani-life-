@@ -179,12 +179,12 @@ export async function fetchDashboardStats(): Promise<DashboardStats> {
     // Graceful fallback to initial mock data
   }
   return {
-    totalInquiries: 38,
-    newInquiriesToday: 4,
-    activeProducts: initialProducts.length,
-    totalCategories: initialCategories.length,
-    pendingQuotes: 12,
-    conversionRate: '34.2%',
-    recentInquiries: initialInquiries,
+    totalInquiries: 0,
+    newInquiriesToday: 0,
+    activeProducts: 0,
+    totalCategories: 0,
+    pendingQuotes: 0,
+    conversionRate: '0%',
+    recentInquiries: [],
   };
 }

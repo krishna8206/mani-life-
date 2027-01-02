@@ -2031,7 +2031,7 @@ export default function ProductsPage() {
                       </span>
                     </div>
                     <a
-                      href={`http://localhost:3000/products/${selectedCategorySlug}`}
+                      href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}/products/${selectedCategorySlug}`}
                       target="_blank"
                       rel="noreferrer"
                       className="text-[11px] font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1 transition-colors"
@@ -2145,7 +2145,7 @@ export default function ProductsPage() {
                               </td>
                               <td className="py-3 px-4 text-right">
                                 <a
-                                  href={`http://localhost:3000/products/${selectedCategorySlug}/${p.slug}`}
+                                  href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}/products/${selectedCategorySlug}/${p.slug}`}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 mr-2"

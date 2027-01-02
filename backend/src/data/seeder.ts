@@ -127,62 +127,6 @@ export async function seedDatabase(force: boolean = false) {
       console.log(`[MongoDB Seeder] Product catalog already initialized (${existingProductsCount} formulations). Startup sync skipped.`);
     }
 
-    const inquiryCount = await Inquiry.countDocuments();
-    if (inquiryCount === 0) {
-      console.log('[MongoDB Seeder] Seeding initial RFQs into MongoDB Atlas...');
-      await Inquiry.create([
-        {
-          id: 'RFQ-8921',
-          name: 'Aarav Mehta',
-          company: 'Lumina Botanicals LLP',
-          email: 'aarav@luminabotanicals.in',
-          phone: '+91 98250 12345',
-          productInterest: 'Clinical Face Serums (Niacinamide & Vitamin C)',
-          plannedQuantity: '1,000 - 2,500 Units',
-          packagingType: 'Dropper Bottle with Matte Pipette',
-          notes: 'Looking to launch clean skincare line for salon distribution across Mumbai.',
-          status: 'NEW',
-        },
-        {
-          id: 'RFQ-8922',
-          name: 'Pooja Sharma',
-          company: 'Aura Care Aesthetics',
-          email: 'pooja@auracare.com',
-          phone: '+91 98980 67890',
-          productInterest: 'Sulfate-Free Shampoos & Rosemary Hair Oil',
-          plannedQuantity: '500 Units (Pilot Batch)',
-          packagingType: 'Amber Pump Bottle 250ml',
-          notes: 'Need sample prototype dispatched to Ahmedabad clinic for doctor evaluation.',
-          status: 'SAMPLE_DISPATCHED',
-        },
-        {
-          id: 'RFQ-8923',
-          name: 'Rohan Deshmukh',
-          company: 'Kavya Organics Pvt Ltd',
-          email: 'rohan@kavyaorganics.com',
-          phone: '+91 97230 45678',
-          productInterest: 'Ceramide Barrier Cream & Sunscreen SPF 50',
-          plannedQuantity: '5,000 Units',
-          packagingType: 'Airless Pump Bottle 50ml',
-          notes: 'Expanding our D2C catalog across Tier 1 metros.',
-          status: 'QUOTATION_SENT',
-        },
-        {
-          id: 'RFQ-8924',
-          name: 'Dr. Neha Verma',
-          company: 'DermaPro Aesthetic Clinics',
-          email: 'dr.neha@dermapro.in',
-          phone: '+91 99090 11223',
-          productInterest: 'Custom Peeling Solution & Hyaluronic Fluid',
-          plannedQuantity: '500 Units',
-          packagingType: 'Cobalt Blue Dropper 30ml',
-          notes: 'Requiring WHO-GMP batch test certificates with each delivery.',
-          status: 'NEW',
-        },
-      ]);
-      console.log('[MongoDB Seeder] Successfully seeded 4 inquiries.');
-    }
-
     // Always ensure the comprehensive Home Page document exists in MongoDB Atlas
     const existingHome = await HomePage.findOne();
     if (!existingHome || !existingHome.spatialStage) {

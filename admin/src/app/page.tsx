@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AdminHeader from '@/components/AdminHeader';
-import { initialInquiries, initialCategories } from '@/lib/api';
-import { Inquiry, InquiryStatus } from '@/lib/types';
+import { initialCategories } from '@/lib/api';
+import { Inquiry } from '@/lib/types';
 import { 
   Inbox, 
   FlaskConical, 
@@ -48,14 +48,17 @@ interface CategoryDoc {
   featuredActives: string[];
 }
 
+const LIVE_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mani-life-1n34.vercel.app/api';
+
 const defaultStats: DashboardStats = {
-  totalInquiries: 38,
-  newInquiriesToday: 4,
-  activeProducts: 130,
-  totalCategories: 13,
-  pendingQuotes: 6,
-  conversionRate: '38.5%',
-  recentInquiries: initialInquiries,
+  totalInquiries: 0,
+  newInquiriesToday: 0,
+  activeProducts: 0,
+  totalCategories: 0,
+  pendingQuotes: 0,
+  conversionRate: '0%',
+  recentInquiries: [],
   databaseSource: 'MongoDB Atlas Cluster',
 };
 
@@ -65,7 +68,7 @@ const cmsPagesList = [
     sections: '8 Dynamic Sections',
     description: 'Controls hero banner, corporate story, 13 core categories, why us pillars, cleanroom oculus, process timeline, testimonials, and consultation CTA.',
     route: '/home',
-    liveUrl: 'http://localhost:3000',
+    liveUrl: `${LIVE_SITE_URL}`,
     icon: Home,
     tag: 'Landing Page',
   },
@@ -74,7 +77,7 @@ const cmsPagesList = [
     sections: '8 Dynamic Sections',
     description: 'Controls cleanroom lab photo, who we are, why we exist, what we do, product expertise apothecary, tripartite vision, infrastructure, and quote banner.',
     route: '/about',
-    liveUrl: 'http://localhost:3000/about',
+    liveUrl: `${LIVE_SITE_URL}/about`,
     icon: Info,
     tag: 'Brand Heritage',
   },
@@ -83,7 +86,7 @@ const cmsPagesList = [
     sections: '4 Dynamic Sections',
     description: 'Controls trust metrics, compliance frameworks, regulatory conformity plaques (WHO-GMP, ISO 22716, FDA, Halal, Cruelty-Free), and dossier booking.',
     route: '/certifications',
-    liveUrl: 'http://localhost:3000/certifications',
+    liveUrl: `${LIVE_SITE_URL}/certifications`,
     icon: Award,
     tag: 'Regulatory QA',
   },
@@ -92,7 +95,7 @@ const cmsPagesList = [
     sections: '5 Dynamic Sections',
     description: 'Controls 4 precision manufacturing frameworks (Custom Formulation ODM, Private Label OEM, Contract Compounding, Turnkey Export), lifecycle compounding, and modulation steps.',
     route: '/services',
-    liveUrl: 'http://localhost:3000/services',
+    liveUrl: `${LIVE_SITE_URL}/services`,
     icon: Sparkles,
     tag: 'Capabilities',
   },
@@ -101,7 +104,7 @@ const cmsPagesList = [
     sections: '4 Dynamic Sections',
     description: 'Controls formulations hero search, 13 manufacturing verticals catalog, bulk order & private label FAQs, and custom sampling consultation CTA.',
     route: '/products',
-    liveUrl: 'http://localhost:3000/products',
+    liveUrl: `${LIVE_SITE_URL}/products`,
     icon: FlaskConical,
     tag: 'Formulations',
   },
@@ -110,7 +113,7 @@ const cmsPagesList = [
     sections: '5 Dynamic Sections',
     description: 'Controls hero banner, direct channels & cards, official emails, cleanroom visit booking, enquiry form settings, and interactive facility location map.',
     route: '/contact',
-    liveUrl: 'http://localhost:3000/contact',
+    liveUrl: `${LIVE_SITE_URL}/contact`,
     icon: Mail,
     tag: 'Client Inbound',
   },
@@ -119,7 +122,7 @@ const cmsPagesList = [
     sections: 'Categorized FAQ Library',
     description: 'Controls private label MOQs, stability testing turnaround, client IP protection, mutual NDAs, and international export documentation questions.',
     route: '/faqs',
-    liveUrl: 'http://localhost:3000',
+    liveUrl: `${LIVE_SITE_URL}`,
     icon: HelpCircle,
     tag: 'Knowledgebase',
   },
@@ -127,7 +130,7 @@ const cmsPagesList = [
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats>(defaultStats);
-  const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
+  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [categories, setCategories] = useState<CategoryDoc[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -141,27 +144,40 @@ export default function DashboardPage() {
     try {
       setIsRefreshing(true);
 
-      // 1. Fetch live aggregated statistics
-      const statsRes = await fetch('https://mani-life-1n34.vercel.app/api/dashboard/stats');
+      // 1. Fetch live aggregated statistics & inquiries
+      const [statsRes, inqRes, catRes] = await Promise.all([
+        fetch(`${API_BASE_URL}/dashboard/stats`, { cache: 'no-store' }),
+        fetch(`${API_BASE_URL}/inquiries`, { cache: 'no-store' }),
+        fetch(`${API_BASE_URL}/categories`, { cache: 'no-store' }),
+      ]);
+
+      let nextStats: DashboardStats = { ...defaultStats };
+
       if (statsRes.ok) {
         const statsData = await statsRes.json();
-        setStats(statsData);
-        if (statsData.recentInquiries && statsData.recentInquiries.length > 0) {
-          setInquiries(statsData.recentInquiries);
-        }
+        nextStats = { ...nextStats, ...statsData };
       }
 
-      // 2. Fetch live inquiries
-      const inqRes = await fetch('https://mani-life-1n34.vercel.app/api/inquiries');
       if (inqRes.ok) {
         const inqData = await inqRes.json();
-        if (Array.isArray(inqData) && inqData.length > 0) {
+        if (Array.isArray(inqData)) {
+          const total = inqData.length;
+          const activeNew = inqData.filter((item: Inquiry) => item.status === 'NEW').length;
+          const conv =
+            total > 0 ? `${Math.round(((total - activeNew) / total) * 1000) / 10}%` : '0%';
+          nextStats = {
+            ...nextStats,
+            totalInquiries: total,
+            newInquiriesToday: activeNew,
+            conversionRate: conv,
+            recentInquiries: inqData.slice(0, 5),
+          };
           setInquiries(inqData.slice(0, 5));
         }
       }
 
-      // 3. Fetch live categories
-      const catRes = await fetch('https://mani-life-1n34.vercel.app/api/categories');
+      setStats(nextStats);
+
       if (catRes.ok) {
         const catData = await catRes.json();
         if (Array.isArray(catData) && catData.length > 0) {

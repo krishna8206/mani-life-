@@ -217,13 +217,16 @@ const server = http_1.default.createServer(async (req, res) => {
                 Inquiry_1.Inquiry.countDocuments({ status: { $in: ['NEW', 'SAMPLE_DISPATCHED'] } }),
                 Inquiry_1.Inquiry.find().sort({ createdAt: -1 }).limit(5),
             ]);
+            const conversionRate = totalInquiries > 0
+                ? `${Math.round(((totalInquiries - newInquiriesToday) / totalInquiries) * 1000) / 10}%`
+                : '0%';
             return sendJson(res, 200, {
-                totalInquiries: totalInquiries + 34,
+                totalInquiries,
                 newInquiriesToday,
                 activeProducts,
                 totalCategories,
                 pendingQuotes,
-                conversionRate: '38.5%',
+                conversionRate,
                 recentInquiries,
                 databaseSource: 'MongoDB Atlas Cluster',
             });

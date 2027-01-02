@@ -550,19 +550,19 @@ export default function CategoryDetailPage({
               <p className="text-xs text-slate-400 mt-0.5">
                 Live Storefront URL:{' '}
                 <a
-                  href={`http://localhost:3000/products/${categorySlug}`}
+                  href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}/products/${categorySlug}`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-sky-400 hover:underline font-mono"
                 >
-                  http://localhost:3000/products/{categorySlug}
+                  {(process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app')}/products/{categorySlug}
                 </a>
               </p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <a
-                href={`http://localhost:3000/products/${categorySlug}`}
+                href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}/products/${categorySlug}`}
                 target="_blank"
                 rel="noreferrer"
                 className="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#06131f] text-slate-300 hover:text-white border border-[#14334d] flex items-center gap-1.5 transition-all"
@@ -748,7 +748,7 @@ export default function CategoryDetailPage({
 
                               {/* Preview Public Page */}
                               <a
-                                href={`http://localhost:3000/products/${categorySlug}/${itemSlug}`}
+                                href={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://mani-life.vercel.app'}/products/${categorySlug}/${itemSlug}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="p-1.5 text-slate-400 hover:text-sky-300 transition-colors"

@@ -54,7 +54,7 @@ export default function AdminHeader({
         {/* Status Chip */}
         <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#0b2840] text-sky-300 border border-sky-500/30 rounded-full text-[11px] font-medium tracking-wide">
           <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-          <span>API Connected (5000)</span>
+          <span>API Connected</span>
         </div>
       </div>
     </header>

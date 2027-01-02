@@ -126,7 +126,13 @@ export default function SpatialFormularyStageShowcase({
       className="relative py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#f4f9fd] via-[#f9fcfe] to-[#ffffff] border-b border-slate-200/80 overflow-hidden"
     >
       {/* Soft Studio Glow */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[820px] h-[340px] bg-sky-100/45 rounded-full blur-[120px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute top-12 left-1/2 -translate-x-1/2 w-[820px] h-[340px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(224, 242, 254, 0.5) 0%, transparent 72%)",
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Header + Inline Architectural Spec Bar */}

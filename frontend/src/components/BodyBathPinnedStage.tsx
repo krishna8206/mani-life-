@@ -97,7 +97,7 @@ export default function BodyBathPinnedStage({
 
     if (!source) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const cw = canvas.clientWidth;
     const ch = canvas.clientHeight;
     if (cw === 0 || ch === 0) return;
@@ -117,7 +117,7 @@ export default function BodyBathPinnedStage({
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "medium";
+    ctx.imageSmoothingQuality = forceRedraw ? "medium" : "low";
     ctx.clearRect(0, 0, cw, ch);
 
     const natW = source instanceof ImageBitmap ? source.width : (source as HTMLImageElement).naturalWidth;

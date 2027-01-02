@@ -17,12 +17,15 @@ import { API_BASE_URL } from "@/lib/config";
 
 interface ServiceDetailClientProps {
   initialService: ServiceDetail;
+  isServerHydrated?: boolean;
 }
 
 export default function ServiceDetailClient({
   initialService,
+  isServerHydrated = false,
 }: ServiceDetailClientProps) {
   const [service, setService] = useState<ServiceDetail>(initialService);
+  const [isImageReady, setIsImageReady] = useState<boolean>(isServerHydrated);
   const [ipOwnership, setIpOwnership] = useState<string>("100% Client Owned");
   const [facility, setFacility] = useState<string>("Ahmedabad, Gujarat");
 
@@ -67,6 +70,9 @@ export default function ServiceDetailClient({
       })
       .catch(() => {
         // Fallback gracefully to static service data
+      })
+      .finally(() => {
+        if (isMounted) setIsImageReady(true);
       });
 
     return () => {
@@ -115,14 +121,18 @@ export default function ServiceDetailClient({
             </div>
 
             <div className="lg:col-span-5 relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-slate-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.1)] bg-[#edf4f9]">
-              <Image
-                src={service.image}
-                alt={service.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 42vw"
-              />
+              {isImageReady ? (
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                />
+              ) : (
+                <div className="w-full h-full animate-pulse bg-[#e2edf5]" />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#091e2f]/30 via-transparent to-transparent" />
             </div>
           </div>

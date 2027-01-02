@@ -147,7 +147,7 @@ export function ServiceOrganicCard({
           transformStyle: "preserve-3d",
           background: "linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(251,253,255,0.96) 55%, rgba(240,247,253,0.92) 100%)",
         }}
-        className="relative w-full h-full backdrop-blur-md border border-[#bce3f5]/90 pb-4 sm:pb-5 flex flex-col justify-between overflow-hidden shadow-[0_16px_36px_-6px_rgba(27,98,139,0.10),0_0_24px_0_rgba(188,227,245,0.25),inset_0_1.5px_2px_rgba(255,255,255,0.95)] group-hover:border-[#1b628b]/50 group-hover:shadow-[0_28px_56px_-10px_rgba(27,98,139,0.22),0_0_35px_0_rgba(188,227,245,0.45)] transition-all duration-500"
+        className="relative w-full h-full border border-[#bce3f5]/90 pb-4 sm:pb-5 flex flex-col justify-between overflow-hidden shadow-[0_16px_36px_-6px_rgba(27,98,139,0.10),0_0_24px_0_rgba(188,227,245,0.25),inset_0_1.5px_2px_rgba(255,255,255,0.95)] group-hover:border-[#1b628b]/50 group-hover:shadow-[0_28px_56px_-10px_rgba(27,98,139,0.22),0_0_35px_0_rgba(188,227,245,0.45)] transition-all duration-500"
       >
         {/* Diagonal Specular Sheen Glint Sweep on Hover */}
         <div
@@ -250,7 +250,7 @@ export function ServiceOrganicCard({
               {tags.map((tag, tIdx) => (
                 <span
                   key={tIdx}
-                  className="text-[9.5px] sm:text-[10px] font-semibold text-[#164666] bg-sky-50/90 border border-sky-200/80 px-2 py-0.5 rounded-full shadow-2xs backdrop-blur-xs transition-colors group-hover:bg-sky-100/90"
+                  className="text-[9.5px] sm:text-[10px] font-semibold text-[#164666] bg-sky-50/95 border border-sky-200/80 px-2 py-0.5 rounded-full shadow-2xs transition-colors group-hover:bg-sky-100/95"
                 >
                   {tag}
                 </span>

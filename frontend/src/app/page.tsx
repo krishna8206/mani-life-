@@ -439,7 +439,13 @@ export default function HomePage() {
 
       {/* 2. REASONS TO TRUST MANI LIFESTYLE (The Mani Advantage) */}
       <section id="capabilities" className="relative py-12 sm:py-14 lg:py-16 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(224, 242, 254, 0.55) 0%, transparent 70%)",
+          }}
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -484,11 +490,35 @@ export default function HomePage() {
 
       {/* 2.2 CERTIFIED FOR QUALITY AND RELIABILITY (1:1 Reference Target Design with Glowing Cloud Atmospheric Background) */}
       <section id="certifications" className="relative py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#e8f3fb] via-[#f2f7fc] to-[#e6f1f9] border-b border-slate-200/80 overflow-hidden">
-        {/* Pro-Level Luminous Glowing Cloud Light Spheres */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-sky-200/60 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[400px] bg-white/90 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 -left-20 w-[650px] h-[500px] bg-cyan-200/50 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute -top-24 -right-20 w-[700px] h-[500px] bg-blue-200/45 rounded-full blur-[140px] pointer-events-none" />
+        {/* Pro-Level Luminous Glowing Cloud Light Spheres (GPU-free radial gradients) */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(186, 230, 253, 0.55) 0%, rgba(186, 230, 253, 0.18) 45%, transparent 72%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[400px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -left-20 w-[650px] h-[500px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(165, 243, 252, 0.42) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -right-20 w-[700px] h-[500px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(191, 219, 254, 0.4) 0%, transparent 70%)",
+          }}
+        />
 
         {/* Multi-layered Luminous Ambient Glass Wave Ribbons */}
         <svg
@@ -1034,7 +1064,13 @@ export default function HomePage() {
 
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
       <section id="faqs" className="relative py-10 sm:py-12 lg:py-14 bg-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-100/30 rounded-full blur-3xl pointer-events-none" />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(224, 242, 254, 0.55) 0%, transparent 70%)",
+          }}
+        />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">

@@ -14,10 +14,11 @@ export default function SmoothScrollProvider({
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.14,
       smoothWheel: true,
+      syncTouch: false,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.3,
+      touchMultiplier: 1.2,
       autoResize: true,
     });
 
@@ -40,13 +41,13 @@ export default function SmoothScrollProvider({
     let lastHeight = document.body.scrollHeight;
     const ro = new ResizeObserver(() => {
       const nextHeight = document.body.scrollHeight;
-      if (Math.abs(nextHeight - lastHeight) < 8) return;
+      if (Math.abs(nextHeight - lastHeight) < 24) return;
       lastHeight = nextHeight;
       lenis.resize();
       if (resizeTimer) window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         ScrollTrigger.refresh();
-      }, 180);
+      }, 300);
     });
     ro.observe(document.body);
 

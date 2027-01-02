@@ -216,9 +216,21 @@ export default function ProcessJourneyShowcase({
       id="process"
       className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#f8fafc] via-[#f1f8fd] to-[#ffffff] border-b border-slate-200/80 overflow-x-clip"
     >
-      {/* Ambient cosmetic hydration glow */}
-      <div className="absolute top-1/4 left-1/4 w-[680px] h-[440px] bg-sky-100/50 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/6 w-[520px] h-[380px] bg-cyan-100/40 rounded-full blur-[120px] pointer-events-none" />
+      {/* Ambient cosmetic hydration glow (GPU-free radial gradients) */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 left-1/4 w-[680px] h-[440px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(224, 242, 254, 0.55) 0%, transparent 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-1/4 right-1/6 w-[520px] h-[380px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(207, 250, 254, 0.45) 0%, transparent 72%)",
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -315,7 +327,7 @@ export default function ProcessJourneyShowcase({
                       <span className="absolute -inset-2 rounded-full bg-sky-400/35 animate-ping" />
                     )}
                     <div
-                      className={`relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono text-[10px] font-bold border transition-all duration-300 ${
+                      className={`relative w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-sans text-[11px] font-semibold border transition-all duration-300 ${
                         isCurrent
                           ? "bg-[#164666] text-white border-[#7dd3fc] shadow-[0_0_16px_rgba(14,165,233,0.55)] scale-110"
                           : isReached
@@ -393,18 +405,18 @@ export default function ProcessJourneyShowcase({
                 return (
                   <div
                     key={step.step || idx}
-                    className={`group relative rounded-2xl p-6 sm:p-7 transition-all duration-500 border backdrop-blur-xs ${
+                    className={`group relative rounded-2xl p-6 sm:p-7 transition-all duration-500 border ${
                       isCurrent
                         ? "bg-white border-[#38bdf8]/70 shadow-[0_18px_44px_rgba(22,70,102,0.12)] scale-[1.01]"
                         : isReached
                           ? "bg-white/95 border-sky-200/80 shadow-sm"
-                          : "bg-white/75 border-slate-200/80 opacity-85"
+                          : "bg-white/85 border-slate-200/80 opacity-85"
                     }`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`inline-block font-mono text-[10px] font-bold tracking-[0.2em] uppercase transition-colors ${
+                          className={`inline-block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
                             isCurrent
                               ? "text-[#0ea5e9]"
                               : isReached
@@ -419,7 +431,7 @@ export default function ProcessJourneyShowcase({
                         )}
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-heading font-semibold text-[#091e2f] tracking-[-0.015em]">
+                      <h3 className="text-lg sm:text-xl font-heading font-medium text-[#091e2f] tracking-[-0.02em]">
                         {step.title}
                       </h3>
 

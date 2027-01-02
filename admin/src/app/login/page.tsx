@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
@@ -75,16 +76,15 @@ export default function LoginPage() {
         <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Brand header */}
-        <div className="text-center relative z-10">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-[#1b628b] to-[#164666] flex items-center justify-center font-bold text-white text-2xl shadow-lg border border-sky-400/20">
-            M
-          </div>
-          <h1 className="text-xl font-bold text-white tracking-tight mt-4">
-            mani <span className="text-sky-400 text-xs uppercase font-semibold tracking-wider">Ops Admin</span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-1 font-normal">
-            Enterprise Cosmetics Formulation & RFQ Portal
-          </p>
+        <div className="flex flex-col items-center justify-center relative z-10 pb-2">
+          <Image
+            src="/images/mani-lifestyle-logo.png"
+            alt="Mani Lifestyle Logo"
+            width={180}
+            height={48}
+            className="h-11 w-auto object-contain brightness-0 invert drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]"
+            priority
+          />
         </div>
 
         {/* Error Notification Banner */}

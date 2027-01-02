@@ -14,6 +14,13 @@ function getBotanicalFramePath(index: number): string {
   return `/frames/hero-botanical/frame_${num}.webp`;
 }
 
+function getMobileCropRect(progress: number) {
+  const t = Math.min(1, Math.max(0, progress / 0.55));
+  const sx = Math.round(680 * (1 - t));
+  const sw = Math.round(460 + (1280 - 460) * t);
+  return { sx, sy: 0, sw, sh: 720 };
+}
+
 const SECTION2_DESCRIPTIONS = [
   "Your 300 mL matte-emerald shampoo vessel glides seamlessly forward, locking precision gold-foil silk-screen branding onto the bottle.",
   "Custom botanical formulations expand into your complete 4-SKU signature lineup — Cream Hair Mask, Sage Conditioner, Emerald Shampoo & Amber Hair Serum.",
@@ -52,8 +59,6 @@ export default function HeroBotanicalDualStage({
   const stickyCanvasLayerRef = useRef<HTMLDivElement>(null);
   const bottleMoverRef = useRef<HTMLDivElement>(null);
   const desktopCanvasRef = useRef<HTMLCanvasElement>(null);
-
-  // Mobile fallback canvases
   const mobileCanvas1Ref = useRef<HTMLCanvasElement>(null);
   const mobileCanvas2Ref = useRef<HTMLCanvasElement>(null);
 
@@ -132,7 +137,7 @@ export default function HeroBotanicalDualStage({
         canvas.height = targetH;
       }
 
-      if (!forceRedraw && !resized && lastDrawnFrameRef.current.get(canvas) === sourceIdx) {
+      if (!cropRect && !forceRedraw && !resized && lastDrawnFrameRef.current.get(canvas) === sourceIdx) {
         return;
       }
       lastDrawnFrameRef.current.set(canvas, sourceIdx);
@@ -219,14 +224,23 @@ export default function HeroBotanicalDualStage({
           if (idx === 0) {
             setFirstFrameReady(true);
             drawToCanvas(desktopCanvasRef.current, progressRef.current, true);
-            drawToCanvas(mobileCanvas1Ref.current, 0, true, { sx: 740, sy: 0, sw: 340, sh: 720 });
-            drawToCanvas(mobileCanvas2Ref.current, 1, true);
-          } else if (idx === FRAME_COUNT - 1) {
-            drawToCanvas(mobileCanvas2Ref.current, 1, true);
+            drawToCanvas(mobileCanvas1Ref.current, 0, true, getMobileCropRect(0));
+            drawToCanvas(
+              mobileCanvas2Ref.current,
+              progressRef.current,
+              true,
+              getMobileCropRect(progressRef.current)
+            );
           } else {
             const curIdx = Math.round(progressRef.current * (FRAME_COUNT - 1));
             if (Math.abs(curIdx - idx) <= 2) {
               drawToCanvas(desktopCanvasRef.current, progressRef.current, true);
+              drawToCanvas(
+                mobileCanvas2Ref.current,
+                progressRef.current,
+                true,
+                getMobileCropRect(progressRef.current)
+              );
             }
           }
         };
@@ -370,19 +384,42 @@ export default function HeroBotanicalDualStage({
         }
       });
 
-      // Mobile (< 1024px) scrub on Section 2 canvas
+      // Mobile (< 1024px): in-flow canvases with zero text/bottle overlap
       mm.add("(max-width: 1023px)", () => {
+        if (sec2CopyRef.current) {
+          gsap.set(sec2CopyRef.current, { opacity: 1, y: 0 });
+        }
+
+        drawToCanvas(mobileCanvas1Ref.current, 0, true, getMobileCropRect(0));
+        drawToCanvas(
+          mobileCanvas2Ref.current,
+          progressRef.current,
+          true,
+          getMobileCropRect(progressRef.current)
+        );
+
         if (mobileCanvas2Ref.current) {
           ScrollTrigger.create({
             trigger: "#botanical-collection-stage",
-            start: "top 80%",
-            end: "bottom 35%",
+            start: "top top",
+            end: "bottom bottom",
             scrub: true,
+            invalidateOnRefresh: true,
             onUpdate: (self) => {
-              const p = 0.35 + self.progress * 0.65;
-              progressRef.current = p;
-              drawToCanvas(mobileCanvas2Ref.current, p);
-              setSec2Stage(self.progress > 0.45 ? 1 : 0);
+              const frameProg = Math.min(1, Math.max(0, self.progress / 0.82));
+              progressRef.current = frameProg;
+              drawToCanvas(
+                mobileCanvas2Ref.current,
+                frameProg,
+                true,
+                getMobileCropRect(frameProg)
+              );
+
+              const nextStage = frameProg < 0.68 ? 0 : 1;
+              if (nextStage !== lastSec2StageRef.current) {
+                lastSec2StageRef.current = nextStage;
+                setSec2Stage(nextStage);
+              }
             },
           });
         }
@@ -391,8 +428,13 @@ export default function HeroBotanicalDualStage({
 
     const handleResize = () => {
       drawToCanvas(desktopCanvasRef.current, progressRef.current, true);
-      drawToCanvas(mobileCanvas1Ref.current, 0, true, { sx: 740, sy: 0, sw: 340, sh: 720 });
-      drawToCanvas(mobileCanvas2Ref.current, 1, true);
+      drawToCanvas(mobileCanvas1Ref.current, 0, true, getMobileCropRect(0));
+      drawToCanvas(
+        mobileCanvas2Ref.current,
+        progressRef.current,
+        true,
+        getMobileCropRect(progressRef.current)
+      );
       ScrollTrigger.refresh();
     };
     window.addEventListener("resize", handleResize);
@@ -435,18 +477,18 @@ export default function HeroBotanicalDualStage({
       {/* ==================================================================== */}
       <section
         id="home-hero"
-        className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-b from-[#fafbfe] via-[#ffffff] to-[#f1f5fb] pt-16 sm:pt-18 flex flex-col justify-between overflow-x-clip"
+        className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-b from-[#fafbfe] via-[#ffffff] to-[#f1f5fb] pt-20 sm:pt-24 lg:pt-18 flex flex-col justify-between overflow-x-clip"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 w-[580px] h-[520px] rounded-full"
+          className="pointer-events-none absolute top-1/2 right-1/2 lg:right-[8%] translate-x-1/2 lg:translate-x-0 -translate-y-1/2 w-[320px] h-[280px] lg:w-[580px] lg:h-[520px] rounded-full"
           style={{
             background:
               "radial-gradient(circle, rgba(22, 70, 102, 0.08) 0%, rgba(147, 197, 253, 0.14) 45%, transparent 72%)",
           }}
         />
 
-        <div className="relative z-30 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 w-full flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 py-8 lg:py-0">
+        <div className="relative z-30 max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 w-full flex-1 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 py-5 sm:py-8 lg:py-0">
           {/* LEFT: Clean Rebuilt Architectural Hero Copy */}
           <div
             ref={sec1CopyRef}
@@ -481,8 +523,8 @@ export default function HeroBotanicalDualStage({
             </div>
           </div>
 
-          {/* Mobile Section 1 Static Blank Green Vessel */}
-          <div className="lg:hidden w-full h-[300px] sm:h-[360px] flex items-center justify-center">
+          {/* Mobile Section 1 In-Flow Bottle (Zero Text Overlap) */}
+          <div className="lg:hidden w-full h-[220px] sm:h-[290px] flex items-center justify-center shrink-0">
             <canvas
               ref={mobileCanvas1Ref}
               className="w-full h-full block"
@@ -496,13 +538,13 @@ export default function HeroBotanicalDualStage({
           ref={sec1BottomBarRef}
           className="relative z-20 w-full border-t border-slate-200/75 bg-white/94 will-change-transform"
         >
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col lg:flex-row lg:items-stretch justify-between">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16 flex flex-col lg:flex-row lg:items-stretch justify-between">
             <div className="grid grid-cols-2 sm:grid-cols-4 flex-1 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80">
               {heroHighlights.map((hl, idx) => (
                 <Link
                   key={hl.id || idx}
                   href={hl.link || "/services"}
-                  className="group py-3 px-3 sm:px-5 first:pl-0 flex items-center justify-between gap-2 hover:bg-slate-50/70 transition-colors"
+                  className="group py-2.5 sm:py-3 px-2.5 sm:px-5 lg:first:pl-0 flex items-center justify-between gap-2 hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-baseline gap-2.5">
                     <span className="text-[9.5px] font-mono font-semibold text-[#164666]/65">
@@ -549,87 +591,87 @@ export default function HeroBotanicalDualStage({
       {/* ==================================================================== */}
       <section
         id="botanical-collection-stage"
-        className="relative w-full min-h-[100dvh] lg:h-[185dvh] bg-gradient-to-b from-[#f1f5fb] via-[#f6f9fd] to-[#ffffff] border-b border-slate-200/80 z-10"
+        className="relative w-full h-[125dvh] lg:h-[185dvh] bg-gradient-to-b from-[#f1f5fb] via-[#f6f9fd] to-[#ffffff] border-b border-slate-200/80 z-10"
       >
-        <div className="relative lg:sticky lg:top-0 w-full min-h-[100dvh] lg:h-[100dvh] flex items-center py-16 lg:py-0 overflow-hidden bg-gradient-to-b from-[#f1f5fb] via-[#f6f9fd] to-[#ffffff]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-[12%] -translate-y-1/2 w-[580px] h-[480px] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(22, 70, 102, 0.06) 0%, rgba(147, 197, 253, 0.14) 48%, transparent 72%)",
-            }}
-          />
-
-          <div className="relative z-30 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 flex flex-col lg:flex-row items-center justify-between gap-8">
-            {/* Mobile Section 2 Canvas */}
-            <div className="lg:hidden w-full h-[290px] sm:h-[360px] flex items-center justify-center">
-              <canvas
-                ref={mobileCanvas2Ref}
-                className="w-full h-full block"
-                aria-label="Complete 4-SKU botanical haircare collection reveal"
-              />
-            </div>
-
-            {/* RIGHT COLUMN IN SECTION 2 */}
+          <div className="sticky top-0 w-full min-h-[100dvh] lg:h-[100dvh] flex items-start lg:items-center pt-20 pb-8 sm:py-16 lg:py-0 overflow-hidden bg-gradient-to-b from-[#f1f5fb] via-[#f6f9fd] to-[#ffffff]">
             <div
-              ref={sec2CopyRef}
-              className="w-full lg:w-[44%] max-w-[540px] lg:ml-auto flex flex-col items-start text-left gap-5 will-change-transform"
-            >
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#164666] leading-none">
-                  Haircare Collection &bull; Open Lineup
-                </span>
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 lg:left-[12%] -translate-x-1/2 lg:translate-x-0 -translate-y-1/2 w-[320px] h-[280px] lg:w-[580px] lg:h-[480px] rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(22, 70, 102, 0.06) 0%, rgba(147, 197, 253, 0.14) 48%, transparent 72%)",
+              }}
+            />
+
+            <div className="relative z-30 max-w-[1440px] w-full mx-auto px-5 sm:px-10 lg:px-16 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-8">
+              {/* Mobile Section 2 In-Flow Scrubbed Canvas (Zero Text Overlap) */}
+              <div className="lg:hidden w-full h-[200px] sm:h-[270px] flex items-center justify-center shrink-0">
+                <canvas
+                  ref={mobileCanvas2Ref}
+                  className="w-full h-full block"
+                  aria-label="Complete 4-SKU botanical haircare collection reveal"
+                />
               </div>
 
-              <h2 className="text-[1.8rem] sm:text-3xl lg:text-[2.25rem] xl:text-[2.6rem] font-heading font-semibold text-[#081d2d] tracking-[-0.026em] leading-[1.14] text-balance">
-                Blank Vessels Transformed Into{" "}
-                <span className="text-[#164666]">Your Signature Line.</span>
-              </h2>
+              {/* RIGHT COLUMN IN SECTION 2 */}
+              <div
+                ref={sec2CopyRef}
+                className="w-full lg:w-[44%] max-w-[540px] lg:ml-auto flex flex-col items-start text-left gap-3.5 sm:gap-5 will-change-transform"
+              >
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-8 h-[1.5px] bg-[#164666] shrink-0" />
+                  <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#164666] leading-none">
+                    Haircare Collection &bull; Open Lineup
+                  </span>
+                </div>
 
-              <p className="text-sm sm:text-[15.5px] text-slate-600 leading-relaxed max-w-md min-h-[3.4rem]">
-                {SECTION2_DESCRIPTIONS[sec2Stage]}
-              </p>
+                <h2 className="text-[1.55rem] sm:text-3xl lg:text-[2.25rem] xl:text-[2.6rem] font-heading font-semibold text-[#081d2d] tracking-[-0.026em] leading-[1.14] text-balance">
+                  Blank Vessels Transformed Into{" "}
+                  <span className="text-[#164666]">Your Signature Line.</span>
+                </h2>
 
-              {/* Vessel Custom Colorway Swatches */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 pt-0.5">
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#dfd3c0] border border-slate-300" />
-                  <span>200 mL Hair Mask</span>
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#92a380] border border-slate-300" />
-                  <span>150 mL Conditioner</span>
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#1e4635] border border-slate-300" />
-                  <span>300 mL Shampoo</span>
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#9e5210] border border-slate-300" />
-                  <span>50 mL Hair Serum</span>
-                </span>
-              </div>
+                <p className="text-[13.5px] sm:text-[15.5px] text-slate-600 leading-relaxed max-w-md min-h-[3rem] sm:min-h-[3.4rem]">
+                  {SECTION2_DESCRIPTIONS[sec2Stage]}
+                </p>
 
-              <div className="flex flex-wrap items-center gap-5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote("Botanical 4-SKU Haircare Collection")}
-                  className="group btn-pill-spring btn-shimmer-sweep px-7 py-3.5 rounded-full bg-gradient-to-b from-[#1a5880] to-[#0e344e] text-white text-xs sm:text-sm font-medium border border-[#2a73a1]/50 shadow-lg shadow-[#164666]/25 inline-flex items-center gap-2.5 cursor-pointer"
-                >
-                  <span className="relative z-10">Launch Haircare Line</span>
-                  <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
-                </button>
+                {/* Vessel Custom Colorway Swatches */}
+                <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-600 pt-0.5">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#dfd3c0] border border-slate-300" />
+                    <span>200 mL Hair Mask</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#92a380] border border-slate-300" />
+                    <span>150 mL Conditioner</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#1e4635] border border-slate-300" />
+                    <span>300 mL Shampoo</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#9e5210] border border-slate-300" />
+                    <span>50 mL Hair Serum</span>
+                  </span>
+                </div>
 
-                <div className="inline-flex items-center gap-2 text-xs text-slate-600 font-medium pl-1 border-l border-slate-300/80">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 ml-3" />
-                  <span>ISO 22716 &amp; WHO-GMP</span>
+                <div className="flex flex-wrap items-center gap-5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuote("Botanical 4-SKU Haircare Collection")}
+                    className="group btn-pill-spring btn-shimmer-sweep px-7 py-3.5 rounded-full bg-gradient-to-b from-[#1a5880] to-[#0e344e] text-white text-xs sm:text-sm font-medium border border-[#2a73a1]/50 shadow-lg shadow-[#164666]/25 inline-flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <span className="relative z-10">Launch Haircare Line</span>
+                    <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
+                  </button>
+
+                  <div className="inline-flex items-center gap-2 text-xs text-slate-600 font-medium pl-1 border-l border-slate-300/80">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 ml-3" />
+                    <span>ISO 22716 &amp; WHO-GMP</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
       </section>
     </div>
   );

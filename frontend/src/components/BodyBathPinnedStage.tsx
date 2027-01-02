@@ -294,10 +294,10 @@ export default function BodyBathPinnedStage({
     <section
       id="body-bath-gsap-stage"
       ref={sectionRef}
-      className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-white border-b border-slate-200/80 overflow-hidden flex items-center py-12 lg:py-0"
+      className="relative w-full lg:h-[100dvh] bg-white border-b border-slate-200/80 overflow-hidden flex items-center py-10 sm:py-14 lg:py-0"
     >
       <div className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-center">
           {/* LEFT: Large, Borderless, Seamless 16:9 Transformation Stage */}
           <div className="lg:col-span-7">
             <div

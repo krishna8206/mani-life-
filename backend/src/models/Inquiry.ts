@@ -40,7 +40,6 @@ const InquirySchema = new Schema<IInquiry>(
     },
     source: {
       type: String,
-      enum: ['Quote Modal', 'Contact Page', 'Direct RFQ'],
       default: 'Quote Modal',
     },
     createdAt: { type: Date, default: Date.now },

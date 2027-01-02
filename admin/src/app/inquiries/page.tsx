@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import AdminHeader from '@/components/AdminHeader';
-import { initialInquiries } from '@/lib/api';
-import { Inquiry, InquiryStatus } from '@/lib/types';
+import { Inquiry } from '@/lib/types';
 import { 
   Inbox, 
   Search, 
@@ -17,59 +16,83 @@ import {
   Building2, 
   CheckCircle, 
   Package, 
-  Sparkles 
+  Sparkles,
+  Trash2
 } from 'lucide-react';
 
-const statusPillStyles: Record<InquiryStatus, string> = {
-  NEW: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/80',
-  CONTACTED: 'bg-sky-950/80 text-sky-300 border-sky-700/80',
-  SAMPLE_DISPATCHED: 'bg-amber-950/80 text-amber-300 border-amber-700/80',
-  QUOTED: 'bg-indigo-950/80 text-indigo-300 border-indigo-700/80',
-  IN_PRODUCTION: 'bg-purple-950/80 text-purple-300 border-purple-700/80',
-  CLOSED: 'bg-slate-800 text-slate-300 border-slate-700',
-};
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mani-life-1n34.vercel.app/api';
 
 export default function InquiriesPage() {
-  const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
-  const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
-  const [selectedService, setSelectedService] = useState<string>('ALL');
+  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [selectedSource, setSelectedSource] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeInquiry, setActiveInquiry] = useState<Inquiry | null>(null);
 
+  const fetchInquiries = useCallback(async (isRefresh = false) => {
+    if (isRefresh) setIsRefreshing(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/inquiries`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          setInquiries(data);
+        }
+      }
+    } catch {
+      // keep existing/fallback inquiries if offline
+    } finally {
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchInquiries();
+  }, [fetchInquiries]);
+
   const filteredInquiries = inquiries.filter((item) => {
-    const matchesStatus = selectedStatus === 'ALL' || item.status === selectedStatus;
-    const matchesService = selectedService === 'ALL' || item.serviceType === selectedService;
+    const matchesSource = selectedSource === 'ALL' || item.source === selectedSource;
+    const q = searchQuery.toLowerCase();
     const matchesSearch =
-      item.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesStatus && matchesService && matchesSearch;
+      (item.fullName || '').toLowerCase().includes(q) ||
+      (item.email || '').toLowerCase().includes(q) ||
+      (item.phone || '').toLowerCase().includes(q) ||
+      (item.id || '').toLowerCase().includes(q) ||
+      (item.notes || '').toLowerCase().includes(q);
+    return matchesSource && matchesSearch;
   });
 
-  const handleStatusChange = (id: string, newStatus: InquiryStatus) => {
-    setInquiries((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: newStatus } : item))
-    );
-    if (activeInquiry && activeInquiry.id === id) {
-      setActiveInquiry({ ...activeInquiry, status: newStatus });
+  const handleDeleteInquiry = async (id: string) => {
+    const previous = inquiries;
+    setInquiries((prev) => prev.filter((item) => item.id !== id));
+    if (activeInquiry?.id === id) {
+      setActiveInquiry(null);
+    }
+    try {
+      const res = await fetch(`${API_BASE_URL}/inquiries/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        setInquiries(previous);
+        await fetchInquiries();
+      }
+    } catch {
+      setInquiries(previous);
     }
   };
 
   const handleExportCSV = () => {
-    const headers = ['RFQ ID', 'Date', 'Full Name', 'Company Name', 'Email', 'Phone', 'Category', 'Service Type', 'Batch Size', 'Status'];
+    const headers = ['RFQ ID', 'Date', 'Name', 'E-mail', 'Contact Number', 'About Your Project', 'Source'];
     const rows = filteredInquiries.map((q) => [
       q.id,
       q.createdAt,
-      `"${q.fullName}"`,
-      `"${q.companyName}"`,
-      q.email,
-      q.phone,
-      `"${q.category}"`,
-      q.serviceType,
-      `"${q.batchSize}"`,
-      q.status,
+      `"${q.fullName || ''}"`,
+      q.email || '',
+      q.phone || '',
+      `"${(q.notes || '').replace(/"/g, '""')}"`,
+      q.source || '',
     ]);
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
@@ -85,7 +108,8 @@ export default function InquiriesPage() {
     <div className="flex-1 flex flex-col bg-[#06131f] text-slate-200">
       <AdminHeader
         title="Custom Formulation & Batch Quotes (RFQ CRM)"
-        subtitle="Manage inbound customer formulation inquiries, sample testing, and quotation pipelines"
+        onRefresh={() => fetchInquiries(true)}
+        isRefreshing={isRefreshing}
       />
 
       <div className="p-8 space-y-6">
@@ -97,43 +121,24 @@ export default function InquiriesPage() {
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search RFQs, brand, name..."
+                placeholder="Search name, email, phone, project..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs bg-[#06131f] border border-[#14334d] rounded-lg w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-400 text-slate-200 placeholder-slate-500"
+                className="pl-8 pr-3 py-1.5 text-xs bg-[#06131f] border border-[#14334d] rounded-lg w-64 focus:outline-hidden focus:ring-1 focus:ring-sky-400 text-slate-200 placeholder-slate-500"
               />
             </div>
 
-            {/* Status Filter */}
+            {/* Source Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-slate-400 font-medium">Status:</span>
+              <span className="text-[11px] text-slate-400 font-medium">Source:</span>
               <select
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
+                value={selectedSource}
+                onChange={(e) => setSelectedSource(e.target.value)}
                 className="text-xs bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-hidden"
               >
-                <option value="ALL">All Statuses ({inquiries.length})</option>
-                <option value="NEW">New Leads</option>
-                <option value="CONTACTED">Contacted</option>
-                <option value="SAMPLE_DISPATCHED">Sample Dispatched</option>
-                <option value="QUOTED">Quoted</option>
-                <option value="IN_PRODUCTION">In Production</option>
-                <option value="CLOSED">Closed</option>
-              </select>
-            </div>
-
-            {/* Service Type Filter */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-slate-400 font-medium">Service:</span>
-              <select
-                value={selectedService}
-                onChange={(e) => setSelectedService(e.target.value)}
-                className="text-xs bg-[#06131f] border border-[#14334d] rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-hidden"
-              >
-                <option value="ALL">All Services</option>
-                <option value="Private Label">Private Label</option>
-                <option value="Custom Formulation">Custom Formulation</option>
-                <option value="Contract Compounding">Contract Compounding</option>
+                <option value="ALL">All Inquiries ({inquiries.length})</option>
+                <option value="Quote Modal">Request Custom Quote</option>
+                <option value="Contact Page">Contact Us Form</option>
               </select>
             </div>
           </div>
@@ -155,25 +160,30 @@ export default function InquiriesPage() {
               <thead className="bg-[#061421] border-b border-[#14334d] text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="px-6 py-3.5">ID & Date</th>
-                  <th className="px-6 py-3.5">Client & Brand</th>
-                  <th className="px-6 py-3.5">Target Formulation</th>
-                  <th className="px-6 py-3.5">Batch Tier</th>
-                  <th className="px-6 py-3.5">Workflow Status</th>
+                  <th className="px-6 py-3.5">Name & E-mail</th>
+                  <th className="px-6 py-3.5">Contact Number</th>
+                  <th className="px-6 py-3.5">About Your Project</th>
                   <th className="px-6 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#14334d]">
-                {filteredInquiries.length === 0 ? (
+                {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-10 text-center text-slate-500">
-                      No formulation inquiries found matching your filters.
+                    <td colSpan={5} className="px-6 py-10 text-center text-slate-400">
+                      Loading live inquiries from MongoDB Atlas...
+                    </td>
+                  </tr>
+                ) : filteredInquiries.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="px-6 py-10 text-center text-slate-500">
+                      No inquiries found matching your filters.
                     </td>
                   </tr>
                 ) : (
                   filteredInquiries.map((item) => (
                     <tr key={item.id} className="hover:bg-[#0f2d47]/60 transition-colors">
                       {/* ID & Date */}
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex flex-col">
                           <span className="font-mono font-bold text-sky-400">{item.id}</span>
                           <span className="text-[10px] text-slate-400">
@@ -186,44 +196,24 @@ export default function InquiriesPage() {
                         </div>
                       </td>
 
-                      {/* Brand & Client */}
+                      {/* Name & E-mail */}
                       <td className="px-6 py-4">
                         <div className="flex flex-col">
-                          <span className="font-semibold text-white">{item.companyName}</span>
-                          <span className="text-[11px] text-slate-300">{item.fullName}</span>
-                          <span className="text-[10px] text-slate-400">{item.email}</span>
+                          <span className="font-semibold text-white">{item.fullName}</span>
+                          <span className="text-[11px] text-sky-300 font-mono">{item.email}</span>
                         </div>
                       </td>
 
-                      {/* Formulation & Service */}
-                      <td className="px-6 py-4">
-                        <div className="flex flex-col">
-                          <span className="font-medium text-slate-200">{item.category}</span>
-                          <span className="text-[10px] text-sky-400 font-semibold">{item.serviceType}</span>
-                        </div>
+                      {/* Contact Number */}
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span className="font-mono text-xs text-slate-200">{item.phone || '—'}</span>
                       </td>
 
-                      {/* Batch Tier */}
-                      <td className="px-6 py-4">
-                        <span className="font-mono text-[11px] text-sky-200 bg-[#081a2b] px-2 py-0.5 rounded border border-[#14334d]">
-                          {item.batchSize}
-                        </span>
-                      </td>
-
-                      {/* Status */}
-                      <td className="px-6 py-4">
-                        <select
-                          value={item.status}
-                          onChange={(e) => handleStatusChange(item.id, e.target.value as InquiryStatus)}
-                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-hidden bg-transparent ${statusPillStyles[item.status]}`}
-                        >
-                          <option value="NEW" className="bg-[#0b2136] text-white">New Lead</option>
-                          <option value="CONTACTED" className="bg-[#0b2136] text-white">Contacted</option>
-                          <option value="SAMPLE_DISPATCHED" className="bg-[#0b2136] text-white">Sample Dispatched</option>
-                          <option value="QUOTED" className="bg-[#0b2136] text-white">Quoted</option>
-                          <option value="IN_PRODUCTION" className="bg-[#0b2136] text-white">In Production</option>
-                          <option value="CLOSED" className="bg-[#0b2136] text-white">Closed / Completed</option>
-                        </select>
+                      {/* About Your Project */}
+                      <td className="px-6 py-4 max-w-md">
+                        <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                          {item.notes || 'No project details provided.'}
+                        </p>
                       </td>
 
                       {/* Actions */}
@@ -245,13 +235,14 @@ export default function InquiriesPage() {
                           >
                             <PhoneCall className="w-3.5 h-3.5" />
                           </a>
-                          <a
-                            href={`mailto:${item.email}?subject=Mani%20Lifestyle%20Cosmetics%20-%20Quote%20for%20${encodeURIComponent(item.companyName)}`}
-                            title="Send Email"
-                            className="p-1.5 text-sky-400 hover:bg-sky-950/60 rounded-lg border border-sky-700/60 transition-colors"
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteInquiry(item.id)}
+                            title="Delete Inquiry"
+                            className="p-1.5 text-rose-400 hover:bg-rose-950/60 rounded-lg border border-rose-700/60 transition-colors cursor-pointer"
                           >
-                            <Mail className="w-3.5 h-3.5" />
-                          </a>
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -271,8 +262,8 @@ export default function InquiriesPage() {
             <div className="p-5 border-b border-[#14334d] flex items-center justify-between bg-[#081a2b]">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-sm font-bold text-sky-400">{activeInquiry.id}</span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${statusPillStyles[activeInquiry.status]}`}>
-                  {activeInquiry.status}
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#0b2136] text-slate-300 border border-[#14334d]">
+                  {activeInquiry.source || 'Website'}
                 </span>
               </div>
               <button
@@ -285,76 +276,48 @@ export default function InquiriesPage() {
 
             {/* Body */}
             <div className="p-6 overflow-y-auto space-y-5 text-xs text-slate-300">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Brand / Company</span>
-                  <p className="font-bold text-sm text-white mt-0.5">{activeInquiry.companyName}</p>
+                  <span className="text-[10px] uppercase font-semibold text-slate-400">Name</span>
+                  <p className="font-semibold text-sm text-white mt-0.5">{activeInquiry.fullName}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Contact Person</span>
-                  <p className="font-medium text-slate-200 mt-0.5">{activeInquiry.fullName}</p>
+                  <span className="text-[10px] uppercase font-semibold text-slate-400">Submitted On</span>
+                  <p className="text-slate-300 mt-0.5">
+                    {new Date(activeInquiry.createdAt).toLocaleString('en-IN', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Email Address</span>
-                  <p className="font-mono text-slate-300 mt-0.5">{activeInquiry.email}</p>
+                  <span className="text-[10px] uppercase font-semibold text-slate-400">E-mail</span>
+                  <p className="font-mono text-sky-300 mt-0.5">{activeInquiry.email}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Phone / WhatsApp</span>
-                  <p className="font-mono text-slate-300 mt-0.5">{activeInquiry.phone}</p>
+                  <span className="text-[10px] uppercase font-semibold text-slate-400">Contact Number</span>
+                  <p className="font-mono text-slate-200 mt-0.5">{activeInquiry.phone || '—'}</p>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#14334d] grid grid-cols-2 gap-4">
-                <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Target Category</span>
-                  <p className="font-semibold text-white mt-0.5">{activeInquiry.category}</p>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Service Model</span>
-                  <p className="font-semibold text-sky-400 mt-0.5">{activeInquiry.serviceType}</p>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Planned Initial Batch</span>
-                  <p className="font-mono font-medium text-sky-200 mt-0.5">{activeInquiry.batchSize}</p>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Packaging Sourcing</span>
-                  <p className="font-medium text-slate-200 mt-0.5">{activeInquiry.packaging}</p>
+              <div className="pt-3 border-t border-[#14334d]">
+                <span className="text-[10px] uppercase font-semibold text-slate-400">About Your Project</span>
+                <div className="mt-1.5 p-3.5 bg-[#081a2b] border border-[#14334d] rounded-xl text-slate-200 leading-relaxed font-sans">
+                  {activeInquiry.notes || 'No project details provided.'}
                 </div>
               </div>
-
-              {activeInquiry.notes && (
-                <div className="pt-3 border-t border-[#14334d]">
-                  <span className="text-[10px] uppercase font-semibold text-slate-400">Formulation Notes & Benchmark</span>
-                  <div className="mt-1 p-3 bg-[#081a2b] border border-[#14334d] rounded-lg text-slate-300 leading-relaxed font-sans">
-                    {activeInquiry.notes}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t border-[#14334d] bg-[#081a2b] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-400">Update Status:</span>
-                <select
-                  value={activeInquiry.status}
-                  onChange={(e) => handleStatusChange(activeInquiry.id, e.target.value as InquiryStatus)}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer focus:outline-hidden bg-[#0b2136] text-white ${statusPillStyles[activeInquiry.status]}`}
-                >
-                  <option value="NEW">New Lead</option>
-                  <option value="CONTACTED">Contacted</option>
-                  <option value="SAMPLE_DISPATCHED">Sample Dispatched</option>
-                  <option value="QUOTED">Quoted</option>
-                  <option value="IN_PRODUCTION">In Production</option>
-                  <option value="CLOSED">Closed / Completed</option>
-                </select>
-              </div>
+            <div className="p-4 border-t border-[#14334d] bg-[#081a2b] flex items-center justify-end">
               <button
                 onClick={() => setActiveInquiry(null)}
                 className="px-4 py-1.5 text-xs font-medium text-slate-300 bg-[#0b2136] hover:bg-[#0f2d47] rounded-lg border border-[#163e5c] transition-colors"
               >
-                Close Drawer
+                Close
               </button>
             </div>
           </div>

@@ -116,6 +116,29 @@ export default function QuoteModal({
         mode: "no-cors",
       }).catch(() => {});
 
+      // 3. Persist inquiry to MongoDB Atlas backend so it appears in Admin CRM
+      const backendOrigin = (
+        process.env.NEXT_PUBLIC_API_URL || "https://mani-life-1n34.vercel.app"
+      ).replace(/\/api\/?$/, "");
+      await fetch(`${backendOrigin}/api/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.name,
+          companyName: "Website Lead",
+          email: formData.email,
+          phone: formData.phone,
+          category: preselectedCategory || "Custom Formulation",
+          serviceType: "Private Label",
+          batchSize: "500 - 1,000 units",
+          notes:
+            sourceTag && sourceTag !== "Quote Modal"
+              ? `[${sourceTag}] ${formData.message || "No message provided."}`
+              : formData.message || "No message provided.",
+          source: "Quote Modal",
+        }),
+      }).catch(() => {});
+
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (err: unknown) {

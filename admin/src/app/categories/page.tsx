@@ -42,7 +42,6 @@ export default function CategoriesPage() {
     <div className="flex-1 flex flex-col bg-[#06131f] text-slate-200 font-sans min-h-screen">
       <AdminHeader
         title="Manufacturing Categories & Verticals"
-        subtitle="Manage product categories, specialized lines, active compound groups, and formulation pipelines"
       />
 
       <div className="p-8 space-y-6 max-w-7xl mx-auto w-full">

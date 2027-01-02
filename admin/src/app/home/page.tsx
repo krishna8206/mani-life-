@@ -1137,38 +1137,6 @@ export default function HomePageCMS() {
     <div className="flex-1 flex flex-col bg-[#06131f] text-slate-200 font-sans min-h-screen">
       <AdminHeader title="Full Homepage Dynamic CMS" />
 
-      {/* Action Sub-header: Symmetrical 6x2 Navigation & Save Bar */}
-      <div className="px-6 sm:px-8 py-2.5 bg-[#081a2b] border-b border-[#14334d] sticky top-16 z-20 shadow-md">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 p-1.5 bg-[#06131f] rounded-xl border border-[#14334d]">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center justify-center py-2 px-2.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#164666] text-white shadow-md border border-sky-400/50 font-semibold'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                }`}
-                title={tab.fullLabel}
-              >
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-
-          <button
-            onClick={handleSaveToAtlas}
-            disabled={isSaving}
-            className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
-          >
-            <Save className={`w-3.5 h-3.5 shrink-0 ${isSaving ? 'animate-spin' : ''}`} />
-            <span>{isSaving ? 'Saving...' : 'Save All Changes'}</span>
-          </button>
-        </div>
-      </div>
-
       {/* Notification Toast */}
       {notification && (
         <div
@@ -1188,7 +1156,44 @@ export default function HomePageCMS() {
       )}
 
       {/* CMS Main Content Canvas */}
-      <div className="p-8 max-w-6xl w-full mx-auto space-y-6">
+      <div className="p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        {/* Unified Top Control & Section Switcher Bar */}
+        <div className="bg-[#0b2136] p-5 rounded-2xl border border-[#163e5c] shadow-lg space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#14334d]/80">
+            <h2 className="text-sm font-semibold text-white">Home Page Studio</h2>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={handleSaveToAtlas}
+                disabled={isSaving}
+                className="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-semibold flex items-center gap-2 shadow-md shadow-emerald-950/40 transition-all cursor-pointer disabled:opacity-50"
+              >
+                <Save className={`w-3.5 h-3.5 shrink-0 ${isSaving ? 'animate-spin' : ''}`} />
+                <span>{isSaving ? 'Saving...' : 'Save All Changes'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`px-3.5 py-2 rounded-xl text-xs transition-all cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-gradient-to-r from-sky-600 to-[#164666] text-white shadow-md shadow-sky-950 border border-sky-400/50 font-semibold'
+                      : 'bg-[#06131f]/70 text-slate-300 hover:text-white hover:bg-[#06131f] border border-[#14334d] font-normal'
+                  }`}
+                  title={tab.fullLabel}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         {/* ======================================================== */}
         {/* TAB 1: HERO & TRUST HIGHLIGHTS                          */}
         {/* ======================================================== */}

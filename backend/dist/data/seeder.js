@@ -527,10 +527,10 @@ async function seedDatabase(force = false) {
             id: 'ADM-01',
             name: 'Mani Lifestyle Superadmin',
             email: 'admin@manilifestyle.com',
-            password: 'admin@123',
+            password: 'Admin@123',
             role: 'SUPERADMIN',
         }, { upsert: true, new: true });
-        console.log('[MongoDB Seeder] Superadmin credentials initialized (admin@manilifestyle.com / admin@123).');
+        console.log('[MongoDB Seeder] Superadmin credentials initialized (admin@manilifestyle.com / Admin@123).');
     }
     catch (error) {
         console.error('[MongoDB Seeder] Seeding error:', error?.message);

@@ -73,8 +73,7 @@ const navItems = [
     name: 'Request Custom Quote',
     href: '/inquiries',
     icon: Inbox,
-    badge: '4 New',
-    badgeColor: 'bg-emerald-950/80 text-emerald-300 border border-emerald-800/80',
+    badge: null,
   },
 ];
 
@@ -92,22 +91,17 @@ export default function AdminSidebar() {
 
   return (
     <aside className="w-64 bg-[#081a2b] text-slate-200 min-h-screen flex flex-col border-r border-[#14334d] fixed left-0 top-0 bottom-0 z-30 select-none shadow-xl shadow-black/20">
-      {/* Brand Header: Deep Obsidian with Radiant White Inverted Logo */}
-      <div className="h-16 px-5 flex items-center justify-between border-b border-[#14334d] bg-[#061421]">
-        <Link href="/" className="flex items-center justify-between w-full group">
-          <div className="flex items-center">
-            <Image
-              src="/images/mani-lifestyle-logo.png"
-              alt="Mani Lifestyle Logo"
-              width={130}
-              height={32}
-              className="h-7 w-auto object-contain brightness-0 invert opacity-95 transition-transform group-hover:scale-[1.02]"
-              priority
-            />
-          </div>
-          <span className="text-[9px] font-mono font-semibold tracking-widest uppercase px-2 py-0.5 rounded-full bg-[#164666]/70 text-sky-300 border border-sky-400/30">
-            ADMIN
-          </span>
+      {/* Brand Header: Deep Obsidian with Centered Crisp White Logo */}
+      <div className="h-16 px-5 flex items-center justify-center border-b border-[#14334d] bg-[#061421]">
+        <Link href="/" className="flex items-center justify-center w-full group">
+          <Image
+            src="/images/mani-lifestyle-logo.png"
+            alt="Mani Lifestyle Logo"
+            width={160}
+            height={40}
+            className="h-9 w-auto object-contain brightness-0 invert drop-shadow-[0_0_10px_rgba(255,255,255,0.18)] transition-transform group-hover:scale-[1.03]"
+            priority
+          />
         </Link>
       </div>
 

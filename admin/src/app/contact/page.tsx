@@ -47,41 +47,7 @@ interface ContactMessage {
   status: 'UNREAD' | 'REPLIED' | 'SCHEDULED';
 }
 
-const initialMessages: ContactMessage[] = [
-  {
-    id: 'MSG-401',
-    name: 'Vikram Mehta',
-    email: 'vikram@mehtacosmetics.in',
-    phone: '+91 98250 11982',
-    subject: 'Facility Visit & Cleanroom Audit Booking',
-    message:
-      'We are planning a batch run of 10,000 units of ceramide barrier moisturizer and would like to audit your Changodar facility next Tuesday.',
-    date: '2026-11-18T11:45:00Z',
-    status: 'UNREAD',
-  },
-  {
-    id: 'MSG-400',
-    name: 'Dr. Neha Sen',
-    email: 'drneha@dermapure.com',
-    phone: '+91 97120 44556',
-    subject: 'Bulk Depilatory Wax Compounding',
-    message:
-      'Inquiring about white-label Brazilian peel-off wax compounding in 50kg drums or 1kg salon blocks.',
-    date: '2026-11-17T16:10:00Z',
-    status: 'REPLIED',
-  },
-  {
-    id: 'MSG-399',
-    name: 'Amitabh Joshi',
-    email: 'ajoshi@organicsalon.co',
-    phone: '+91 99244 88712',
-    subject: 'Export Regulatory Dossiers for UAE',
-    message:
-      'Do you provide GSO conformity declarations and certificate of free sale for shipment to Dubai?',
-    date: '2026-11-16T10:30:00Z',
-    status: 'SCHEDULED',
-  },
-];
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mani-life-1n34.vercel.app/api';
 
 const defaultCmsData = {
   hero: {
@@ -215,8 +181,8 @@ export default function ContactAdminPage() {
   const [saving, setSaving] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Inbound messages state
-  const [messages, setMessages] = useState<ContactMessage[]>(initialMessages);
+  // Inbound messages state (live from MongoDB Atlas /api/inquiries)
+  const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [search, setSearch] = useState('');
 
   const showToast = (msg: string) => {
@@ -228,11 +194,13 @@ export default function ContactAdminPage() {
     async function fetchContactCms() {
       try {
         setLoading(true);
-        const res = await fetch('https://mani-life-1n34.vercel.app/api/contact-page', {
-          cache: 'no-store',
-        });
-        if (res.ok) {
-          const data = await res.json();
+        const [cmsRes, inqRes] = await Promise.all([
+          fetch(`${API_BASE_URL}/contact-page`, { cache: 'no-store' }),
+          fetch(`${API_BASE_URL}/inquiries`, { cache: 'no-store' }).catch(() => null),
+        ]);
+
+        if (cmsRes.ok) {
+          const data = await cmsRes.json();
           if (data && data.hero) {
             setCms({
               hero: { ...defaultCmsData.hero, ...(data.hero || {}) },
@@ -246,6 +214,25 @@ export default function ContactAdminPage() {
               enquiryForm: { ...defaultCmsData.enquiryForm, ...(data.enquiryForm || {}) },
               facilityMap: { ...defaultCmsData.facilityMap, ...(data.facilityMap || {}) },
             });
+          }
+        }
+
+        if (inqRes && inqRes.ok) {
+          const inqData = await inqRes.json();
+          if (Array.isArray(inqData)) {
+            const contactMessages: ContactMessage[] = inqData
+              .filter((item: any) => item.source === 'Contact Page' || item.source === 'Contact Us Form')
+              .map((item: any) => ({
+                id: item.id,
+                name: item.fullName || 'Website Visitor',
+                email: item.email || '',
+                phone: item.phone || '',
+                subject: item.category || 'Contact Us Enquiry',
+                message: item.notes || '',
+                date: item.createdAt || new Date().toISOString(),
+                status: item.status === 'NEW' ? 'UNREAD' : 'REPLIED',
+              }));
+            setMessages(contactMessages);
           }
         }
       } catch (err) {
@@ -362,19 +349,27 @@ export default function ContactAdminPage() {
       m.email.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleToggleStatus = (id: string) => {
+  const handleToggleStatus = async (id: string) => {
+    const target = messages.find((m) => m.id === id);
+    const nextUiStatus: ContactMessage['status'] = target?.status === 'UNREAD' ? 'REPLIED' : 'UNREAD';
     setMessages(
-      messages.map((m) =>
-        m.id === id ? { ...m, status: m.status === 'UNREAD' ? 'REPLIED' : 'UNREAD' } : m
-      )
+      messages.map((m) => (m.id === id ? { ...m, status: nextUiStatus } : m))
     );
+    try {
+      await fetch(`${API_BASE_URL}/inquiries/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: nextUiStatus === 'REPLIED' ? 'CONTACTED' : 'NEW' }),
+      });
+    } catch {
+      // silent fallback
+    }
   };
 
   return (
     <div className="flex-1 flex flex-col bg-[#06131f] text-slate-200 font-sans min-h-screen">
       <AdminHeader
         title="Contact Us Page CMS"
-        subtitle="Manage hero banner, contact channels, inquiry form settings, cleanroom plant visit, and interactive location map with live MongoDB Atlas synchronization"
       />
 
       {/* Toast Notification */}
@@ -389,32 +384,9 @@ export default function ContactAdminPage() {
         {/* Unified Top Control Bar */}
         <div className="bg-[#0b2136] p-5 rounded-2xl border border-[#163e5c] shadow-lg space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#14334d]/80">
-            <div>
-              <h2 className="text-sm font-semibold text-white">Contact Page Studio</h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Live URL:{' '}
-                <a
-                  href="http://localhost:3000/contact"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sky-400 hover:underline font-mono"
-                >
-                  http://localhost:3000/contact
-                </a>
-              </p>
-            </div>
+            <h2 className="text-sm font-semibold text-white">Contact Page Studio</h2>
 
             <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="http://localhost:3000/contact"
-                target="_blank"
-                rel="noreferrer"
-                className="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#06131f] text-slate-300 hover:text-white border border-[#14334d] flex items-center gap-1.5 transition-all"
-              >
-                <Eye className="w-3.5 h-3.5 text-sky-400" />
-                <span>Preview Live Page</span>
-              </a>
-
               <button
                 type="button"
                 onClick={handleSave}
@@ -1341,13 +1313,6 @@ export default function ContactAdminPage() {
                             title="WhatsApp"
                           >
                             <PhoneCall className="w-3.5 h-3.5" />
-                          </a>
-                          <a
-                            href={`mailto:${msg.email}?subject=RE:%20${encodeURIComponent(msg.subject)}`}
-                            className="p-1.5 text-sky-400 hover:bg-sky-950/60 rounded-lg border border-sky-700/60 transition-colors"
-                            title="Send Email"
-                          >
-                            <Mail className="w-3.5 h-3.5" />
                           </a>
                         </div>
                       </div>

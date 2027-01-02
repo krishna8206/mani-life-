@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Bell, Search, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Search, RefreshCw, ShieldCheck } from 'lucide-react';
 
 interface AdminHeaderProps {
   title: string;
@@ -50,17 +50,6 @@ export default function AdminHeader({
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-sky-400' : ''}`} />
           </button>
         )}
-
-        {/* Notification Bell */}
-        <div className="relative">
-          <button 
-            title="Plant Notifications" 
-            className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg border border-[#14334d] transition-colors relative"
-          >
-            <Bell className="w-3.5 h-3.5" />
-            <span className="w-2 h-2 rounded-full bg-emerald-400 absolute top-1.5 right-1.5 ring-2 ring-[#081a2b]" />
-          </button>
-        </div>
 
         {/* Status Chip */}
         <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#0b2840] text-sky-300 border border-sky-500/30 rounded-full text-[11px] font-medium tracking-wide">

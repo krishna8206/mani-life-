@@ -448,7 +448,6 @@ export default function AboutAdminPage() {
     <div className="flex-1 flex flex-col bg-[#06131f] text-slate-200 font-sans min-h-screen">
       <AdminHeader
         title="About Us Page CMS"
-        subtitle="Manage all 8 sections, narrative stories, pillars, capabilities, and facility photos with live MongoDB Atlas synchronization"
       />
 
       {/* Toast Notification */}
@@ -463,32 +462,9 @@ export default function AboutAdminPage() {
         {/* Unified Top Control & Section Switcher Bar */}
         <div className="bg-[#0b2136] p-5 rounded-2xl border border-[#163e5c] shadow-lg space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#14334d]/80">
-            <div>
-              <h2 className="text-sm font-semibold text-white">About Us Page Studio</h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Live URL:{' '}
-                <a
-                  href="http://localhost:3000/about"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sky-400 hover:underline font-mono"
-                >
-                  http://localhost:3000/about
-                </a>
-              </p>
-            </div>
+            <h2 className="text-sm font-semibold text-white">About Us Page Studio</h2>
 
             <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="http://localhost:3000/about"
-                target="_blank"
-                rel="noreferrer"
-                className="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#06131f] text-slate-300 hover:text-white border border-[#14334d] flex items-center gap-1.5 transition-all"
-              >
-                <Eye className="w-3.5 h-3.5 text-sky-400" />
-                <span>Preview Live Page</span>
-              </a>
-
               <button
                 onClick={() => handleSaveAll()}
                 disabled={saving}

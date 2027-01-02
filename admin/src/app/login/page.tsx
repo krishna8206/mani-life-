@@ -4,10 +4,12 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mani-life-1n34.vercel.app/api';
+
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@manilifestyle.com');
-  const [password, setPassword] = useState('admin@123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -18,8 +20,8 @@ export default function LoginPage() {
     setErrorMessage('');
 
     try {
-      // 1. Attempt API verification via backend REST service (Port 5000)
-      const res = await fetch('https://mani-life-1n34.vercel.app/api/auth/login', {
+      // 1. Attempt API verification via backend REST service
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password: password.trim() }),
@@ -48,7 +50,7 @@ export default function LoginPage() {
       const cleanEmail = email.trim().toLowerCase();
       const cleanPassword = password.trim();
 
-      if (cleanEmail === 'admin@manilifestyle.com' && cleanPassword === 'admin@123') {
+      if (cleanEmail === 'admin@manilifestyle.com' && cleanPassword === 'Admin@123') {
         localStorage.setItem(
           'mani_admin_session',
           JSON.stringify({
@@ -59,7 +61,7 @@ export default function LoginPage() {
         );
         router.push('/');
       } else {
-        setErrorMessage('Invalid credentials. Correct ID: admin@manilifestyle.com & Password: admin@123');
+        setErrorMessage('Invalid Admin ID or Password. Please try again.');
         setIsLoading(false);
       }
     }

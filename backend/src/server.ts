@@ -110,11 +110,13 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
 
       const user = await AdminUser.findOne({ email });
 
-      // Verify against MongoDB Atlas document and fixed credentials
-      const isFixedMatch = email === 'admin@manilifestyle.com' && password === 'admin@123';
-      const isUserMatch = user && user.password && user.password === password;
+      // Enforce fixed credentials for admin@manilifestyle.com; allow DB match for other admin users
+      const isFixedAdmin = email === 'admin@manilifestyle.com';
+      const isAuthorized = isFixedAdmin
+        ? password === 'Admin@123'
+        : Boolean(user && user.password && user.password === password);
 
-      if (isFixedMatch || isUserMatch) {
+      if (isAuthorized) {
         return sendJson(res, 200, {
           success: true,
           token: 'mani-jwt-' + Buffer.from(email + ':' + Date.now()).toString('base64'),
@@ -223,9 +225,13 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
 
       if (method === 'POST') {
         const body = await parseJsonBody(req);
-        const count = await Inquiry.countDocuments();
+        const existing = await Inquiry.find({}, { id: 1 }).lean();
+        const maxNum = existing.reduce((max: number, doc: any) => {
+          const m = String(doc?.id || '').match(/^RFQ-(\d+)$/);
+          return m ? Math.max(max, parseInt(m[1], 10)) : max;
+        }, 1084);
         const newInquiry = await Inquiry.create({
-          id: `RFQ-${1080 + count + 1}`,
+          id: `RFQ-${maxNum + 1}`,
           fullName: body.fullName || 'Anonymous Brand',
           companyName: body.companyName || 'Beauty Client',
           email: body.email || '',
@@ -242,15 +248,24 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
       }
     }
 
-    // Single Inquiry status patch: /api/inquiries/:id (MongoDB Atlas)
+    // Single Inquiry status patch or delete: /api/inquiries/:id (MongoDB Atlas)
     if (pathname.startsWith('/api/inquiries/') && method === 'PATCH') {
-      const id = pathname.replace('/api/inquiries/', '');
+      const id = decodeURIComponent(pathname.replace('/api/inquiries/', ''));
       const body = await parseJsonBody(req);
       const updated = await Inquiry.findOneAndUpdate({ id }, { $set: body }, { new: true });
       if (!updated) {
         return sendJson(res, 404, { error: 'Inquiry not found in MongoDB' });
       }
       return sendJson(res, 200, updated);
+    }
+
+    if (pathname.startsWith('/api/inquiries/') && method === 'DELETE') {
+      const id = decodeURIComponent(pathname.replace('/api/inquiries/', ''));
+      const deleted = await Inquiry.findOneAndDelete({ id });
+      if (!deleted) {
+        return sendJson(res, 404, { error: 'Inquiry not found in MongoDB' });
+      }
+      return sendJson(res, 200, { success: true, id });
     }
 
     // 5. Products & Formulations Endpoints (100% MongoDB Atlas)

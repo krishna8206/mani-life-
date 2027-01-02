@@ -58,7 +58,6 @@ const InquirySchema = new mongoose_1.Schema({
     },
     source: {
         type: String,
-        enum: ['Quote Modal', 'Contact Page', 'Direct RFQ'],
         default: 'Quote Modal',
     },
     createdAt: { type: Date, default: Date.now },
